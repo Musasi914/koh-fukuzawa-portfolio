@@ -1,36 +1,21 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+・loading
+・OGP
+・ファビコン
+・ハンバーガー
+・定期的な AI コードレビュー
+・gsap progress を css に渡してアニメーション　終わったあとに改善
+・About 本番でも黄色いあれ出てるならあれならあれする
+・一通りつくったらデザインアワードサイトで色々吸収してく
 
-## Getting Started
+## Typography
 
-First, run the development server:
+基本 text-base, text-2xl, text-3xl, text-4xl, text-6xl, text-8xl
+英語と日本語で変わる
+英語 text4xl 　 → 　日本語 text3xl
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+・hero
+一部 serif <span className="font-serif text-xl">3D</span>
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 間隔
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+hero mb-4
