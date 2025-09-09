@@ -1,21 +1,15 @@
-import { PerspectiveCamera } from "@react-three/drei";
+import { memo } from "react";
+import { HouseModel } from "./components/HouseModel";
 
-export default function SkillsScene({
-  isActive,
-}: {
-  isActive: boolean;
-}) {
+const MemoizedHouseModel = memo(HouseModel);
+
+export default function SkillsScene({ isActive }: { isActive: boolean }) {
   console.log("skillsScene");
+
   return (
     <>
-      <color attach="background" args={["#007200"]} />
-      <group>
-        <PerspectiveCamera makeDefault position={[0, 0, 10]} />
-        <mesh position={[2, 0, 0]}>
-          <boxGeometry />
-          <meshBasicMaterial color="yellow" />
-        </mesh>
-      </group>
+      <color attach="background" args={["#1e0c04"]} />
+      <MemoizedHouseModel isActive={isActive} />
     </>
   );
 }

@@ -4,13 +4,9 @@ import { useStore } from "@/store/store";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { HERO_2_TEXT } from "./constants";
-import {
-  calculateAnimationProgress,
-  calculateFadeProgress,
-} from "@/utils/manageProgress";
-import { useMaskProgress } from "../../hooks/useMaskProgress";
+import { calculateAnimationProgress } from "@/utils/manageProgress";
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Hero({ sceneNumber }: { sceneNumber: number }) {
@@ -50,30 +46,30 @@ export default function Hero({ sceneNumber }: { sceneNumber: number }) {
 
       gsap
         .timeline()
-        .to(bigORef.current, {
-          yPercent: 0,
-          duration: 0.5,
-        })
-        .to(
-          bigHRef.current,
-          {
-            yPercent: 0,
-            duration: 0.5,
-          },
-          "-=0.15"
-        )
-        .to(
-          [bigORef.current, bigHRef.current],
-          {
-            yPercent: 100,
-            skewX: 30,
-            duration: 0.5,
-            onComplete: () => {
-              gsap.set(bigOverlayRef.current, { autoAlpha: 0 });
-            },
-          },
-          "+=0.3"
-        )
+        // .to(bigORef.current, {
+        //   yPercent: 0,
+        //   duration: 0.5,
+        // })
+        // .to(
+        //   bigHRef.current,
+        //   {
+        //     yPercent: 0,
+        //     duration: 0.5,
+        //   },
+        //   "-=0.15"
+        // )
+        // .to(
+        //   [bigORef.current, bigHRef.current],
+        //   {
+        //     yPercent: 100,
+        //     skewX: 30,
+        //     duration: 0.5,
+        //     onComplete: () => {
+        //       gsap.set(bigOverlayRef.current, { autoAlpha: 0 });
+        //     },
+        //   },
+        //   "+=0.3"
+        // )
         .to("#hero-title .tmp", {
           yPercent: 0,
           opacity: 1,
@@ -175,17 +171,6 @@ export default function Hero({ sceneNumber }: { sceneNumber: number }) {
           });
 
           // hero-3 スクロールアニメーション
-          // const hero3StartProgress = gsap.utils.clamp(
-          //   0,
-          //   1,
-          //   gsap.utils.mapRange(0.7, 0.8, 0, 1, progress)
-          // );
-          // const hero3EndProgress = gsap.utils.clamp(
-          //   0,
-          //   1,
-          //   gsap.utils.mapRange(0.85, 0.9, 0, 1, progress)
-          // );
-
           const hero3StartProgress = calculateAnimationProgress(
             progress,
             0.68,
@@ -197,11 +182,6 @@ export default function Hero({ sceneNumber }: { sceneNumber: number }) {
             0.93
           );
 
-          // gsap.set(".hero3__anim", {
-          //   opacity: hero3StartProgress,
-          //   skewX: -40 + hero3StartProgress * 40,
-          //   yPercent: (1 - hero3StartProgress) * 120,
-          // });
           gsap.set(hero3Ref.current, {
             "--progress": hero3StartProgress,
             opacity: 1 - hero3EndProgress,
@@ -209,10 +189,10 @@ export default function Hero({ sceneNumber }: { sceneNumber: number }) {
           });
 
           // 0.8~1の範囲でprogressを0~1に変換しSceneProgressを更新
-          const heroEndSceneProgress = gsap.utils.clamp(
-            0,
-            1,
-            gsap.utils.mapRange(0.97, 1, 0, 1, progress)
+          const heroEndSceneProgress = calculateAnimationProgress(
+            progress,
+            0.97,
+            1
           );
           if (heroEndSceneProgress !== temp.current) {
             setSceneProgress(heroEndSceneProgress + sceneNumber);
@@ -229,7 +209,7 @@ export default function Hero({ sceneNumber }: { sceneNumber: number }) {
       <div className="h-[200vh] relative">
         <div className="sticky top-0 h-screen contain-paint">
           {/* hero */}
-          <div className="wrapper grid h-full py-4">
+          <div className="wrapper grid h-full py-8">
             {/* hero-title */}
             <hgroup ref={heroTitleWrapperRef} className="self-start">
               <h1 className="flex items-end contain-paint" id="hero-title">
@@ -403,16 +383,13 @@ export default function Hero({ sceneNumber }: { sceneNumber: number }) {
                   />
                 </svg>
               </div>
-              <p className="text-4xl-en font-serif text-accent hero__firstAnim italic">
+              <p className="text-4xl-en font-serif text-accent hero__firstAnim italic text-center">
                 Portfolio
               </p>
             </hgroup>
 
             {/* hero-text */}
-            <div ref={heroTextRef} className="self-end flex justify-between">
-              <p className="hero__firstAnim">
-                3Dで描く、インパクトのあるWeb体験
-              </p>
+            <div ref={heroTextRef} className="self-end flex justify-center">
               <div className="flex items-center gap-2 hero__firstAnim">
                 <div className="rounded-full grid place-items-center">
                   <div className="aspect-square w-0.5 sm:w-1 h-2 bg-foreground rounded-full animate-bounce"></div>
@@ -454,11 +431,11 @@ export default function Hero({ sceneNumber }: { sceneNumber: number }) {
               AIでは作れない体験を目指す
             </h3>
           </div>
-          <div className="mask-left-to-right hero2__anim2 col-span-full row-span-full grid grid-cols-subgrid grid-rows-subgrid">
+          <div className="mask-left-to-right hero2__anim2 col-span-full row-span-full grid grid-cols-subgrid">
             {HERO_2_TEXT.map((item, index) => (
               <div
                 key={index}
-                className={`col-span-4 col-start-${index * 4 + 1} row-start-10`}
+                className={`col-span-4 col-start-${index * 4 + 1} self-end`}
               >
                 <h3 className="text-4xl font-serif mb-4 text-center">
                   {item.title.map((line, i) => (
@@ -492,36 +469,36 @@ export default function Hero({ sceneNumber }: { sceneNumber: number }) {
       <div className="h-[700vh] relative contain-paint">
         <div
           ref={hero3Ref}
-          className="sticky top-0 h-screen wrapper py-4 grid mask-left-to-right"
+          className="sticky top-0 h-screen wrapper py-8 grid mask-left-to-right"
         >
-          <div className="self-end text-4xl-en font-serif">
+          <div className="self-end text-2xl-en font-serif">
             <div className="overflow-hidden">
-              <p className="text-accent hero3__anim">To be...</p>
+              <p className="text-accent hero3__anim italic">To be...</p>
             </div>
-            <ul>
+            <ul className="text-4xl-en">
               <li className="overflow-hidden">
                 <span className="hero3__anim block">
-                  <span className="italic">Frontend</span> Engineer
+                  <span>Frontend</span> Engineer
                 </span>
               </li>
               <li className="overflow-hidden">
                 <span className="hero3__anim block">
-                  <span className="italic">Creative</span> Developer
+                  <span>Creative</span> Developer
                 </span>
               </li>
               <li className="overflow-hidden">
                 <span className="hero3__anim block">
-                  Interactive <span className="italic">Web</span> Engineer
+                  Interactive <span>Web</span> Engineer
                 </span>
               </li>
               <li className="overflow-hidden">
                 <span className="hero3__anim block">
-                  <span className="italic">WebGL / Shader</span> Developer
+                  <span>WebGL / Shader</span> Developer
                 </span>
               </li>
               <li className="overflow-hidden">
                 <span className="hero3__anim block">
-                  <span className="italic">Freelance</span> Frontend Developer
+                  <span>Freelance</span> Frontend Developer
                 </span>
               </li>
             </ul>

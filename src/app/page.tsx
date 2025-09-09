@@ -1,6 +1,7 @@
 import About from "@/features/about/About";
 import PageCanvas from "@/features/canvas/PageCanvas";
 import Contact from "@/features/contact/Contact";
+import Demos from "@/features/demos/Demos";
 import Hero from "@/features/hero/Hero";
 import Skills from "@/features/skills/Skills";
 
@@ -14,7 +15,8 @@ export default function App() {
         <Hero sceneNumber={0} />
         <About sceneNumber={1} />
         <Skills sceneNumber={2} />
-        <Contact sceneNumber={3} />
+        <Demos sceneNumber={3} />
+        <Contact sceneNumber={4} />
       </main>
     </div>
   );

@@ -23,7 +23,7 @@ const TUBE_RADIAL_SEGMENTS = 16;
 const CAMERA_LOOK_AHEAD = 0.02;
 
 export default function AboutScene({ isActive }: { isActive: boolean }) {
-  console.log("aboutScene");
+  // console.log("aboutScene");
 
   const fogRef = useRef(null!);
 
@@ -168,7 +168,7 @@ export default function AboutScene({ isActive }: { isActive: boolean }) {
         far={10}
       />
       <color attach="background" args={["#1a0901"]} />
-      <fog ref={fogRef} attach="fog" args={["#863209", 0, 6]} />
+      <fog ref={fogRef} attach="fog" args={["#782d08", 0, 6]} />
 
       <mesh geometry={NonIndexedTubeGeometry}>
         {/* <tubeGeometry
@@ -176,7 +176,7 @@ export default function AboutScene({ isActive }: { isActive: boolean }) {
         /> */}
         <meshBasicMaterial
           color="#1a0901"
-          // side={BackSide}
+          side={BackSide}
           // transparent
           // opacity={0.1}
         />
@@ -184,7 +184,8 @@ export default function AboutScene({ isActive }: { isActive: boolean }) {
           simplify={true} // Remove some edges from wireframes
           thickness={0.03} // Thinkness of the lines
           colorBackfaces={false} // Whether to draw lines that are facing away from the camera
-          backfaceStroke={"#615f5e"} // Color of the lines that are facing away from the camera
+          backfaceStroke={"#555353"} // Color of the lines that are facing away from the camera
+          side={BackSide}
         />
       </mesh>
 

@@ -6,6 +6,7 @@
 ・gsap progress を css に渡してアニメーション　終わったあとに改善
 ・About 本番でも黄色いあれ出てるならあれならあれする
 ・一通りつくったらデザインアワードサイトで色々吸収してく
+・最後の最後 sceneSwitcher の frames の範囲を狭めて最適化する
 
 ## Typography
 

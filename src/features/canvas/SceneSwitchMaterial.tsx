@@ -8,6 +8,7 @@ export const SceneSwitchMaterial = shaderMaterial(
     uTex1: null as Texture | null,
     uTex2: null as Texture | null,
     uTex3: null as Texture | null,
+    uTex4: null as Texture | null,
   },
   `
   varying vec2 vUv;
@@ -20,6 +21,7 @@ export const SceneSwitchMaterial = shaderMaterial(
     uniform sampler2D uTex1;
     uniform sampler2D uTex2;
     uniform sampler2D uTex3;
+    uniform sampler2D uTex4;
     uniform float uProgress;
     varying vec2 vUv;
 
@@ -28,6 +30,7 @@ export const SceneSwitchMaterial = shaderMaterial(
       vec4 tex1 = texture2D(uTex1, vUv);
       vec4 tex2 = texture2D(uTex2, vUv);
       vec4 tex3 = texture2D(uTex3, vUv);
+      vec4 tex4 = texture2D(uTex4, vUv);
 
       float progressInt = floor(uProgress);
       float progressFract = fract(uProgress);
@@ -35,13 +38,17 @@ export const SceneSwitchMaterial = shaderMaterial(
       progressInt == 0.0
         ? gl_FragColor = mix(tex1, tex0, 1.0 - progressFract)
       : progressInt == 1.0
-      ? gl_FragColor = mix(tex2, tex1, step(progressFract, (vUv.y + (1.0 - vUv.x / 5.0)) * 0.5))
+      ? gl_FragColor = mix(tex2, tex1, 1.0 - progressFract)
       : progressInt == 2.0
-      ? gl_FragColor = mix(tex3, tex2, step(progressFract, (vUv.y + (1.0 - vUv.x / 5.0)) * 0.5))
-      : gl_FragColor = tex3;
+      ? gl_FragColor = mix(tex3, tex2, step(progressFract, 1.0 - vUv.x))
+      : progressInt == 3.0
+      ? gl_FragColor = mix(tex4, tex3, step(progressFract, (vUv.y + (1.0 - vUv.x / 5.0)) * 0.5))
+      : gl_FragColor = tex4;
 
-      #include <tonemapping_fragment>
-      #include <colorspace_fragment>
+      if(uProgress <= 2.0) {
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }
     }
   `
 );
