@@ -151,7 +151,7 @@ export default function HeroScene({ isActive }: { isActive: boolean }) {
   return (
     <>
       <PerspectiveCamera ref={cameraRef} makeDefault position={[0, 10, 40]} />
-      <color attach="background" args={["#1a0901"]} />
+      <color attach="background" args={["#230e05"]} />
       <group ref={groupRef}>
         <mesh position={[0, 0, 0]} rotation-x={-Math.PI / 2}>
           <planeGeometry args={[squareSize, squareSize]} />

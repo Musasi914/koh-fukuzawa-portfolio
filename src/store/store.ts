@@ -158,7 +158,7 @@ export const useParticleStore = create<ParticleStore>()((set) => ({
     // progressを進行
     progressInterval = setInterval(() => {
       set((state) => {
-        const next = state.progress + 0.01;
+        const next = state.progress + 0.02;
         if (next >= 1) {
           clearInterval(progressInterval!);
           progressInterval = null;

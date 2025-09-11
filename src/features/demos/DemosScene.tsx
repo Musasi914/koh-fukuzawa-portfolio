@@ -1,21 +1,19 @@
-import { useVideoTexture } from "@react-three/drei";
+import { MeshReflectorMaterial, useVideoTexture } from "@react-three/drei";
 import { extend, useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import { VideoShaderMaterial } from "./components/VideoShaderMaterial";
-import { Group, ShaderMaterial, SRGBColorSpace } from "three";
-import { useGSAP } from "@gsap/react";
+import { Group, ShaderMaterial } from "three";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 const VideoShaderMaterialComponent = extend(VideoShaderMaterial);
 
-const videoNum = 8;
+const videoNum = 7;
 const videoGap = 2;
-const groupRange = videoNum * videoGap;
+const groupRange = (videoNum + 1.3) * videoGap;
 const videos = [
   "/demos/awaards.webm",
   "/demos/water.webm",
-  "/demos/parallax.webm",
   "/demos/perl.webm",
   "/demos/leniscopy.webm",
   "/demos/morph.webm",
@@ -40,7 +38,6 @@ export default function DemosScene({ isActive }: { isActive: boolean }) {
   const videoTexture4 = useVideoTexture(videos[4]);
   const videoTexture5 = useVideoTexture(videos[5]);
   const videoTexture6 = useVideoTexture(videos[6]);
-  const videoTexture7 = useVideoTexture(videos[7]);
 
   const videoTextures = useMemo(() => {
     return [
@@ -51,9 +48,6 @@ export default function DemosScene({ isActive }: { isActive: boolean }) {
       videoTexture4,
       videoTexture5,
       videoTexture6,
-      videoTexture7,
-      videoTexture0,
-      videoTexture1,
     ];
   }, [
     videoTexture0,
@@ -63,7 +57,6 @@ export default function DemosScene({ isActive }: { isActive: boolean }) {
     videoTexture4,
     videoTexture5,
     videoTexture6,
-    videoTexture7,
   ]);
   useFrame(() => {
     if (!isActive || !videoMaterials.current) return;
@@ -77,11 +70,11 @@ export default function DemosScene({ isActive }: { isActive: boolean }) {
   return (
     <>
       <color attach="background" args={["#000000"]} />
-      <PerspectiveCamera makeDefault position={[0, 0, 2]} />
+      <PerspectiveCamera makeDefault position={[0, 0.2, 2.5]} />
       <group ref={planeGroupRef}>
         {videoTextures.map((videoTexture, index) => (
-          <mesh key={index} position={[index * videoGap - 1, 0, 0]}>
-            <planeGeometry args={[1.8, 1, 7, 8]} />
+          <mesh key={index} position={[index * videoGap + 3.3, 0, 0]}>
+            <planeGeometry args={[1.8, 1, 8, 8]} />
 
             <VideoShaderMaterialComponent
               ref={(el) => {

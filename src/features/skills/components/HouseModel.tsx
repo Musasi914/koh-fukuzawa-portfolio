@@ -30,13 +30,11 @@ type GLTFResult = GLTF & {
 
 const CAMERA_POSITION = [-10, 10, -10] as [number, number, number];
 const CAMERA_ZOOM = 60;
-const CAMERA_LOOK_AT = new Vector3(0, 2, 0);
+const CAMERA_LOOK_AT = new Vector3(0, 3, 0);
 
 export function HouseModel(
   props: React.JSX.IntrinsicElements["group"] & { isActive: boolean }
 ) {
-  console.log("houseModel");
-
   const cameraRef = useRef<THREEOrthographicCamera>(null!);
   const { size } = useThree();
 
@@ -84,6 +82,9 @@ export function HouseModel(
   booksReactTexture.flipY = false;
   baseballTexture.flipY = false;
 
+  // alpha
+  const alphaMap = useTexture("/skills/alpha.jpg");
+
   // 状態
   const focusingSkill = useStore((state) => state.focusingSkill);
   const hoveringSkill = useStore((state) => state.hoveringSkill);
@@ -100,7 +101,6 @@ export function HouseModel(
 
   const currentCameraLookAt = useRef<Vector3>(CAMERA_LOOK_AT.clone());
 
-  console.log(skillsProgress);
   useFrame((_, delta) => {
     if (!isActive) return;
 
@@ -169,29 +169,26 @@ export function HouseModel(
       0.3
     );
 
-    if (skillsProgress <= 0.25) {
+    if (skillsProgress <= 0.3) {
       cameraRef.current.zoom = CAMERA_ZOOM * cameraZoomProgress;
-    } else if (skillsProgress <= 0.4) {
+    } else if (skillsProgress <= 0.4 || skillsProgress > 0.8) {
       easing.damp(
         cameraRef.current,
         "zoom",
         CAMERA_ZOOM * cameraZoomProgress,
-        0.1,
+        0.2,
         delta
       );
-    } else {
+    } else if (skillsProgress <= 0.8) {
       easing.damp(
         cameraRef.current,
         "zoom",
         focusingSkill === null
           ? CAMERA_ZOOM
-          : focusingSkill === "html"
-          ? CAMERA_ZOOM * 2
-          : focusingSkill === "css"
-          ? CAMERA_ZOOM * 2
-          : focusingSkill === "ts"
-          ? CAMERA_ZOOM * 2
-          : focusingSkill === "react"
+          : focusingSkill === "html" ||
+            focusingSkill === "css" ||
+            focusingSkill === "ts" ||
+            focusingSkill === "react"
           ? CAMERA_ZOOM * 2
           : focusingSkill === "webgl"
           ? CAMERA_ZOOM * 3
@@ -215,25 +212,13 @@ export function HouseModel(
       cameraRef.current.position,
       focusingSkill === null
         ? CAMERA_POSITION
-        : focusingSkill === "html"
+        : focusingSkill === "html" || focusingSkill === "css"
         ? [
             CAMERA_POSITION[0] - 15,
             CAMERA_POSITION[1] + 4,
             CAMERA_POSITION[2] + 7,
           ]
-        : focusingSkill === "css"
-        ? [
-            CAMERA_POSITION[0] - 15,
-            CAMERA_POSITION[1] + 4,
-            CAMERA_POSITION[2] + 7,
-          ]
-        : focusingSkill === "ts"
-        ? [
-            CAMERA_POSITION[0] - 12,
-            CAMERA_POSITION[1] + 3,
-            CAMERA_POSITION[2] + 7,
-          ]
-        : focusingSkill === "react"
+        : focusingSkill === "ts" || focusingSkill === "react"
         ? [
             CAMERA_POSITION[0] - 12,
             CAMERA_POSITION[1] + 3,
@@ -267,32 +252,51 @@ export function HouseModel(
     );
 
     // camera look at
-    easing.damp3(
-      currentCameraLookAt.current,
-      focusingSkill === null
-        ? CAMERA_LOOK_AT
-        : focusingSkill === "html"
-        ? htmlModelRef.current.position
-        : focusingSkill === "css"
-        ? cssModelRef.current.position
-        : focusingSkill === "ts"
-        ? tsModelRef.current.position
-        : focusingSkill === "react"
-        ? reactModelRef.current.position
-        : focusingSkill === "webgl"
-        ? lyingModelRef.current.position
-        : focusingSkill === "house"
-        ? CAMERA_LOOK_AT
-        : focusingSkill === "hobby"
-        ? animesModelRef.current.position
-        : focusingSkill === "baseballBat"
-        ? baseballBatModelRef.current.position
-        : focusingSkill === "table"
-        ? onTableModelRef.current.position
-        : CAMERA_LOOK_AT,
-      0.4,
-      delta
-    );
+    if (skillsProgress <= 0.8) {
+      easing.damp3(
+        currentCameraLookAt.current,
+        focusingSkill === null
+          ? CAMERA_LOOK_AT
+          : focusingSkill === "html"
+          ? htmlModelRef.current.position
+          : focusingSkill === "css"
+          ? cssModelRef.current.position
+          : focusingSkill === "ts"
+          ? tsModelRef.current.position
+          : focusingSkill === "react"
+          ? reactModelRef.current.position
+          : focusingSkill === "webgl"
+          ? lyingModelRef.current.position
+          : focusingSkill === "house"
+          ? CAMERA_LOOK_AT
+          : focusingSkill === "hobby"
+          ? animesModelRef.current.position
+          : focusingSkill === "baseballBat"
+          ? baseballBatModelRef.current.position
+          : focusingSkill === "table"
+          ? onTableModelRef.current.position
+          : CAMERA_LOOK_AT,
+        0.4,
+        delta
+      );
+    } else if (skillsProgress >= 0.98) {
+      currentCameraLookAt.current = new Vector3(
+        CAMERA_LOOK_AT.x - skillsProgress * 30,
+        CAMERA_LOOK_AT.y,
+        CAMERA_LOOK_AT.z
+      );
+    } else {
+      easing.damp3(
+        currentCameraLookAt.current,
+        [
+          CAMERA_LOOK_AT.x - skillsProgress * 30,
+          CAMERA_LOOK_AT.y,
+          CAMERA_LOOK_AT.z,
+        ],
+        0.4,
+        delta
+      );
+    }
     cameraRef.current.lookAt(currentCameraLookAt.current);
 
     cameraRef.current.updateProjectionMatrix();
@@ -314,7 +318,11 @@ export function HouseModel(
       />
       <group {...props} dispose={null} ref={houseModelRef}>
         <mesh geometry={nodes["e-Ground"].geometry} position={[0, -0.207, 0]}>
-          <meshBasicMaterial map={groundTexture} />
+          <meshBasicMaterial
+            map={groundTexture}
+            alphaMap={alphaMap}
+            transparent
+          />
         </mesh>
         <mesh geometry={nodes["room-big"].geometry}>
           <meshBasicMaterial map={roomBigTexture} />

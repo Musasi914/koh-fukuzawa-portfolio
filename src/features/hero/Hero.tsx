@@ -206,7 +206,7 @@ export default function Hero({ sceneNumber }: { sceneNumber: number }) {
   return (
     <section ref={heroRef} aria-labelledby="hero-title">
       {/* hero */}
-      <div className="h-[200vh] relative">
+      <div className="h-[150vh] relative">
         <div className="sticky top-0 h-screen contain-paint">
           {/* hero */}
           <div className="wrapper grid h-full py-8">
@@ -404,7 +404,7 @@ export default function Hero({ sceneNumber }: { sceneNumber: number }) {
       {/* hero-2 */}
       <section
         ref={hero2Ref}
-        className="h-[1200vh] relative contain-paint"
+        className="h-[900vh] relative contain-paint"
         aria-labelledby="hero2-title"
       >
         <h2 className="sr-only" id="hero2-title">
@@ -431,7 +431,7 @@ export default function Hero({ sceneNumber }: { sceneNumber: number }) {
               AIでは作れない体験を目指す
             </h3>
           </div>
-          <div className="mask-left-to-right hero2__anim2 col-span-full row-span-full grid grid-cols-subgrid">
+          <div className="mask-left-to-right hero2__anim2 col-span-full row-span-full grid grid-cols-subgrid pb-12">
             {HERO_2_TEXT.map((item, index) => (
               <div
                 key={index}
@@ -466,10 +466,10 @@ export default function Hero({ sceneNumber }: { sceneNumber: number }) {
       </section>
 
       {/* hero-3 */}
-      <div className="h-[700vh] relative contain-paint">
+      <div className="h-[525vh] relative contain-paint">
         <div
           ref={hero3Ref}
-          className="sticky top-0 h-screen wrapper py-8 grid mask-left-to-right"
+          className="sticky top-0 h-screen wrapper py-8 pb-12 grid mask-left-to-right"
         >
           <div className="self-end text-2xl-en font-serif">
             <div className="overflow-hidden">

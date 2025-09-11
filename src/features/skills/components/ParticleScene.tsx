@@ -8,7 +8,6 @@ import { OrbitControls } from "@react-three/drei";
 const ExtendMorphMaterial = extend(MorphMaterial);
 
 export default function ParticleScene() {
-  console.log("ParticleScene");
   useInitializeModels();
 
   const { currentModelPosition, nextModelPosition, modelBufferAttributes } =
@@ -48,7 +47,7 @@ export default function ParticleScene() {
         <ExtendMorphMaterial
           uResolution={resolutionVector}
           uProgress={progress}
-          // blending={AdditiveBlending}
+          blending={AdditiveBlending}
           transparent={true}
           depthWrite={false}
         />

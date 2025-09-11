@@ -163,7 +163,7 @@ export default function About({ sceneNumber }: AboutProps) {
           <h2
             ref={aboutTitleRef}
             id="about-title"
-            className="font-serif text-8xl-en italic mb-4 pl-2 overflow-y-clip"
+            className="font-serif text-8xl-en italic mb-4 pl-2 overflow-y-clip tracking-tight"
           >
             About Me
           </h2>
@@ -209,7 +209,7 @@ export default function About({ sceneNumber }: AboutProps) {
                 <br />
                 SEO最適化やパフォーマンス改善、WordPressサイトの高速化を実現。
                 <br />
-                制作部署ではないながら、ハングリーに仕事をもらい、
+                制作部署ではないながらハングリーに仕事をもらい、
                 <br />
                 数々のLPをデザイナーと連携しつつコーディング。
                 <br />
@@ -237,8 +237,7 @@ export default function About({ sceneNumber }: AboutProps) {
                 3D表現やインタラクティブ技術を活用した、新しいWeb体験の創造
               </li>
               <li>オープンソースコミュニティへの貢献</li>
-              <li>後進のエンジニアの育成や、技術的な知見の共有</li>
-              <li>より高度なGLSLの習得</li>
+              <li>より高度なGLSLやTSLの習得</li>
               <li>
                 WebAssemblyを利用しネイティブレベルのパフォーマンス実現技術の習得
               </li>

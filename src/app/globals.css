@@ -2,16 +2,19 @@
 
 :root {
   --background: #1a0901;
-  --foreground: #efebe9;
+  --foreground: #e7e3e1;
+  --text-color: #aaa6a0;
   --progress: 0;
 
-  --aaa: #ae4818;
+  --test: #493b33;
+  --test2: #ff6b27;
+  --test3: #fb4e2b;
 }
 
 @theme {
   --text-xs: 0.9vw;
   /* --text-sm: 1.1vw; */
-  --text-base: 1.1vw;
+  --text-base: clamp(12px, 1.1vw, 16px);
   --text-base-en: 1.2vw;
   /* --text-lg: 1.4vw; */
   /* --text-xl: 1.6vw; */
@@ -30,8 +33,8 @@
 
   /* --text-9xl: 9.8vw; */
 
-  --color-accent: #df5c1f;
-  --color-accent2: #ae4818;
+  --color-accent: #ff6b27;
+  --color-text: #aaa6a0;
 
   --spacing: 0.3vw;
 }
@@ -48,6 +51,18 @@ body {
   color: var(--foreground);
   font-family: var(--font-roboto), var(--font-noto-sans-jp), sans-serif;
   font-size: var(--text-base);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ff6b27;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 @layer components {

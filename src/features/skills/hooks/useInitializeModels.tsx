@@ -37,7 +37,7 @@ const heart = new ExtrudeGeometry(
   }
 )
   .rotateX(Math.PI)
-  .scale(0.5, 0.5, 0.5);
+  .scale(0.4, 0.4, 0.4);
 
 export default function useInitializeModels() {
   const gltf1 = useGLTF("/skills/particles/html.glb");
@@ -60,24 +60,18 @@ export default function useInitializeModels() {
     const allReady = sources.every(Boolean);
     if (!allReady) return;
 
-    try {
-      const positions = sources.map((m) => getPositionAttribute(m));
-      const maxCount = Math.max(...positions.map((p) => p.count));
-      const attributes = positions.map((p) =>
-        buildPaddedAttribute(p, maxCount)
-      );
+    const positions = sources.map((m) => getPositionAttribute(m));
+    const maxCount = Math.max(...positions.map((p) => p.count));
+    const attributes = positions.map((p) => buildPaddedAttribute(p, maxCount));
 
-      // バッチ更新で再レンダリングを最小化
-      useParticleStore.setState({
-        modelBufferAttributes: attributes,
-        currentModelPosition: attributes[0],
-        nextModelPosition: attributes[0],
-      });
+    // バッチ更新で再レンダリングを最小化
+    useParticleStore.setState({
+      modelBufferAttributes: attributes,
+      currentModelPosition: attributes[0],
+      nextModelPosition: attributes[0],
+    });
 
-      hasInitialized.current = true;
-    } catch (error) {
-      console.error("Error initializing models:", error);
-    }
+    hasInitialized.current = true;
   }, [gltf1, gltf2, gltf3, gltf4, gltf5, gltf6, gltf7, gltf8, gltf9]);
 }
 
