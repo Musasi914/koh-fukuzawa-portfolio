@@ -28,7 +28,7 @@ type GLTFResult = GLTF & {
   };
 };
 
-const CAMERA_POSITION = [-10, 10, -10] as [number, number, number];
+const CAMERA_POSITION = [-10, 10.8, -10] as [number, number, number];
 const CAMERA_ZOOM = 60;
 const CAMERA_LOOK_AT = new Vector3(0, 3, 0);
 
@@ -57,17 +57,17 @@ export function HouseModel(
     booksReactTexture,
     baseballTexture,
   ] = useTexture([
-    "/skills/texture/ground.jpg",
-    "/skills/texture/room-big.jpg",
-    "/skills/texture/room-small.jpg",
-    "/skills/texture/books-3d.jpg",
-    "/skills/texture/onTable.jpg",
-    "/skills/texture/animes.jpg",
-    "/skills/texture/books-css.jpg",
-    "/skills/texture/books-html.jpg",
-    "/skills/texture/books-ts.jpg",
-    "/skills/texture/books-react.jpg",
-    "/skills/texture/bat.jpg",
+    "/skills/texture/ground.webp",
+    "/skills/texture/room-big.webp",
+    "/skills/texture/room-small.webp",
+    "/skills/texture/books-3d.webp",
+    "/skills/texture/onTable.webp",
+    "/skills/texture/animes.webp",
+    "/skills/texture/books-css.webp",
+    "/skills/texture/books-html.webp",
+    "/skills/texture/books-ts.webp",
+    "/skills/texture/books-react.webp",
+    "/skills/texture/bat.webp",
   ]);
 
   groundTexture.flipY = false;
@@ -101,31 +101,31 @@ export function HouseModel(
 
   const currentCameraLookAt = useRef<Vector3>(CAMERA_LOOK_AT.clone());
 
-  useFrame((_, delta) => {
+  useFrame((state, delta) => {
     if (!isActive) return;
 
     // hoverEffect
     easing.damp3(
       htmlModelRef.current.scale,
-      hoveringSkill === "html" ? [1.2, 1.2, 1.03] : [1, 1, 1],
+      hoveringSkill === "html" ? [1.1, 1.1, 1.03] : [1, 1, 1],
       0.1,
       delta
     );
     easing.damp3(
       cssModelRef.current.scale,
-      hoveringSkill === "css" ? [1.2, 1.2, 1.2] : [1, 1, 1],
+      hoveringSkill === "css" ? [1.1, 1.1, 1.1] : [1, 1, 1],
       0.1,
       delta
     );
     easing.damp3(
       tsModelRef.current.scale,
-      hoveringSkill === "ts" ? [1.2, 1.2, 1.03] : [1, 1, 1],
+      hoveringSkill === "ts" ? [1.1, 1.1, 1.03] : [1, 1, 1],
       0.1,
       delta
     );
     easing.damp3(
       reactModelRef.current.scale,
-      hoveringSkill === "react" ? [1.2, 1.2, 1.03] : [1, 1, 1],
+      hoveringSkill === "react" ? [1.07, 1.1, 1.02] : [1, 1, 1],
       0.1,
       delta
     );
@@ -143,7 +143,7 @@ export function HouseModel(
     );
     easing.damp3(
       baseballBatModelRef.current.scale,
-      hoveringSkill === "baseballBat" ? [1.2, 1.2, 1.2] : [1, 1, 1],
+      hoveringSkill === "baseballBat" ? [1.1, 1.1, 1.1] : [1, 1, 1],
       0.1,
       delta
     );
@@ -153,33 +153,34 @@ export function HouseModel(
       0.1,
       delta
     );
-    if (focusingSkill === null) {
-      easing.damp3(
-        houseModelRef.current.scale,
-        hoveringSkill === "house" ? [1.05, 1.05, 1.05] : [1, 1, 1],
-        0.1,
-        delta
-      );
-    }
+    easing.damp3(
+      houseModelRef.current.scale,
+      hoveringSkill === "house" && focusingSkill === null
+        ? [1.05, 1.05, 1.05]
+        : [1, 1, 1],
+      0.1,
+      delta
+    );
 
     // camera zoom
     const cameraZoomProgress = calculateAnimationProgress(
       skillsProgress,
-      0.1,
-      0.3
+      0,
+      0.51
     );
 
-    if (skillsProgress <= 0.3) {
-      cameraRef.current.zoom = CAMERA_ZOOM * cameraZoomProgress;
-    } else if (skillsProgress <= 0.4 || skillsProgress > 0.8) {
+    if (skillsProgress <= 0) {
+      cameraRef.current.zoom =
+        CAMERA_ZOOM * skillsProgress + (1 - skillsProgress) * 5;
+    } else if (skillsProgress <= 0.51 || skillsProgress > 0.9) {
       easing.damp(
         cameraRef.current,
         "zoom",
-        CAMERA_ZOOM * cameraZoomProgress,
+        CAMERA_ZOOM * cameraZoomProgress + (1 - cameraZoomProgress) * 5,
         0.2,
         delta
       );
-    } else if (skillsProgress <= 0.8) {
+    } else if (skillsProgress <= 0.9) {
       easing.damp(
         cameraRef.current,
         "zoom",
@@ -197,7 +198,7 @@ export function HouseModel(
           : focusingSkill === "hobby"
           ? CAMERA_ZOOM * 3
           : focusingSkill === "baseballBat"
-          ? CAMERA_ZOOM * 4
+          ? CAMERA_ZOOM * 3.5
           : focusingSkill === "table"
           ? CAMERA_ZOOM * 2.3
           : CAMERA_ZOOM,
@@ -211,23 +212,35 @@ export function HouseModel(
     easing.damp3(
       cameraRef.current.position,
       focusingSkill === null
-        ? CAMERA_POSITION
+        ? [
+            CAMERA_POSITION[0] - state.pointer.x,
+            CAMERA_POSITION[1] + state.pointer.y,
+            CAMERA_POSITION[2],
+          ]
         : focusingSkill === "html" || focusingSkill === "css"
         ? [
             CAMERA_POSITION[0] - 15,
-            CAMERA_POSITION[1] + 4,
-            CAMERA_POSITION[2] + 7,
+            CAMERA_POSITION[1] + 4 + state.pointer.y / 2,
+            CAMERA_POSITION[2] + 7 + state.pointer.x / 2,
           ]
         : focusingSkill === "ts" || focusingSkill === "react"
         ? [
             CAMERA_POSITION[0] - 12,
-            CAMERA_POSITION[1] + 3,
-            CAMERA_POSITION[2] + 7,
+            CAMERA_POSITION[1] + 3 + state.pointer.y / 2,
+            CAMERA_POSITION[2] + 7 + state.pointer.x / 2,
           ]
         : focusingSkill === "webgl"
-        ? [CAMERA_POSITION[0] - 5, CAMERA_POSITION[1], CAMERA_POSITION[2] + 3]
+        ? [
+            CAMERA_POSITION[0] - 2,
+            CAMERA_POSITION[1] + state.pointer.y / 2,
+            CAMERA_POSITION[2] + state.pointer.x / 2,
+          ]
         : focusingSkill === "house"
-        ? [CAMERA_POSITION[0], CAMERA_POSITION[1], CAMERA_POSITION[2]]
+        ? [
+            CAMERA_POSITION[0] - state.pointer.x,
+            CAMERA_POSITION[1] + state.pointer.y,
+            CAMERA_POSITION[2],
+          ]
         : focusingSkill === "hobby"
         ? [
             CAMERA_POSITION[0] - 15,
@@ -243,8 +256,8 @@ export function HouseModel(
         : focusingSkill === "table"
         ? [
             CAMERA_POSITION[0] - 7,
-            CAMERA_POSITION[1] + 6,
-            CAMERA_POSITION[2] + 4,
+            CAMERA_POSITION[1] + 6 + state.pointer.y / 2,
+            CAMERA_POSITION[2] + 4 + state.pointer.x / 2,
           ]
         : CAMERA_POSITION,
       0.4,
@@ -252,7 +265,7 @@ export function HouseModel(
     );
 
     // camera look at
-    if (skillsProgress <= 0.8) {
+    if (skillsProgress <= 0.82) {
       easing.damp3(
         currentCameraLookAt.current,
         focusingSkill === null
@@ -279,9 +292,9 @@ export function HouseModel(
         0.4,
         delta
       );
-    } else if (skillsProgress >= 0.98) {
+    } else if (skillsProgress >= 0.99) {
       currentCameraLookAt.current = new Vector3(
-        CAMERA_LOOK_AT.x - skillsProgress * 30,
+        CAMERA_LOOK_AT.x - skillsProgress * 50,
         CAMERA_LOOK_AT.y,
         CAMERA_LOOK_AT.z
       );
@@ -289,7 +302,7 @@ export function HouseModel(
       easing.damp3(
         currentCameraLookAt.current,
         [
-          CAMERA_LOOK_AT.x - skillsProgress * 30,
+          CAMERA_LOOK_AT.x - (skillsProgress - 0.82) * 400,
           CAMERA_LOOK_AT.y,
           CAMERA_LOOK_AT.z,
         ],
@@ -316,7 +329,7 @@ export function HouseModel(
         far={100}
         position={CAMERA_POSITION}
       />
-      <group {...props} dispose={null} ref={houseModelRef}>
+      <group {...props} dispose={null}>
         <mesh geometry={nodes["e-Ground"].geometry} position={[0, -0.207, 0]}>
           <meshBasicMaterial
             map={groundTexture}
@@ -324,92 +337,97 @@ export function HouseModel(
             transparent
           />
         </mesh>
-        <mesh geometry={nodes["room-big"].geometry}>
-          <meshBasicMaterial map={roomBigTexture} />
-        </mesh>
-        <mesh geometry={nodes.table.geometry} position={[3.584, 1.994, -0.001]}>
-          <meshBasicMaterial map={roomSmallTexture} />
-        </mesh>
-        <mesh
-          geometry={nodes.chair.geometry}
-          position={[-1.094, 0.649, 2.157]}
-          rotation={[Math.PI, -0.646, Math.PI]}
-        >
-          <meshBasicMaterial map={roomSmallTexture} />
-        </mesh>
+        <group ref={houseModelRef}>
+          <mesh geometry={nodes["room-big"].geometry}>
+            <meshBasicMaterial map={roomBigTexture} />
+          </mesh>
+          <mesh
+            geometry={nodes.table.geometry}
+            position={[3.584, 1.994, -0.001]}
+          >
+            <meshBasicMaterial map={roomSmallTexture} />
+          </mesh>
+          <mesh
+            geometry={nodes.chair.geometry}
+            position={[-1.094, 0.649, 2.157]}
+            rotation={[Math.PI, -0.646, Math.PI]}
+          >
+            <meshBasicMaterial map={roomSmallTexture} />
+          </mesh>
 
-        {/* books 3d */}
-        <mesh
-          ref={lyingModelRef}
-          geometry={nodes["books-lying"].geometry}
-          position={[-0.577, 0.151, -2.909]}
-        >
-          <meshBasicMaterial map={booksLyingTexture} />
-        </mesh>
+          {/* books 3d */}
+          <mesh
+            ref={lyingModelRef}
+            geometry={nodes["books-lying"].geometry}
+            position={[-0.577, 0.151, -2.909]}
+          >
+            <meshBasicMaterial map={booksLyingTexture} />
+          </mesh>
 
-        {/* onTable */}
-        <mesh
-          ref={onTableModelRef}
-          geometry={nodes.onTable.geometry}
-          position={[-2.219, 1.761, 0.77]}
-        >
-          <meshBasicMaterial map={onTableTexture} />
-        </mesh>
+          {/* onTable */}
+          <mesh
+            ref={onTableModelRef}
+            geometry={nodes.onTable.geometry}
+            position={[-2.219, 1.761, 0.77]}
+          >
+            <meshBasicMaterial map={onTableTexture} />
+          </mesh>
 
-        {/* animes */}
-        <mesh
-          ref={animesModelRef}
-          geometry={nodes.animes.geometry}
-          position={[3.557, 3.572, 3.08]}
-          rotation={[Math.PI / 2, 0, 0]}
-        >
-          <meshBasicMaterial map={animesTexture} />
-        </mesh>
+          {/* animes */}
+          <mesh
+            ref={animesModelRef}
+            geometry={nodes.animes.geometry}
+            position={[3.557, 3.572, 3.08]}
+            rotation={[Math.PI / 2, 0, 0]}
+          >
+            <meshBasicMaterial map={animesTexture} />
+          </mesh>
 
-        {/* books css */}
-        <mesh
-          ref={cssModelRef}
-          geometry={nodes["books-css"].geometry}
-          position={[3.522, 2.621, 1.029]}
-        >
-          <meshBasicMaterial map={booksCssTexture} />
-        </mesh>
+          {/* books css */}
+          <mesh
+            ref={cssModelRef}
+            geometry={nodes["books-css"].geometry}
+            position={[3.522, 2.621, 1.029]}
+          >
+            <meshBasicMaterial map={booksCssTexture} />
+          </mesh>
 
-        {/* books html */}
-        <mesh
-          ref={htmlModelRef}
-          geometry={nodes["books-html"].geometry}
-          position={[3.56, 2.643, 3.069]}
-        >
-          <meshBasicMaterial map={booksHtmlTexture} />
-        </mesh>
+          {/* books html */}
+          <mesh
+            ref={htmlModelRef}
+            geometry={nodes["books-html"].geometry}
+            position={[3.56, 2.643, 3.069]}
+          >
+            <meshBasicMaterial map={booksHtmlTexture} />
+          </mesh>
 
-        {/* books ts */}
-        <mesh
-          ref={tsModelRef}
-          geometry={nodes["books-ts"].geometry}
-          position={[3.505, 1.686, 1.033]}
-        >
-          <meshBasicMaterial map={booksTsTexture} />
-        </mesh>
+          {/* books ts */}
+          <mesh
+            ref={tsModelRef}
+            geometry={nodes["books-ts"].geometry}
+            position={[3.505, 1.686, 1.033]}
+          >
+            <meshBasicMaterial map={booksTsTexture} />
+          </mesh>
 
-        {/* books react */}
-        <mesh
-          ref={reactModelRef}
-          geometry={nodes["books-react"].geometry}
-          position={[3.704, 1.631, 2.915]}
-        >
-          <meshBasicMaterial map={booksReactTexture} />
-        </mesh>
+          {/* books react */}
+          <mesh
+            ref={reactModelRef}
+            geometry={nodes["books-react"].geometry}
+            position={[3.704, 1.631, 2.915]}
+          >
+            <meshBasicMaterial map={booksReactTexture} />
+          </mesh>
 
-        {/* baseball */}
-        <mesh
-          ref={baseballBatModelRef}
-          geometry={nodes.baseball.geometry}
-          position={[3.479, 3.59, 1.05]}
-        >
-          <meshBasicMaterial map={baseballTexture} />
-        </mesh>
+          {/* baseball */}
+          <mesh
+            ref={baseballBatModelRef}
+            geometry={nodes.baseball.geometry}
+            position={[3.479, 3.59, 1.05]}
+          >
+            <meshBasicMaterial map={baseballTexture} />
+          </mesh>
+        </group>
       </group>
     </>
   );

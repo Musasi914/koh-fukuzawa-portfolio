@@ -1,13 +1,15 @@
-import { PerspectiveCamera, Wireframe } from "@react-three/drei";
-import { useFrame } from "@react-three/fiber";
+import { PerspectiveCamera, useTexture, Wireframe } from "@react-three/drei";
+import { extend, useFrame } from "@react-three/fiber";
 import {
   BackSide,
   Vector3,
   BufferGeometry,
   Float32BufferAttribute,
   TubeGeometry,
+  PerspectiveCamera as THREEPerspectiveCamera,
+  Mesh,
 } from "three";
-import { useMemo, useCallback, useRef, useEffect } from "react";
+import { useMemo, useCallback, useRef } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import gsap from "gsap";
 import spline from "./constants/spline";
@@ -23,14 +25,11 @@ const TUBE_RADIAL_SEGMENTS = 16;
 const CAMERA_LOOK_AHEAD = 0.02;
 
 export default function AboutScene({ isActive }: { isActive: boolean }) {
-  // console.log("aboutScene");
-
-  const fogRef = useRef(null!);
-
   const aboutProgress = useStore((state) => state.aboutProgress);
   const tubePath = useMemo(() => spline, []);
-  const cameraRef = useRef(null!);
+  const cameraRef = useRef<THREEPerspectiveCamera>(null!);
 
+  // tube内にpoint散りばめ
   const pointPositions = useMemo(() => {
     return Array.from({ length: POINT_COUNT }, (_, index) => {
       const position = tubePath.getPointAt((index / POINT_COUNT) % 1);
@@ -73,8 +72,6 @@ export default function AboutScene({ isActive }: { isActive: boolean }) {
 
     // 位置、法線、UV座標を取得
     const positions = tubeGeometry.getAttribute("position");
-    // const normals = tubeGeometry.getAttribute("normal");
-    // const uvs = tubeGeometry.getAttribute("uv");
 
     // インデックス情報を取得
     const indices = tubeGeometry.getIndex();
@@ -92,19 +89,6 @@ export default function AboutScene({ isActive }: { isActive: boolean }) {
         newPositions[i * 3] = positions.getX(vertexIndex);
         newPositions[i * 3 + 1] = positions.getY(vertexIndex);
         newPositions[i * 3 + 2] = positions.getZ(vertexIndex);
-
-        // // 法線
-        // if (normals) {
-        //   newNormals[i * 3] = normals.getX(vertexIndex);
-        //   newNormals[i * 3 + 1] = normals.getY(vertexIndex);
-        //   newNormals[i * 3 + 2] = normals.getZ(vertexIndex);
-        // }
-
-        // // UV座標
-        // if (uvs) {
-        //   newUvs[i * 2] = uvs.getX(vertexIndex);
-        //   newUvs[i * 2 + 1] = uvs.getY(vertexIndex);
-        // }
       }
 
       // 新しいジオメトリに属性を設定
@@ -112,18 +96,6 @@ export default function AboutScene({ isActive }: { isActive: boolean }) {
         "position",
         new Float32BufferAttribute(newPositions, 3)
       );
-      // if (normals) {
-      //   nonIndexedGeometry.setAttribute(
-      //     "normal",
-      //     new Float32BufferAttribute(newNormals, 3)
-      //   );
-      // }
-      // if (uvs) {
-      //   nonIndexedGeometry.setAttribute(
-      //     "uv",
-      //     new Float32BufferAttribute(newUvs, 2)
-      //   );
-      // }
     } else {
       // インデックスがない場合はそのままコピー
       nonIndexedGeometry.copy(tubeGeometry);
@@ -139,12 +111,16 @@ export default function AboutScene({ isActive }: { isActive: boolean }) {
   const updateCamera = useCallback(
     (
       camera: { position: Vector3; lookAt: (target: Vector3) => void },
-      progress: number
+      progress: number,
+      state: { pointer: { x: number; y: number } }
     ) => {
       const position = tubePath.getPointAt(progress);
       const nextT = progress + CAMERA_LOOK_AHEAD;
       if (nextT > 1) return;
       const lookAt = tubePath.getPointAt(nextT);
+
+      position.x -= state.pointer.x / 80;
+      position.y += state.pointer.y / 80;
 
       camera.position.copy(position);
       camera.lookAt(lookAt);
@@ -152,10 +128,42 @@ export default function AboutScene({ isActive }: { isActive: boolean }) {
     [tubePath]
   );
 
-  // フレーム更新でprogressを更新,カメラ位置を更新
-  useFrame(() => {
+  // 途中のプリミティブ達
+  const sphereRef = useRef<Mesh>(null!);
+  const boxRef = useRef<Mesh>(null!);
+  const coneRef = useRef<Mesh>(null!);
+
+  // スフィアの位置
+  const spherePosition = useMemo(() => {
+    return tubePath.getPointAt(0.39).clone().add(new Vector3(0, 0.5, 0));
+  }, []);
+
+  // ボックスの位置
+  const matcapTexture = useTexture("/about/matcap.png");
+  const boxPosition = useMemo(() => {
+    return tubePath.getPointAt(0.56).clone().add(new Vector3(0.4, -0.1, 0));
+  }, []);
+
+  // コーンの位置
+  const conePosition = useMemo(() => {
+    return tubePath.getPointAt(0.72).clone().add(new Vector3(0.38, -0.2, -0.6));
+  }, []);
+
+  // トーラスの位置
+  const torusPosition = useMemo(() => {
+    return tubePath.getPointAt(0.88).clone().add(new Vector3(0, 0, 0));
+  }, []);
+
+  useFrame((state, delta) => {
     if (!isActive) return;
-    updateCamera(cameraRef.current, aboutProgress);
+    updateCamera(cameraRef.current, aboutProgress, state);
+
+    sphereRef.current.rotation.x += delta * 0.3;
+    sphereRef.current.rotation.y += delta * 0.3;
+    boxRef.current.rotation.x += delta * 0.3;
+    boxRef.current.rotation.y += delta * 0.3;
+    // coneRef.current.rotation.x += delta * 0.3;
+    coneRef.current.rotation.y += delta * 0.3;
   });
 
   return (
@@ -165,21 +173,13 @@ export default function AboutScene({ isActive }: { isActive: boolean }) {
         makeDefault
         fov={75}
         near={0.1}
-        far={10}
+        far={12}
       />
       <color attach="background" args={["#1a0901"]} />
-      <fog ref={fogRef} attach="fog" args={["#782d08", 0, 6]} />
+      <fog attach="fog" args={["#782d08", 0, 6]} />
 
       <mesh geometry={NonIndexedTubeGeometry}>
-        {/* <tubeGeometry
-          args={[tubePath, TUBE_SEGMENTS, TUBE_RADIUS, TUBE_RADIAL_SEGMENTS]}
-        /> */}
-        <meshBasicMaterial
-          color="#1a0901"
-          side={BackSide}
-          // transparent
-          // opacity={0.1}
-        />
+        <meshBasicMaterial color="#1a0901" side={BackSide} />
         <Wireframe
           simplify={true} // Remove some edges from wireframes
           thickness={0.03} // Thinkness of the lines
@@ -198,6 +198,42 @@ export default function AboutScene({ isActive }: { isActive: boolean }) {
           sizeAttenuation
         />
       </points>
+
+      {/* オブジェクトコーナー */}
+      {/* sphere */}
+      <mesh
+        ref={sphereRef}
+        position={spherePosition}
+        rotation={[Math.PI / 4, 0, 0]}
+      >
+        <icosahedronGeometry args={[0.22]} />
+        <meshMatcapMaterial matcap={matcapTexture} color={"#ff631a"} />
+      </mesh>
+
+      {/* box */}
+      <mesh
+        ref={boxRef}
+        position={boxPosition}
+        rotation={[Math.PI / 3, Math.PI / 4, 0]}
+      >
+        <boxGeometry args={[0.25, 0.25, 0.25]} />
+        <meshMatcapMaterial matcap={matcapTexture} color={"#ff631a"} />
+      </mesh>
+
+      {/* cone */}
+      <mesh
+        ref={coneRef}
+        position={conePosition}
+        rotation={[0, 0, -Math.PI / 9]}
+      >
+        <coneGeometry args={[0.2, 0.6, 16]} />
+        <meshMatcapMaterial matcap={matcapTexture} color={"#ff631a"} />
+      </mesh>
+
+      <mesh position={torusPosition} rotation={[0, 0, 0]}>
+        <torusGeometry args={[0.2, 0.05, 16, 32]} />
+        <meshMatcapMaterial matcap={matcapTexture} color={"#ff631a"} />
+      </mesh>
     </>
   );
 }

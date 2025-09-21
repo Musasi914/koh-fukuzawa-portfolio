@@ -14,7 +14,7 @@ export const SceneSwitchMaterial = shaderMaterial(
   varying vec2 vUv;
   void main() {
     vUv = uv;
-    gl_Position = vec4(position, 1.0);
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
   }`,
   `
     uniform sampler2D uTex0;
@@ -42,7 +42,7 @@ export const SceneSwitchMaterial = shaderMaterial(
       : progressInt == 2.0
       ? gl_FragColor = mix(tex3, tex2, step(progressFract, 1.0 - vUv.x))
       : progressInt == 3.0
-      ? gl_FragColor = mix(tex4, tex3, step(progressFract, (vUv.y + (1.0 - vUv.x / 5.0)) * 0.5))
+      ? gl_FragColor = mix(tex4, tex3, 1.0 - progressFract)
       : gl_FragColor = tex4;
 
       if(uProgress <= 2.0) {

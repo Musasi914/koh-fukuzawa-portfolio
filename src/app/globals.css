@@ -1,40 +1,41 @@
 @import "tailwindcss";
 
 :root {
-  --background: #1a0901;
-  --foreground: #e7e3e1;
+  --background: #140a06;
+  --foreground: #e5e1df;
   --text-color: #aaa6a0;
   --progress: 0;
 
   --test: #493b33;
-  --test2: #ff6b27;
-  --test3: #fb4e2b;
+  --test2: #ff631a;
 }
 
 @theme {
   --text-xs: 0.9vw;
   /* --text-sm: 1.1vw; */
-  --text-base: clamp(12px, 1.1vw, 16px);
-  --text-base-en: 1.2vw;
+  --text-base: clamp(13.4px, 1.1vw, 16px);
+  --text-base-en: clamp(14px, 1.2vw, 16.6px);
   /* --text-lg: 1.4vw; */
   /* --text-xl: 1.6vw; */
   --text-2xl: 1.7vw;
   --text-2xl-en: 2vw;
   /* --text-3xl: 2.4vw; */
-  --text-4xl: 2.3vw;
-  --text-4xl-en: 2.6vw;
+  --text-4xl: clamp(20px, 2.3vw, 29px);
+  --text-4xl-en: clamp(20px, 2.6vw, 33px);
   --text-4xl--line-height: 1.3;
   /* --text-5xl: 3.7vw; */
   --text-6xl: 4.6vw;
   /* --text-7xl: 5.6vw; */
   --text-8xl: 7.5vw;
   --text-8xl-en: 9vw;
-  --text-8xl-en--line-height: 1.1;
+  --text-8xl-en--line-height: 1;
 
   /* --text-9xl: 9.8vw; */
 
-  --color-accent: #ff6b27;
-  --color-text: #aaa6a0;
+  --color-accent: #ff631a;
+  --color-accent-dark: #993b0f;
+  --color-accent-light: #ffdfd1;
+  --color-textgray: #aaa6a0;
 
   --spacing: 0.3vw;
 }
@@ -46,28 +47,42 @@
   --font-serif: var(--font-playfair-display), var(--font-noto-serif-jp), serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-roboto), var(--font-noto-sans-jp), sans-serif;
-  font-size: var(--text-base);
-}
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-roboto), var(--font-noto-sans-jp), sans-serif;
+    font-size: var(--text-base);
+    font-weight: 500;
+  }
 
-::-webkit-scrollbar {
-  width: 8px;
-}
+  ::selection {
+    background: var(--color-accent);
+    color: var(--foreground);
+  }
 
-::-webkit-scrollbar-thumb {
-  background: #ff6b27;
-}
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
 
-::-webkit-scrollbar-track {
-  background: transparent;
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-accent);
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--color-accent-light),
+      0 0 0 4px var(--color-accent);
+  }
 }
 
 @layer components {
   .wrapper {
-    @apply w-11/12 mx-auto;
+    @apply pl-[8vw] pr-[8vw] max-w-screen-2xl mx-auto;
   }
   .grid-wrapper {
     @apply grid grid-cols-12 gap-4 grid-rows-12 py-8;

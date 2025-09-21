@@ -2,27 +2,95 @@
 
 import { useRef } from "react";
 import ContactForm from "./components/ContactForm";
+import { useStore } from "@/store/store";
+import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { calculateAnimationProgress } from "@/utils/manageProgress";
+import gsap from "gsap";
 
 export default function Contact({ sceneNumber }: { sceneNumber: number }) {
   const contactRef = useRef<HTMLDivElement>(null!);
+  const setContactProgress = useStore((state) => state.setContactProgress);
 
+  useGSAP(() => {
+    ScrollTrigger.create({
+      trigger: contactRef.current,
+      start: "top bottom",
+      end: "bottom bottom",
+      fastScrollEnd: true,
+      preventOverlaps: true,
+      onUpdate: ({ progress }) => {
+        setContactProgress(progress);
+
+        // progressbar
+        const barForegroundProgress = calculateAnimationProgress(
+          progress,
+          0.1,
+          0.9
+        );
+        gsap.set("#bar-foreground", {
+          width: barForegroundProgress * 100 + "%",
+        });
+        const barForegroundColorChangeProgress = calculateAnimationProgress(
+          progress,
+          0.9,
+          0.96
+        );
+        gsap.set("#bar-foreground", {
+          opacity: 1 - barForegroundColorChangeProgress,
+        });
+        if (progress > 0.96) {
+          gsap.set("#bar-foreground", {
+            width: 0,
+            opacity: 1,
+          });
+        }
+      },
+    });
+  }, []);
   return (
     <section ref={contactRef} className="relative">
-      <div className="h-[200vh] top-0 wrapper grid-wrapper">
-        <div className="col-span-full row-span-2">
-          <h2 className="text-8xl font-serif italic">Contact</h2>
-          <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Alias
-            voluptatum itaque modi debitis ipsa culpa odio, amet, error numquam
-            libero quisquam nostrum ducimus tempore. Illo vero iure sunt eveniet
-            velit.
-          </p>
-        </div>
-      </div>
+      <div className="h-[300vh]"></div>
       <div>
         <div className="bg-linear-to-b from-transparent to-background h-[20vh]"></div>
-        <div className="bg-background">
-          <ContactForm />
+        <div className="min-h-screen grid place-items-center bg-background py-20">
+          <div className="wrapper">
+            <hgroup className="flex items-end gap-8">
+              <h2 className="text-8xl font-serif italic">
+                <span className="italic text-accent">Contact</span> me
+              </h2>
+              <p className="font-bold text-4xl flex items-center gap-2">
+                <span className="inline-block w-8 h-1 bg-foreground"></span>
+                お問い合わせ
+              </p>
+            </hgroup>
+            <div className="mt-8 space-y-4">
+              <p>
+                Webサイト制作・改善のご依頼やご相談は、下記フォームよりお気軽にご連絡ください。
+                <br />
+                ご依頼いただいた場合は、詳細を伺うための簡単な質問フォームをお送りいたします。
+              </p>
+              <p>
+                当サイトの改善案を教えてくれる先生や、学習仲間を探している方でもお気軽にどうぞ！
+              </p>
+              <p>
+                万が一フォームから送信できない場合は、
+                <a
+                  className="underline"
+                  href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#102;&#117;&#122;&#101;&#107;&#111;&#117;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;"
+                >
+                  こちら
+                </a>
+                より直接ご連絡いただけますと幸いです。
+                <br />
+                いただいた情報はお問い合わせへの対応のみに利用し、第三者に提供することはありません。
+              </p>
+              <p>是非一緒に素敵なサイトをつくりましょう!</p>
+            </div>
+            <div className="mt-16">
+              <ContactForm />
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -51,25 +51,18 @@ export default function ContactForm() {
   return (
     <form action={formAction}>
       <div>
-        <div className="wrapper grid grid-cols-12 gap-4">
-          <div className="col-span-full">
-            <p>
-              ご依頼のお問い合わせは下記フォームからお願いします。
-              <br />
-              内容を確認後、ご連絡させていただきます。
-            </p>
-          </div>
+        <div className="grid grid-cols-12 gap-4">
           <div className="col-span-6">
             <label className="flex flex-col">
-              {/* <span className="after:content-['*'] after:text-accent after:ml-1">
-                名前
-              </span> */}
+              <span className="ml-2">
+                名前<span className="text-accent">（必須）</span>
+              </span>
               <input
                 onBlur={handleBlur}
                 type="name"
                 name="name"
-                placeholder="Your name"
-                className="w-ful bg-white/20 rounded focus:ring-2 focus:ring-indigo-200 outline-none py-1 px-3 leading-8"
+                placeholder="例: 山田 太郎"
+                className="bg-foreground/20 rounded-lg px-6 py-4"
               />
               {state.errors.name &&
                 state.errors.name.map((error) => (
@@ -84,15 +77,15 @@ export default function ContactForm() {
           </div>
           <div className="col-span-6">
             <label className="flex flex-col">
-              {/* <span className="after:content-['*'] after:text-accent after:ml-1">
-                メールアドレス
-              </span> */}
+              <span className="ml-2">
+                メールアドレス<span className="text-accent">（必須）</span>
+              </span>
               <input
                 onBlur={handleBlur}
                 type="email"
                 name="email"
-                placeholder="Your email"
-                className="w-ful bg-white/20 rounded focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none py-1 px-3 leading-8"
+                placeholder="例: taro.yamada@example.com"
+                className="bg-foreground/20 rounded-lg px-6 py-4"
               />
               {state.errors.email &&
                 state.errors.email.map((error) => (
@@ -107,13 +100,13 @@ export default function ContactForm() {
           </div>
           <div className="col-span-full">
             <label className="flex flex-col">
-              {/* <span className="after:content-['*'] after:text-accent after:ml-1">
-                メッセージ
-              </span> */}
+              <span className="ml-2">
+                メッセージ<span className="text-accent">（必須）</span>
+              </span>
               <textarea
                 name="message"
-                placeholder="Your message"
-                className="w-ful bg-white/20 rounded focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none py-1 px-3 leading-8"
+                placeholder="ご依頼、ご相談内容をご記入ください。(1000文字以内)"
+                className="min-h-32 bg-foreground/20 rounded-lg px-6 py-4 resize-none"
                 onBlur={handleBlur}
               />
               {state.errors.message &&
@@ -130,10 +123,23 @@ export default function ContactForm() {
             </label>
           </div>
           <div>
-            <button type="submit" className="">
-              Submit
+            <button
+              type="submit"
+              className="bg-accent px-6 py-4 rounded-lg cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              disabled={
+                Boolean(clientErrors.name) ||
+                Boolean(clientErrors.email) ||
+                Boolean(clientErrors.message)
+              }
+            >
+              {state.success ? "送信済み" : "送信"}
             </button>
           </div>
+          {state.success && (
+            <p className="col-span-full text-accent mt-2">
+              メッセージを送信しました。確認いたしますので、しばらくお待ちください。
+            </p>
+          )}
         </div>
       </div>
     </form>

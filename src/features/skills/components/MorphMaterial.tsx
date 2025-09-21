@@ -54,7 +54,7 @@ export const MorphMaterial = shaderMaterial(
 
       vec4 mvPosition = modelViewMatrix * vec4(newPosition, 1.0);
       gl_Position = projectionMatrix * mvPosition;
-      gl_PointSize = 1.2 * uResolution.y;
+      gl_PointSize = 0.5 * uResolution.y;
       gl_PointSize *= 1.0 / -mvPosition.z;
     }
   `,

@@ -104,6 +104,9 @@ EC サイトのフロントサイドのメンテナンス。
 毎日新しい技術を学び、実践的なプロジェクトに取り組むことで、
 技術力と創造性を高め続けています。そして、このポートフォリオを作成しました。 -->
 
+現在は webgl や Three.js などの 3D 表現技術の習得に励んでいます。
+勉強することが尽きず楽しいです。
+
 ## 4. Skills
 
 ・HTML
@@ -173,7 +176,7 @@ SUGGESTION: 人クリックでパーティクルが自分の顔　画像を読�
 - [ ] 業界別の営業ノウハウ
 - [ ] 市場動向・トレンドへの理解
 
-学習背景（書籍・教材・three.js journey 完走など）
+学習背景（書籍・教材・Three.js journey 完走など）
 
 学習の軌跡：
 
@@ -197,7 +200,47 @@ SUGGESTION: 人クリックでパーティクルが自分の顔　画像を読�
 　- 課題と解決策（「パフォーマンス最適化のために〇〇した」など）
 　- GitHub リンク / 公開サイトリンク
 
-## 6. お問い合わせ・申し込み
+・awwwwards-like
+学習内容：インタラクティブなハンバーガーメニューと 3D モデルを用いたデザインの練習
+使用技術：React, Next.js, TS, react-Three-fiber, Gsap, TailwindCSS, lenis
+GitHub リンク https://github.com/Musasi914/awaaards-like
+8/13
+
+・水面
+学習内容：glsl GPGPU の練習
+使用技術：Three.js
+8/11
+
+・ホテル
+学習内容：半年ぶりの Next.js の復習
+使用技術：React, Next.js, TS, TailwindCSS, lenis
+GitHub https://github.com/Musasi914/hotel-visually
+7/16
+
+・Lenis 様公式サイト模写
+学習内容：GSAP 練習、shadcn/ui の試用
+使用技術：React, TS, TailwindCSS, Gsap, lenis
+GitHub リンク https://github.com/Musasi914/lenis-copy
+7/8
+
+・ロゴからの商品
+学習内容：パーティクルの動きでロゴから商品になるという感じをやってみたかったので実装。
+使用技術：Three.js
+8/12
+
+・カードの動き
+学習内容：MPA のページ遷移アニメーション
+使用技術：HTML, CSS, TS, GSAP, swup
+https://github.com/Musasi914/eduardbodak
+6/28
+
+・斧紹介サイト的な
+学習内容：GSAP を用いた初のサイト模写。
+使用技術：HTML, CSS, TS, GSAP, Three.js
+https://github.com/Musasi914/sofi
+6/18
+
+##6. お問い合わせ・申し込み
 
 メール
 
@@ -215,7 +258,7 @@ GitHub アクティビティ
 　例：
 　- Web サイト制作（React / Next.js）
 　- LP 制作（アニメーション・スクロール演出）
-　- 3D 表現やインタラクションの実装（three.js / r3f）
+　- 3D 表現やインタラクションの実装（Three.js / r3f）
 
 - [ ] お問い合わせフォーム
 - [ ] 電話・メール連絡先
@@ -248,3 +291,5 @@ GitHub アクティビティ
 - 定期的なコンテンツ更新
 - 顧客の課題解決に焦点を当てた構成
 - 行動喚起（CTA）の適切な配置
+
+<!-- footer -->
