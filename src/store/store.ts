@@ -2,6 +2,10 @@ import { BufferAttribute } from "three";
 import { create } from "zustand";
 
 type State = {
+  // ページローディング用
+  isPageLoading: boolean;
+  setIsPageLoading: (isPageLoading: boolean) => void;
+
   // シーン切り替え用
   sceneProgress: number;
   setSceneProgress: (sceneProgress: number) => void;
@@ -73,6 +77,11 @@ type State = {
 };
 
 export const useStore = create<State>()((set) => ({
+  // ページローディング用
+  isPageLoading: true,
+  setIsPageLoading: (isPageLoading: boolean) => set({ isPageLoading }),
+
+  // シーン切り替え用
   sceneProgress: 0,
   setSceneProgress: (sceneProgress: number) => set({ sceneProgress }),
 

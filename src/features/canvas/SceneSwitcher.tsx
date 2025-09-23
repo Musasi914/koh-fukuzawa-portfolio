@@ -1,7 +1,7 @@
 import { useStore } from "@/store/store";
 import { SceneSwitchMaterial } from "@/features/canvas/SceneSwitchMaterial";
 import { extend, useThree } from "@react-three/fiber";
-import { memo, useRef } from "react";
+import { memo, Suspense, useRef } from "react";
 import { ShaderMaterial } from "three";
 import { RenderTexture } from "@react-three/drei";
 import HeroScene from "@/features/hero/HeroScene";
@@ -19,8 +19,6 @@ const MemoizedDemosScene = memo(DemosScene);
 const MemoizedContactScene = memo(ContactScene);
 
 export default function SceneSwitcher() {
-  console.log("sceneSwitcher");
-
   const { viewport } = useThree();
 
   const sceneProgress = useStore((state) => state.sceneProgress);
@@ -49,20 +47,24 @@ export default function SceneSwitcher() {
         <RenderTexture attach="uTex2" frames={skillsFrames}>
           <MemoizedSkillsScene isActive={skillsFrames > 0} />
         </RenderTexture>
-        <RenderTexture
-          attach="uTex3"
-          frames={demosFrames}
-          stencilBuffer={false}
-        >
-          <MemoizedDemosScene isActive={demosFrames > 0} />
-        </RenderTexture>
-        <RenderTexture
-          attach="uTex4"
-          frames={contactFrames}
-          stencilBuffer={false}
-        >
-          <MemoizedContactScene isActive={contactFrames > 0} />
-        </RenderTexture>
+        <Suspense>
+          <RenderTexture
+            attach="uTex3"
+            frames={demosFrames}
+            stencilBuffer={false}
+          >
+            <MemoizedDemosScene isActive={demosFrames > 0} />
+          </RenderTexture>
+        </Suspense>
+        <Suspense>
+          <RenderTexture
+            attach="uTex4"
+            frames={contactFrames}
+            stencilBuffer={false}
+          >
+            <MemoizedContactScene isActive={contactFrames > 0} />
+          </RenderTexture>
+        </Suspense>
       </SwitchMaterial>
     </mesh>
   );

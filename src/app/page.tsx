@@ -3,11 +3,13 @@ import PageCanvas from "@/features/canvas/PageCanvas";
 import Contact from "@/features/contact/Contact";
 import Demos from "@/features/demos/Demos";
 import Hero from "@/features/hero/Hero";
+import Loading from "@/features/loading/Loading";
 import Skills from "@/features/skills/Skills";
 
 export default function App() {
   return (
     <div>
+      <Loading />
       <div className="fixed w-full h-screen -z-10">
         <PageCanvas />
       </div>

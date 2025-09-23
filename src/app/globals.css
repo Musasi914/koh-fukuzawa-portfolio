@@ -23,6 +23,7 @@
   --text-4xl: clamp(20px, 2.3vw, 29px);
   --text-4xl-en: clamp(20px, 2.6vw, 33px);
   --text-4xl--line-height: 1.3;
+  --text-4xl-en--line-height: 1.4;
   /* --text-5xl: 3.7vw; */
   --text-6xl: 4.6vw;
   /* --text-7xl: 5.6vw; */
@@ -54,6 +55,7 @@
     font-family: var(--font-roboto), var(--font-noto-sans-jp), sans-serif;
     font-size: var(--text-base);
     font-weight: 500;
+    line-height: 1.5;
   }
 
   ::selection {
@@ -82,7 +84,7 @@
 
 @layer components {
   .wrapper {
-    @apply pl-[8vw] pr-[8vw] max-w-screen-2xl mx-auto;
+    @apply pl-[8vw] pr-[8vw] max-w-screen-2xl mx-auto w-full;
   }
   .grid-wrapper {
     @apply grid grid-cols-12 gap-4 grid-rows-12 py-8;

@@ -51,7 +51,7 @@ export default function Contact({ sceneNumber }: { sceneNumber: number }) {
   return (
     <section ref={contactRef} className="relative">
       <div className="h-[300vh]"></div>
-      <div>
+      <div id="contact">
         <div className="bg-linear-to-b from-transparent to-background h-[20vh]"></div>
         <div className="min-h-screen grid place-items-center bg-background py-20">
           <div className="wrapper">

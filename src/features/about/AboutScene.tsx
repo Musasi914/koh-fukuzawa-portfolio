@@ -119,7 +119,7 @@ export default function AboutScene({ isActive }: { isActive: boolean }) {
       if (nextT > 1) return;
       const lookAt = tubePath.getPointAt(nextT);
 
-      position.x -= state.pointer.x / 80;
+      position.x += state.pointer.x / 80;
       position.y += state.pointer.y / 80;
 
       camera.position.copy(position);
@@ -139,7 +139,7 @@ export default function AboutScene({ isActive }: { isActive: boolean }) {
   }, []);
 
   // ボックスの位置
-  const matcapTexture = useTexture("/about/matcap.png");
+  const matcapTexture = useTexture("/about/matcap.webp");
   const boxPosition = useMemo(() => {
     return tubePath.getPointAt(0.56).clone().add(new Vector3(0.4, -0.1, 0));
   }, []);

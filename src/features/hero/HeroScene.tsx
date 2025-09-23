@@ -1,7 +1,6 @@
 import { useMemo, useRef } from "react";
 import { extend, useFrame, useThree } from "@react-three/fiber";
 import { Grid, PerspectiveCamera } from "@react-three/drei";
-import gsap from "gsap";
 import {
   BufferGeometry,
   Float32BufferAttribute,
@@ -96,7 +95,7 @@ export default function HeroScene({ isActive }: { isActive: boolean }) {
     groupRef.current.rotation.y += delta * 0.2;
 
     // ゲートのノイズ減衰
-    const noiseDecayProgress = gsap.utils.mapRange(0.1, 1, 0, 1, heroProgress);
+    const noiseDecayProgress = calculateAnimationProgress(heroProgress, 0.1, 1);
     gateMaterialRef.current.uniforms.uNoiseDecay.value = noiseDecayProgress;
 
     // ポイントuTime

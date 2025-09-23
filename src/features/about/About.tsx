@@ -18,32 +18,89 @@ type AboutProps = {
 
 export default function About({ sceneNumber }: AboutProps) {
   // base
-  const aboutRef = useRef<HTMLDivElement>(null!);
+  const aboutRef = useRef<HTMLDivElement>(null);
   const temp = useRef(0);
   const setSceneProgress = useStore((state) => state.setSceneProgress);
   const setAboutProgress = useStore((state) => state.setAboutProgress);
 
   // animation title
-  const aboutTitleRef = useRef<HTMLHeadingElement>(null!);
-  const aboutTextRef = useRef<HTMLParagraphElement>(null!);
-  const aboutSubTitleRef = useRef<HTMLParagraphElement>(null!);
-  const aboutHgroupRef = useRef<HTMLDivElement>(null!);
+  const aboutTitleRef = useRef<HTMLHeadingElement>(null);
+  const aboutTextRef = useRef<HTMLParagraphElement>(null);
+  const aboutSubTitleRef = useRef<HTMLParagraphElement>(null);
+  const aboutHgroupRef = useRef<HTMLDivElement>(null);
 
   // animation about
-  const mainText1Ref = useRef<HTMLParagraphElement>(null!);
-  const mainText2Ref = useRef<HTMLParagraphElement>(null!);
-  const mainText3Ref = useRef<HTMLParagraphElement>(null!);
+  const mainText1Ref = useRef<HTMLParagraphElement>(null);
+  const mainText2Ref = useRef<HTMLParagraphElement>(null);
+  const mainText3Ref = useRef<HTMLParagraphElement>(null);
 
-  const about1ShowRef = useRef<HTMLDivElement>(null!);
-  const about1FeedRef = useRef<HTMLDivElement>(null!);
-  const about2ShowRef = useRef<HTMLDivElement>(null!);
-  const about2FeedRef = useRef<HTMLDivElement>(null!);
-  const about3Ref = useRef<HTMLDivElement>(null!);
-  const about4Ref = useRef<HTMLDivElement>(null!);
+  const about1ShowRef = useRef<HTMLDivElement>(null);
+  const about1FeedRef = useRef<HTMLDivElement>(null);
+  const about2ShowRef = useRef<HTMLDivElement>(null);
+  const about2FeedRef = useRef<HTMLDivElement>(null);
+  const about3Ref = useRef<HTMLDivElement>(null);
+  const about4Ref = useRef<HTMLDivElement>(null);
 
-  const aboutFeedRef = useRef<HTMLDivElement>(null!);
+  const aboutFeedRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
+    // 必要なrefが存在するかチェック
+    if (
+      !aboutTitleRef.current ||
+      !aboutTextRef.current ||
+      !aboutSubTitleRef.current ||
+      !aboutHgroupRef.current ||
+      !mainText1Ref.current ||
+      !mainText2Ref.current ||
+      !mainText3Ref.current ||
+      !about1ShowRef.current ||
+      !about1FeedRef.current ||
+      !about2ShowRef.current ||
+      !about2FeedRef.current ||
+      !about3Ref.current ||
+      !about4Ref.current ||
+      !aboutFeedRef.current
+    ) {
+      return;
+    }
+
+    // アニメーション進行度の定数
+    const ANIMATION_CONSTANTS = {
+      // Progress bar
+      BAR_FOREGROUND_START: 0.1,
+      BAR_FOREGROUND_END: 0.9,
+      BAR_COLOR_CHANGE_START: 0.9,
+      BAR_COLOR_CHANGE_END: 0.96,
+
+      // Title animation
+      TITLE_START: 0.08,
+      TITLE_END: 0.13,
+      TITLE_TEXT_START: 0.13,
+      TITLE_TEXT_END: 0.16,
+      SUBTITLE_START: 0.14,
+      SUBTITLE_END: 0.17,
+      HGROUP_START: 0.25,
+      HGROUP_END: 0.315,
+
+      // Main content animation
+      MAIN_TEXT1_START: 0.38,
+      MAIN_TEXT1_END: 0.42,
+      ABOUT1_SHOW_START: 0.39,
+      ABOUT1_SHOW_END: 0.43,
+      ABOUT2_SHOW_START: 0.4,
+      ABOUT2_SHOW_END: 0.44,
+      MAIN_TEXT2_START: 0.55,
+      MAIN_TEXT2_END: 0.59,
+      MAIN_TEXT3_START: 0.72,
+      MAIN_TEXT3_END: 0.76,
+
+      // About feed animation
+      ABOUT_OPACITY_START: 0.88,
+      ABOUT_OPACITY_END: 0.936,
+      SCENE_PROGRESS_START: 0.93,
+      SCENE_PROGRESS_END: 0.98,
+    } as const;
+
     // title
     const title = SplitText.create(aboutTitleRef.current, {
       type: "chars",
@@ -57,14 +114,14 @@ export default function About({ sceneNumber }: AboutProps) {
       xPercent: 20,
       skewX: -25,
       transformOrigin: "left bottom",
-      opacity: 0,
+      autoAlpha: 0,
     });
     gsap.set(titleText.lines, {
-      opacity: 0,
+      autoAlpha: 0,
       yPercent: 100,
     });
     gsap.set(aboutSubTitleRef.current, {
-      opacity: 0,
+      autoAlpha: 0,
       yPercent: 10,
       xPercent: 20,
       skewX: -25,
@@ -83,21 +140,21 @@ export default function About({ sceneNumber }: AboutProps) {
         // progressbar
         const barForegroundProgress = calculateAnimationProgress(
           progress,
-          0.1,
-          0.9
+          ANIMATION_CONSTANTS.BAR_FOREGROUND_START,
+          ANIMATION_CONSTANTS.BAR_FOREGROUND_END
         );
         gsap.set("#bar-foreground", {
           width: barForegroundProgress * 100 + "%",
         });
         const barForegroundColorChangeProgress = calculateAnimationProgress(
           progress,
-          0.9,
-          0.96
+          ANIMATION_CONSTANTS.BAR_COLOR_CHANGE_START,
+          ANIMATION_CONSTANTS.BAR_COLOR_CHANGE_END
         );
         gsap.set("#bar-foreground", {
           opacity: 1 - barForegroundColorChangeProgress,
         });
-        if (progress > 0.96) {
+        if (progress > ANIMATION_CONSTANTS.BAR_COLOR_CHANGE_END) {
           gsap.set("#bar-foreground", {
             width: 0,
             opacity: 1,
@@ -108,36 +165,36 @@ export default function About({ sceneNumber }: AboutProps) {
         for (const [index, char] of title.chars.entries()) {
           const titleProgress = calculateAnimationProgress(
             progress,
-            0.08 + index * 0.002,
-            0.13 + index * 0.002
+            ANIMATION_CONSTANTS.TITLE_START + index * 0.002,
+            ANIMATION_CONSTANTS.TITLE_END + index * 0.002
           );
           gsap.set(char, {
             yPercent: (1 - titleProgress) * 10,
             xPercent: (1 - titleProgress) * 20,
             skewX: (1 - titleProgress) * -25,
-            opacity: titleProgress,
+            autoAlpha: titleProgress,
           });
         }
 
         for (const [index, line] of titleText.lines.entries()) {
           const titleTextProgress = calculateAnimationProgress(
             progress,
-            0.13 + index * 0.004,
-            0.16 + index * 0.004
+            ANIMATION_CONSTANTS.TITLE_TEXT_START + index * 0.004,
+            ANIMATION_CONSTANTS.TITLE_TEXT_END + index * 0.004
           );
           gsap.set(line, {
-            opacity: titleTextProgress,
+            autoAlpha: titleTextProgress,
             yPercent: (1 - titleTextProgress) * 100,
           });
         }
 
         const aboutSubTitleProgress = calculateAnimationProgress(
           progress,
-          0.14,
-          0.17
+          ANIMATION_CONSTANTS.SUBTITLE_START,
+          ANIMATION_CONSTANTS.SUBTITLE_END
         );
         gsap.set(aboutSubTitleRef.current, {
-          opacity: aboutSubTitleProgress,
+          autoAlpha: aboutSubTitleProgress,
           yPercent: (1 - aboutSubTitleProgress) * 10,
           xPercent: (1 - aboutSubTitleProgress) * 20,
           skewX: (1 - aboutSubTitleProgress) * -25,
@@ -146,40 +203,38 @@ export default function About({ sceneNumber }: AboutProps) {
         // titleの終わり
         const aboutHgroupProgress = calculateAnimationProgress(
           progress,
-          0.25,
-          0.315
+          ANIMATION_CONSTANTS.HGROUP_START,
+          ANIMATION_CONSTANTS.HGROUP_END
         );
         gsap.set(aboutHgroupRef.current, {
           "--progress": aboutHgroupProgress,
         });
 
-        //  0.375 0.88
-        // 0.38 0.55 0.72 0.88
         // about本編
         const mainText1Progress = calculateAnimationProgress(
           progress,
-          0.38,
-          0.42
+          ANIMATION_CONSTANTS.MAIN_TEXT1_START,
+          ANIMATION_CONSTANTS.MAIN_TEXT1_END
         );
         const about1ShowProgress = calculateAnimationProgress(
           progress,
-          0.39,
-          0.43
+          ANIMATION_CONSTANTS.ABOUT1_SHOW_START,
+          ANIMATION_CONSTANTS.ABOUT1_SHOW_END
         );
         const about2ShowProgress = calculateAnimationProgress(
           progress,
-          0.4,
-          0.44
+          ANIMATION_CONSTANTS.ABOUT2_SHOW_START,
+          ANIMATION_CONSTANTS.ABOUT2_SHOW_END
         );
         const mainText2Progress = calculateAnimationProgress(
           progress,
-          0.55,
-          0.59
+          ANIMATION_CONSTANTS.MAIN_TEXT2_START,
+          ANIMATION_CONSTANTS.MAIN_TEXT2_END
         );
         const mainText3Progress = calculateAnimationProgress(
           progress,
-          0.72,
-          0.76
+          ANIMATION_CONSTANTS.MAIN_TEXT3_START,
+          ANIMATION_CONSTANTS.MAIN_TEXT3_END
         );
 
         gsap.set(mainText1Ref.current, {
@@ -215,16 +270,20 @@ export default function About({ sceneNumber }: AboutProps) {
         // about feed
         const aboutOpacityProgress = calculateAnimationProgress(
           progress,
-          0.88,
-          0.936
+          ANIMATION_CONSTANTS.ABOUT_OPACITY_START,
+          ANIMATION_CONSTANTS.ABOUT_OPACITY_END
         );
         gsap.set(aboutFeedRef.current, {
           scale: 1 + aboutOpacityProgress,
-          opacity: 1 - aboutOpacityProgress,
+          autoAlpha: 1 - aboutOpacityProgress,
         });
 
         // sceneProgress
-        const aboutProgress = calculateAnimationProgress(progress, 0.93, 0.98);
+        const aboutProgress = calculateAnimationProgress(
+          progress,
+          ANIMATION_CONSTANTS.SCENE_PROGRESS_START,
+          ANIMATION_CONSTANTS.SCENE_PROGRESS_END
+        );
         if (aboutProgress !== temp.current) {
           setSceneProgress(aboutProgress + sceneNumber);
         }
@@ -236,6 +295,7 @@ export default function About({ sceneNumber }: AboutProps) {
   return (
     <section ref={aboutRef} aria-labelledby="about-title" className="relative">
       <div
+        id="about"
         ref={aboutHgroupRef}
         className="h-[500vh] relative contain-paint mask-feed-to-right"
       >

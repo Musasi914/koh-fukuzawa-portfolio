@@ -4,7 +4,10 @@ import { HouseModel } from "./components/HouseModel";
 const MemoizedHouseModel = memo(HouseModel);
 
 export default function SkillsScene({ isActive }: { isActive: boolean }) {
-  console.log("skillsScene");
+  // デバッグ用ログ（開発環境のみ）
+  if (process.env.NODE_ENV === "development") {
+    // console.log("skillsScene");
+  }
 
   return (
     <>

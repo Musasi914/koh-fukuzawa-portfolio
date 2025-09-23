@@ -83,7 +83,7 @@ export function HouseModel(
   baseballTexture.flipY = false;
 
   // alpha
-  const alphaMap = useTexture("/skills/alpha.jpg");
+  const alphaMap = useTexture("/skills/alpha.webp");
 
   // 状態
   const focusingSkill = useStore((state) => state.focusingSkill);

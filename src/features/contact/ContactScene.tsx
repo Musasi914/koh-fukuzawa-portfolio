@@ -1,7 +1,6 @@
 import { useStore } from "@/store/store";
 import { calculateAnimationProgress } from "@/utils/manageProgress";
 import {
-  Environment,
   Instance,
   Instances,
   PerspectiveCamera,
@@ -14,13 +13,15 @@ import {
   PerspectiveCamera as THREEPerspectiveCamera,
   MeshBasicMaterial,
   AdditiveBlending,
+  ShaderMaterial,
+  Mesh,
 } from "three";
 import { gateMaterial } from "./material/gateMaterial";
 import { BgModel } from "./model/BgModel";
+import { bgMaterial } from "./material/bgMaterial";
 const GateMaterial = extend(gateMaterial);
+const BgMaterial = extend(bgMaterial);
 export default function ContactScene({ isActive }: { isActive: boolean }) {
-  // console.log("contactScene");
-
   const contactProgress = useStore((state) => state.contactProgress);
 
   // 謎の円
@@ -34,7 +35,7 @@ export default function ContactScene({ isActive }: { isActive: boolean }) {
   const cameraRef = useRef<THREEPerspectiveCamera>(null!);
 
   // 雲
-  const fogTexture = useTexture("/contact/fog.png");
+  const fogTexture = useTexture("/contact/fog.webp");
   const fogMaterial = useMemo(() => {
     return new MeshBasicMaterial({
       map: fogTexture,
@@ -51,8 +52,8 @@ export default function ContactScene({ isActive }: { isActive: boolean }) {
         return {
           position: new Vector3(
             (Math.random() - 0.5) * 80,
-            randomScale,
-            Math.random() * 100 - 20
+            randomScale + 3.5,
+            Math.random() * 100 - 10
           ),
           scale: new Vector3(
             randomScale * 5 * Math.random() > 0.5 ? 1 : -1,
@@ -63,8 +64,20 @@ export default function ContactScene({ isActive }: { isActive: boolean }) {
       }),
     []
   );
+  const fogMaterialRefs = useRef<Mesh[]>([]);
 
-  useFrame(() => {
+  // 背景設定
+  const bgWidth = useRef(300);
+  if (cameraRef.current) {
+    bgWidth.current = viewport.getCurrentViewport(
+      cameraRef.current,
+      [0, 0, -140]
+    ).width;
+  }
+
+  const bgMaterialRef = useRef<ShaderMaterial>(null!);
+
+  useFrame((state) => {
     if (!isActive) return;
 
     // camera
@@ -73,21 +86,24 @@ export default function ContactScene({ isActive }: { isActive: boolean }) {
     const cameraRotationProgress = calculateAnimationProgress(
       contactProgress,
       0.15,
-      0.6
+      0.55
     );
     cameraRef.current.rotation.x =
       (-Math.PI / 2) * (1 - cameraRotationProgress * 0.9);
+
+    bgMaterialRef.current.uniforms.uIntensity.value = contactProgress;
+
+    fogMaterialRefs.current.forEach((el, index) => {
+      let moveX = Math.sin(state.clock.getElapsedTime() * 0.5 + index) * 0.05;
+      moveX *= 1 - (el.position.z + 10) / 100;
+      el.position.x += moveX;
+    });
   });
 
   return (
     <>
-      <fog attach="fog" args={["#fefeff", 1, 300]} />
-      <Environment
-        background={true}
-        preset="sunset"
-        backgroundBlurriness={0.4}
-        backgroundRotation={[0, (Math.PI / 180) * 50, 0]}
-      />
+      <fog attach="fog" args={["#f5f5ff", 1, 300]} />
+      <color attach="background" args={["#ecffff"]} />
       <PerspectiveCamera
         ref={cameraRef}
         makeDefault
@@ -95,8 +111,13 @@ export default function ContactScene({ isActive }: { isActive: boolean }) {
         fov={35}
       />
 
+      {/* 背景 */}
+      <mesh position={[0, 40, -140]}>
+        <planeGeometry args={[bgWidth.current, 30]} />
+        <BgMaterial transparent ref={bgMaterialRef} />
+      </mesh>
+
       <group>
-        {/* <OrbitControls /> */}
         {/* ground */}
         <mesh rotation-x={-Math.PI / 2} position={[0, 0, -15]}>
           <planeGeometry args={[400, 400]} />
@@ -117,13 +138,19 @@ export default function ContactScene({ isActive }: { isActive: boolean }) {
       {/* fog */}
       <group>
         <Instances limit={20} range={20} material={fogMaterial}>
-          <planeGeometry args={[30, 7]} />
+          <planeGeometry args={[30, 5]} />
           {fogData.map((props, i) => (
-            <Instance key={i} {...props} />
+            <Instance
+              key={i}
+              {...props}
+              ref={(el: Mesh) => {
+                fogMaterialRefs.current[i] = el;
+              }}
+            />
           ))}
         </Instances>
-        <mesh position={[0, 20, -100]} material={fogMaterial}>
-          <planeGeometry args={[80, 8]} />
+        <mesh position={[0, 20, -50]} material={fogMaterial}>
+          <planeGeometry args={[400, 12]} />
         </mesh>
         <mesh position={[20, 8, -50]} material={fogMaterial}>
           <planeGeometry args={[80, 5]} />

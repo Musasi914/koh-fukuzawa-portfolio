@@ -122,7 +122,7 @@ export default function ContactForm() {
               )}
             </label>
           </div>
-          <div>
+          <div className="col-span-full">
             <button
               type="submit"
               className="bg-accent px-6 py-4 rounded-lg cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
