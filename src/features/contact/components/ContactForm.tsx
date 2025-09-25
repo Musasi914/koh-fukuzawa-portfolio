@@ -52,7 +52,7 @@ export default function ContactForm() {
     <form action={formAction}>
       <div>
         <div className="grid grid-cols-12 gap-4">
-          <div className="col-span-6">
+          <div className={`col-span-6 ${state.success ? "opacity-50" : ""}`}>
             <label className="flex flex-col">
               <span className="ml-2">
                 名前<span className="text-accent">（必須）</span>
@@ -62,7 +62,11 @@ export default function ContactForm() {
                 type="name"
                 name="name"
                 placeholder="例: 山田 太郎"
-                className="bg-foreground/20 rounded-lg px-6 py-4"
+                required
+                disabled={state.success}
+                className={`bg-foreground/20 rounded-lg px-6 py-4 ${
+                  state.success ? "cursor-not-allowed" : ""
+                }`}
               />
               {state.errors.name &&
                 state.errors.name.map((error) => (
@@ -75,7 +79,7 @@ export default function ContactForm() {
               )}
             </label>
           </div>
-          <div className="col-span-6">
+          <div className={`col-span-6 ${state.success ? "opacity-50" : ""}`}>
             <label className="flex flex-col">
               <span className="ml-2">
                 メールアドレス<span className="text-accent">（必須）</span>
@@ -85,7 +89,11 @@ export default function ContactForm() {
                 type="email"
                 name="email"
                 placeholder="例: taro.yamada@example.com"
-                className="bg-foreground/20 rounded-lg px-6 py-4"
+                required
+                disabled={state.success}
+                className={`bg-foreground/20 rounded-lg px-6 py-4 ${
+                  state.success ? "cursor-not-allowed" : ""
+                }`}
               />
               {state.errors.email &&
                 state.errors.email.map((error) => (
@@ -98,15 +106,19 @@ export default function ContactForm() {
               )}
             </label>
           </div>
-          <div className="col-span-full">
+          <div className={`col-span-full ${state.success ? "opacity-50" : ""}`}>
             <label className="flex flex-col">
               <span className="ml-2">
                 メッセージ<span className="text-accent">（必須）</span>
               </span>
               <textarea
                 name="message"
+                required
+                disabled={state.success}
                 placeholder="ご依頼、ご相談内容をご記入ください。(1000文字以内)"
-                className="min-h-32 bg-foreground/20 rounded-lg px-6 py-4 resize-none"
+                className={`min-h-32 bg-foreground/20 rounded-lg px-6 py-4 resize-none ${
+                  state.success ? "cursor-not-allowed" : ""
+                }`}
                 onBlur={handleBlur}
               />
               {state.errors.message &&
@@ -125,19 +137,20 @@ export default function ContactForm() {
           <div className="col-span-full">
             <button
               type="submit"
-              className="bg-accent px-6 py-4 rounded-lg cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="border-4 border-accent px-6 py-4 rounded-lg cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               disabled={
                 Boolean(clientErrors.name) ||
                 Boolean(clientErrors.email) ||
-                Boolean(clientErrors.message)
+                Boolean(clientErrors.message) ||
+                state.success
               }
             >
               {state.success ? "送信済み" : "送信"}
             </button>
           </div>
           {state.success && (
-            <p className="col-span-full text-accent mt-2">
-              メッセージを送信しました。確認いたしますので、しばらくお待ちください。
+            <p className="col-span-full text-center text-accent mt-2">
+              メッセージを送信しました！確認いたしますので、しばらくお待ちください。
             </p>
           )}
         </div>

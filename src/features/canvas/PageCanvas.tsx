@@ -4,7 +4,7 @@ import { Canvas } from "@react-three/fiber";
 import { Perf } from "r3f-perf";
 import { Preload } from "@react-three/drei";
 import SceneSwitcher from "./SceneSwitcher";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import PostProcessing from "./PostProcessing";
 
 export default function PageCanvas() {

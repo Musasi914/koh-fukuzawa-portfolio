@@ -54,7 +54,7 @@ export default function RootLayout({
   return (
     <html lang="ja">
       <body
-        className={`${PlayfairDisplay.variable} ${NotoSansJP.variable} ${NotoSerifJP.variable} ${RobotoFont.variable}  antialiased`}
+        className={`${PlayfairDisplay.variable} ${NotoSansJP.variable} ${NotoSerifJP.variable} ${RobotoFont.variable} antialiased`}
       >
         <LenisProvider>{children}</LenisProvider>
       </body>

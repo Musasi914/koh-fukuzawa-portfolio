@@ -1,22 +1,15 @@
 "use client";
 
 import { useStore } from "@/store/store";
-import {
-  calculateAnimationProgress,
-  calculateFadeProgress,
-} from "@/utils/manageProgress";
+import { calculateAnimationProgress } from "@/utils/manageProgress";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
-import { useRef } from "react";
+import { memo, useMemo, useRef } from "react";
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
-type AboutProps = {
-  sceneNumber: number;
-};
-
-export default function About({ sceneNumber }: AboutProps) {
+function About({ sceneNumber }: { sceneNumber: number }) {
   // base
   const aboutRef = useRef<HTMLDivElement>(null);
   const temp = useRef(0);
@@ -43,6 +36,47 @@ export default function About({ sceneNumber }: AboutProps) {
 
   const aboutFeedRef = useRef<HTMLDivElement>(null);
 
+  // アニメーション進行度の定数をメモ化
+  const ANIMATION_CONSTANTS = useMemo(
+    () =>
+      ({
+        // Progress bar
+        BAR_FOREGROUND_START: 0.1,
+        BAR_FOREGROUND_END: 0.9,
+        BAR_COLOR_CHANGE_START: 0.9,
+        BAR_COLOR_CHANGE_END: 0.96,
+
+        // Title animation
+        TITLE_START: 0.08,
+        TITLE_END: 0.13,
+        TITLE_TEXT_START: 0.13,
+        TITLE_TEXT_END: 0.16,
+        SUBTITLE_START: 0.14,
+        SUBTITLE_END: 0.17,
+        HGROUP_START: 0.25,
+        HGROUP_END: 0.315,
+
+        // Main content animation
+        MAIN_TEXT1_START: 0.38,
+        MAIN_TEXT1_END: 0.42,
+        ABOUT1_SHOW_START: 0.39,
+        ABOUT1_SHOW_END: 0.43,
+        ABOUT2_SHOW_START: 0.4,
+        ABOUT2_SHOW_END: 0.44,
+        MAIN_TEXT2_START: 0.55,
+        MAIN_TEXT2_END: 0.59,
+        MAIN_TEXT3_START: 0.72,
+        MAIN_TEXT3_END: 0.76,
+
+        // About feed animation
+        ABOUT_OPACITY_START: 0.88,
+        ABOUT_OPACITY_END: 0.936,
+        SCENE_PROGRESS_START: 0.93,
+        SCENE_PROGRESS_END: 0.98,
+      } as const),
+    []
+  );
+
   useGSAP(() => {
     // 必要なrefが存在するかチェック
     if (
@@ -64,43 +98,6 @@ export default function About({ sceneNumber }: AboutProps) {
       return;
     }
 
-    // アニメーション進行度の定数
-    const ANIMATION_CONSTANTS = {
-      // Progress bar
-      BAR_FOREGROUND_START: 0.1,
-      BAR_FOREGROUND_END: 0.9,
-      BAR_COLOR_CHANGE_START: 0.9,
-      BAR_COLOR_CHANGE_END: 0.96,
-
-      // Title animation
-      TITLE_START: 0.08,
-      TITLE_END: 0.13,
-      TITLE_TEXT_START: 0.13,
-      TITLE_TEXT_END: 0.16,
-      SUBTITLE_START: 0.14,
-      SUBTITLE_END: 0.17,
-      HGROUP_START: 0.25,
-      HGROUP_END: 0.315,
-
-      // Main content animation
-      MAIN_TEXT1_START: 0.38,
-      MAIN_TEXT1_END: 0.42,
-      ABOUT1_SHOW_START: 0.39,
-      ABOUT1_SHOW_END: 0.43,
-      ABOUT2_SHOW_START: 0.4,
-      ABOUT2_SHOW_END: 0.44,
-      MAIN_TEXT2_START: 0.55,
-      MAIN_TEXT2_END: 0.59,
-      MAIN_TEXT3_START: 0.72,
-      MAIN_TEXT3_END: 0.76,
-
-      // About feed animation
-      ABOUT_OPACITY_START: 0.88,
-      ABOUT_OPACITY_END: 0.936,
-      SCENE_PROGRESS_START: 0.93,
-      SCENE_PROGRESS_END: 0.98,
-    } as const;
-
     // title
     const title = SplitText.create(aboutTitleRef.current, {
       type: "chars",
@@ -114,14 +111,14 @@ export default function About({ sceneNumber }: AboutProps) {
       xPercent: 20,
       skewX: -25,
       transformOrigin: "left bottom",
-      autoAlpha: 0,
+      opacity: 0,
     });
     gsap.set(titleText.lines, {
-      autoAlpha: 0,
+      opacity: 0,
       yPercent: 100,
     });
     gsap.set(aboutSubTitleRef.current, {
-      autoAlpha: 0,
+      opacity: 0,
       yPercent: 10,
       xPercent: 20,
       skewX: -25,
@@ -172,7 +169,7 @@ export default function About({ sceneNumber }: AboutProps) {
             yPercent: (1 - titleProgress) * 10,
             xPercent: (1 - titleProgress) * 20,
             skewX: (1 - titleProgress) * -25,
-            autoAlpha: titleProgress,
+            opacity: titleProgress,
           });
         }
 
@@ -183,7 +180,7 @@ export default function About({ sceneNumber }: AboutProps) {
             ANIMATION_CONSTANTS.TITLE_TEXT_END + index * 0.004
           );
           gsap.set(line, {
-            autoAlpha: titleTextProgress,
+            opacity: titleTextProgress,
             yPercent: (1 - titleTextProgress) * 100,
           });
         }
@@ -194,7 +191,7 @@ export default function About({ sceneNumber }: AboutProps) {
           ANIMATION_CONSTANTS.SUBTITLE_END
         );
         gsap.set(aboutSubTitleRef.current, {
-          autoAlpha: aboutSubTitleProgress,
+          opacity: aboutSubTitleProgress,
           yPercent: (1 - aboutSubTitleProgress) * 10,
           xPercent: (1 - aboutSubTitleProgress) * 20,
           skewX: (1 - aboutSubTitleProgress) * -25,
@@ -275,7 +272,7 @@ export default function About({ sceneNumber }: AboutProps) {
         );
         gsap.set(aboutFeedRef.current, {
           scale: 1 + aboutOpacityProgress,
-          autoAlpha: 1 - aboutOpacityProgress,
+          opacity: 1 - aboutOpacityProgress,
         });
 
         // sceneProgress
@@ -302,24 +299,25 @@ export default function About({ sceneNumber }: AboutProps) {
         <div className="sticky wrapper top-0 h-screen grid justify-center content-center py-8">
           <hgroup className="relative">
             <h2
-              ref={aboutTitleRef}
+              ref={aboutSubTitleRef}
+              className="absolute top-full right-0 font-bold text-4xl flex items-center gap-2"
               id="about-title"
+            >
+              <span className="inline-block w-8 h-1 bg-foreground"></span>
+              私について
+            </h2>
+            <div
+              role="text"
+              ref={aboutTitleRef}
               className="font-serif text-8xl-en tracking-tight px-3 flex flex-col"
             >
               <span>Get to know</span>
               <span>
                 <span className="italic text-accent">About</span> me
               </span>
-            </h2>
-            <p
-              ref={aboutSubTitleRef}
-              className="absolute top-full right-0 font-bold text-4xl flex items-center gap-2"
-            >
-              <span className="inline-block w-8 h-1 bg-foreground"></span>
-              私について
-            </p>
+            </div>
           </hgroup>
-          <p ref={aboutTextRef} className="mt-8">
+          <p role="text" ref={aboutTextRef} className="mt-8">
             フロントエンドエンジニアの福沢コウです。
             <br />
             インタラクティブな技術を活用し、
@@ -419,3 +417,5 @@ export default function About({ sceneNumber }: AboutProps) {
     </section>
   );
 }
+
+export default memo(About);

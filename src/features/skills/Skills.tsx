@@ -6,7 +6,7 @@ import { useGSAP } from "@gsap/react";
 import { Canvas } from "@react-three/fiber";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { memo, Suspense, useRef } from "react";
+import { memo, Suspense, useMemo, useRef } from "react";
 import ParticleScene from "./components/ParticleScene";
 import { SplitText } from "gsap/SplitText";
 
@@ -64,7 +64,7 @@ const SKILL_LIST = [
   },
 ];
 
-export default function Skills({ sceneNumber }: { sceneNumber: number }) {
+function Skills({ sceneNumber }: { sceneNumber: number }) {
   // base
   const skillsRef = useRef<HTMLDivElement>(null);
   const temp = useRef(0);
@@ -99,6 +99,39 @@ export default function Skills({ sceneNumber }: { sceneNumber: number }) {
   // 紹介文パーティクル
   const startProgress = useParticleStore((state) => state.startProgress);
 
+  // アニメーション進行度の定数をメモ化
+  const ANIMATION_CONSTANTS = useMemo(
+    () =>
+      ({
+        // Progress bar
+        BAR_FOREGROUND_START: 0.51,
+        BAR_FOREGROUND_END: 0.8,
+        BAR_COLOR_CHANGE_START: 0.8,
+        BAR_COLOR_CHANGE_END: 0.96,
+
+        // Title animation
+        TITLE_START: 0.077,
+        TITLE_END: 0.11,
+        TITLE_TEXT_START: 0.11,
+        TITLE_TEXT_END: 0.15,
+        SUBTITLE_START: 0.13,
+        SUBTITLE_END: 0.16,
+        TITLE_FEED_START: 0.29,
+        TITLE_FEED_END: 0.385,
+
+        // List animation
+        LIST_START: 0.51,
+        LIST_END: 0.56,
+        COVER_START: 0.9,
+        COVER_END: 0.8,
+
+        // Scene progress
+        SCENE_START: 0.8,
+        SCENE_END: 1,
+      } as const),
+    []
+  );
+
   useGSAP((_, contextSafe) => {
     if (!contextSafe) return;
 
@@ -114,38 +147,9 @@ export default function Skills({ sceneNumber }: { sceneNumber: number }) {
       return;
     }
 
-    // アニメーション進行度の定数
-    const ANIMATION_CONSTANTS = {
-      // Progress bar
-      BAR_FOREGROUND_START: 0.51,
-      BAR_FOREGROUND_END: 0.8,
-      BAR_COLOR_CHANGE_START: 0.8,
-      BAR_COLOR_CHANGE_END: 0.96,
-
-      // Title animation
-      TITLE_START: 0.077,
-      TITLE_END: 0.11,
-      TITLE_TEXT_START: 0.11,
-      TITLE_TEXT_END: 0.15,
-      SUBTITLE_START: 0.13,
-      SUBTITLE_END: 0.16,
-      TITLE_FEED_START: 0.29,
-      TITLE_FEED_END: 0.385,
-
-      // List animation
-      LIST_START: 0.51,
-      LIST_END: 0.56,
-      COVER_START: 0.9,
-      COVER_END: 0.8,
-
-      // Scene progress
-      SCENE_START: 0.8,
-      SCENE_END: 1,
-    } as const;
-
     // 初期化
     gsap.set(skillsDescriptionRef.current, {
-      autoAlpha: 0,
+      opacity: 0,
     });
     const title = SplitText.create(skillsTitleRef.current, {
       type: "chars",
@@ -154,18 +158,18 @@ export default function Skills({ sceneNumber }: { sceneNumber: number }) {
       type: "lines",
     });
     gsap.set(title.chars, {
-      autoAlpha: 0,
+      opacity: 0,
       xPercent: 20,
       yPercent: 100,
       skewX: -25,
       transformOrigin: "left bottom",
     });
     gsap.set(titleText.lines, {
-      autoAlpha: 0,
+      opacity: 0,
       yPercent: 100,
     });
     gsap.set(skillsSubTitleRef.current, {
-      autoAlpha: 0,
+      opacity: 0,
       yPercent: 10,
       xPercent: 20,
       skewX: -25,
@@ -175,7 +179,7 @@ export default function Skills({ sceneNumber }: { sceneNumber: number }) {
     // 説明テキストアニメーション
     const toggleDescription = contextSafe((isOpen: boolean) => {
       gsap.to(skillsDescriptionRef.current, {
-        autoAlpha: isOpen ? 1 : 0,
+        opacity: isOpen ? 1 : 0,
       });
     });
 
@@ -303,7 +307,7 @@ export default function Skills({ sceneNumber }: { sceneNumber: number }) {
             ANIMATION_CONSTANTS.TITLE_END + index * 0.002
           );
           gsap.set(char, {
-            autoAlpha: titleProgress,
+            opacity: titleProgress,
             yPercent: (1 - titleProgress) * 10,
             xPercent: (1 - titleProgress) * 20,
             skewX: (1 - titleProgress) * -25,
@@ -317,7 +321,7 @@ export default function Skills({ sceneNumber }: { sceneNumber: number }) {
             ANIMATION_CONSTANTS.TITLE_TEXT_END + index * 0.004
           );
           gsap.set(line, {
-            autoAlpha: titleTextProgress,
+            opacity: titleTextProgress,
             yPercent: (1 - titleTextProgress) * 100,
           });
         }
@@ -328,7 +332,7 @@ export default function Skills({ sceneNumber }: { sceneNumber: number }) {
           ANIMATION_CONSTANTS.SUBTITLE_END
         );
         gsap.set(skillsSubTitleRef.current, {
-          autoAlpha: SubTitleProgress,
+          opacity: SubTitleProgress,
           yPercent: (1 - SubTitleProgress) * 10,
           xPercent: (1 - SubTitleProgress) * 20,
           skewX: (1 - SubTitleProgress) * -25,
@@ -392,8 +396,16 @@ export default function Skills({ sceneNumber }: { sceneNumber: number }) {
         <div className="sticky top-0 h-screen wrapper grid content-center py-8 justify-center">
           <hgroup className="relative">
             <h2
-              ref={skillsTitleRef}
+              ref={skillsSubTitleRef}
+              className="absolute top-48 right-0 font-bold text-4xl flex items-center gap-2"
               id="skills-title"
+            >
+              <span className="inline-block w-8 h-1 bg-foreground"></span>
+              スキル等紹介
+            </h2>
+            <div
+              role="text"
+              ref={skillsTitleRef}
               className="font-serif text-8xl-en tracking-tight flex flex-col"
             >
               <span>Introduce</span>
@@ -402,16 +414,9 @@ export default function Skills({ sceneNumber }: { sceneNumber: number }) {
                 <span className="relative top-3">&#43;</span>&alpha;
               </span>
               <span>through model</span>
-            </h2>
-            <p
-              ref={skillsSubTitleRef}
-              className="absolute top-48 right-0 font-bold text-4xl flex items-center gap-2"
-            >
-              <span className="inline-block w-8 h-1 bg-foreground"></span>
-              スキル等紹介
-            </p>
+            </div>
           </hgroup>
-          <p ref={titleTextRef} className="col-span-full mt-8">
+          <p role="text" ref={titleTextRef} className="col-span-full mt-8">
             勉強や趣味について紹介します。
             <br />
             モデルやパーティクルの動きなど、表現の一端を楽しんでいただければ幸いです。
@@ -420,7 +425,7 @@ export default function Skills({ sceneNumber }: { sceneNumber: number }) {
       </div>
 
       <div className="h-[700vh] relative contain-paint">
-        <div className="sticky top-0 h-screen wrapper grid grid-cols-12 py-8">
+        <div className="sticky top-0 h-screen wrapper grid grid-cols-12 py-8 up-move-target">
           <ul
             ref={skillsListRef}
             className="relative w-max self-end text-4xl mb-2 font-bold mask-left-to-right"
@@ -465,7 +470,7 @@ export default function Skills({ sceneNumber }: { sceneNumber: number }) {
             {/* カード */}
             <div
               ref={skillsDescriptionRef}
-              className="bg-background/40 backdrop-blur-2xl relative border border-textgray p-8 pb-2"
+              className="bg-background/40 backdrop-blur-2xl relative border border-textgray p-8 pb-2 rounded-2xl"
             >
               {/* 閉じるボタン */}
               <div className="absolute top-4 right-4 z-10">
@@ -556,7 +561,7 @@ export default function Skills({ sceneNumber }: { sceneNumber: number }) {
                         より短い記述で実現できないかなあと考えるのが楽しいです。前職では古い書き方に触れることが多く、CSSの進化に遅れると非効率的な書き方を続けることになると感じています。
                       </span>
                       <span>
-                        技術評論社の「CSS設計完全ガイド」を読まずにwebで仕事はできないと思っています。
+                        技術評論社「CSS設計完全ガイド」を読まずにwebで仕事はできないと考えています。
                       </span>
                     </p>
                     <div className="flex justify-center py-4 mt-auto text-textgray text-xs">
@@ -599,10 +604,10 @@ export default function Skills({ sceneNumber }: { sceneNumber: number }) {
                     </hgroup>
                     <p className="flex flex-col gap-2 my-4">
                       <span>
-                        web上で様々なことを実現でき、この言語を勉強している時間が好きです。今後もさらに理解を深め探求したいと思っています。
+                        web上で様々なことを実現でき、大好きです。今後もさらに理解を深め探求したいと思っています。
                       </span>
                       <span>
-                        オブジェクト指向に取り組んだり、クリーンコードを意識するようになってから、コードを書くことがさらに楽しくなりました。
+                        オブジェクト指向に取り組んだり、クリーンコードを意識してから、コードを書くことがさらに楽しくなりました。
                       </span>
                     </p>
                     <div className="flex justify-center py-4 mt-auto text-textgray text-xs">
@@ -775,7 +780,7 @@ export default function Skills({ sceneNumber }: { sceneNumber: number }) {
                         趣味
                       </h3>
                       <p className="text-xs text-textgray text-center">
-                        映画・アニメ・なろう小説・YouTube・ゲーム・温泉
+                        映画・アニメ・小説家になろう・配信者・温泉
                       </p>
                     </hgroup>
                     <p className="flex flex-col gap-2 my-4">
@@ -909,3 +914,5 @@ export default function Skills({ sceneNumber }: { sceneNumber: number }) {
     </section>
   );
 }
+
+export default memo(Skills);

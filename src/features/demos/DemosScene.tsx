@@ -43,7 +43,6 @@ import { easing } from "maath";
 const PointMaterial = extend(pointMaterial);
 
 export default function DemosScene({ isActive }: { isActive: boolean }) {
-  // console.log("demosScene");
   const { size } = useThree();
 
   const demosProgress = useStore((state) => state.demosProgress);

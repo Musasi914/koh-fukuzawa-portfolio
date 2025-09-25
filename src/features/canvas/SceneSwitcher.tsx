@@ -1,6 +1,6 @@
 import { useStore } from "@/store/store";
 import { SceneSwitchMaterial } from "@/features/canvas/SceneSwitchMaterial";
-import { extend, useThree } from "@react-three/fiber";
+import { extend, useFrame, useThree } from "@react-three/fiber";
 import { memo, Suspense, useRef } from "react";
 import { ShaderMaterial } from "three";
 import { RenderTexture } from "@react-three/drei";
@@ -12,11 +12,11 @@ import DemosScene from "@/features/demos/DemosScene";
 
 const SwitchMaterial = extend(SceneSwitchMaterial);
 
-const MemoizedHeroScene = memo(HeroScene);
-const MemoizedAboutScene = memo(AboutScene);
-const MemoizedSkillsScene = memo(SkillsScene);
-const MemoizedDemosScene = memo(DemosScene);
-const MemoizedContactScene = memo(ContactScene);
+const MemorizedHeroScene = memo(HeroScene);
+const MemorizedAboutScene = memo(AboutScene);
+const MemorizedSkillsScene = memo(SkillsScene);
+const MemorizedDemosScene = memo(DemosScene);
+const MemorizedContactScene = memo(ContactScene);
 
 export default function SceneSwitcher() {
   const { viewport } = useThree();
@@ -35,17 +35,17 @@ export default function SceneSwitcher() {
       <planeGeometry args={[viewport.width, viewport.height]} />
       <SwitchMaterial ref={materialRef} uProgress={sceneProgress}>
         <RenderTexture attach="uTex0" frames={heroFrames} stencilBuffer={false}>
-          <MemoizedHeroScene isActive={heroFrames > 0} />
+          <MemorizedHeroScene isActive={heroFrames > 0} />
         </RenderTexture>
         <RenderTexture
           attach="uTex1"
           frames={aboutFrames}
           stencilBuffer={false}
         >
-          <MemoizedAboutScene isActive={aboutFrames > 0} />
+          <MemorizedAboutScene isActive={aboutFrames > 0} />
         </RenderTexture>
         <RenderTexture attach="uTex2" frames={skillsFrames}>
-          <MemoizedSkillsScene isActive={skillsFrames > 0} />
+          <MemorizedSkillsScene isActive={skillsFrames > 0} />
         </RenderTexture>
         <Suspense>
           <RenderTexture
@@ -53,7 +53,7 @@ export default function SceneSwitcher() {
             frames={demosFrames}
             stencilBuffer={false}
           >
-            <MemoizedDemosScene isActive={demosFrames > 0} />
+            <MemorizedDemosScene isActive={demosFrames > 0} />
           </RenderTexture>
         </Suspense>
         <Suspense>
@@ -62,7 +62,7 @@ export default function SceneSwitcher() {
             frames={contactFrames}
             stencilBuffer={false}
           >
-            <MemoizedContactScene isActive={contactFrames > 0} />
+            <MemorizedContactScene isActive={contactFrames > 0} />
           </RenderTexture>
         </Suspense>
       </SwitchMaterial>

@@ -49,19 +49,26 @@ export default function Contact({ sceneNumber }: { sceneNumber: number }) {
     });
   }, []);
   return (
-    <section ref={contactRef} className="relative">
+    <section
+      ref={contactRef}
+      className="relative"
+      aria-labelledby="contact-title"
+    >
       <div className="h-[300vh]"></div>
       <div id="contact">
         <div className="bg-linear-to-b from-transparent to-background h-[20vh]"></div>
         <div className="min-h-screen grid place-items-center bg-background py-20">
           <div className="wrapper">
-            <hgroup className="flex items-end gap-8">
-              <h2 className="text-8xl font-serif italic">
-                <span className="italic text-accent">Contact</span> me
-              </h2>
-              <p className="font-bold text-4xl flex items-center gap-2">
+            <hgroup className="flex flex-row-reverse items-end justify-end gap-8">
+              <h2
+                className="font-bold text-4xl flex items-center gap-2"
+                id="contact-title"
+              >
                 <span className="inline-block w-8 h-1 bg-foreground"></span>
                 お問い合わせ
+              </h2>
+              <p className="text-8xl font-serif italic">
+                <span className="italic text-accent">Contact</span> me
               </p>
             </hgroup>
             <div className="mt-8 space-y-4">
@@ -79,15 +86,15 @@ export default function Contact({ sceneNumber }: { sceneNumber: number }) {
                   className="underline"
                   href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#102;&#117;&#122;&#101;&#107;&#111;&#117;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;"
                 >
-                  こちら
+                  私のメールアドレス
                 </a>
-                より直接ご連絡いただけますと幸いです。
+                まで直接ご連絡いただけますと幸いです。
                 <br />
                 いただいた情報はお問い合わせへの対応のみに利用し、第三者に提供することはありません。
               </p>
               <p>是非一緒に素敵なサイトをつくりましょう!</p>
             </div>
-            <div className="mt-16">
+            <div className="mt-8">
               <ContactForm />
             </div>
           </div>

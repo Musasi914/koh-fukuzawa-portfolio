@@ -190,7 +190,7 @@ export function HouseModel(
             focusingSkill === "css" ||
             focusingSkill === "ts" ||
             focusingSkill === "react"
-          ? CAMERA_ZOOM * 2
+          ? CAMERA_ZOOM * 2.5
           : focusingSkill === "webgl"
           ? CAMERA_ZOOM * 3
           : focusingSkill === "house"

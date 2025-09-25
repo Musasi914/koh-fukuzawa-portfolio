@@ -9,11 +9,43 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
-import { useRef } from "react";
+import { useRef, memo, useCallback } from "react";
 
-export default function Demos({ sceneNumber }: { sceneNumber: number }) {
+// 定数をコンポーネント外に移動してメモ化
+const ANIMATION_CONSTANTS = {
+  BAR_FOREGROUND_START: 0.51,
+  BAR_FOREGROUND_END: 0.85,
+  BAR_COLOR_CHANGE_START: 0.86,
+  BAR_COLOR_CHANGE_END: 0.96,
+  TITLE_START: 0.085,
+  TITLE_END: 0.18,
+  TITLE_TEXT_START: 0.14,
+  TITLE_TEXT_END: 0.19,
+  SUBTITLE_START: 0.19,
+  SUBTITLE_END: 0.25,
+  HGROUP_FADE_START: 0.3,
+  HGROUP_FADE_END: 0.41,
+  DESCRIPTION_OPACITY_START: 0.51,
+  DESCRIPTION_OPACITY_END: 0.52,
+  DESCRIPTION_OPACITY_FADE_START: 0.88,
+  DESCRIPTION_OPACITY_FADE_END: 0.89,
+  SCENE_PROGRESS_START: 0.9,
+  SCENE_PROGRESS_END: 1,
+} as const;
+
+const DESCRIPTION_THRESHOLDS = [
+  { max: 0.567, index: 0 },
+  { max: 0.622, index: 1 },
+  { max: 0.675, index: 2 },
+  { max: 0.73, index: 3 },
+  { max: 0.782, index: 4 },
+  { max: 0.838, index: 5 },
+  { max: 1, index: 6 },
+] as const;
+
+function Demos({ sceneNumber }: { sceneNumber: number }) {
   // base
-  const demosRef = useRef<HTMLDivElement>(null!);
+  const demosRef = useRef<HTMLDivElement>(null);
   const temp = useRef(0);
   const setSceneProgress = useStore((state) => state.setSceneProgress);
   const setDemosProgress = useStore((state) => state.setDemosProgress);
@@ -22,13 +54,13 @@ export default function Demos({ sceneNumber }: { sceneNumber: number }) {
   );
 
   // title
-  const titleRef = useRef<HTMLHeadingElement>(null!);
-  const subTitleRef = useRef<HTMLParagraphElement>(null!);
-  const titleTextRef = useRef<HTMLParagraphElement>(null!);
-  const hgroupRef = useRef<HTMLDivElement>(null!);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const subTitleRef = useRef<HTMLParagraphElement>(null);
+  const titleTextRef = useRef<HTMLParagraphElement>(null);
+  const hgroupRef = useRef<HTMLDivElement>(null);
 
   // demosDescription
-  const demosDescriptionWrapperRef = useRef<HTMLDivElement>(null!);
+  const demosDescriptionWrapperRef = useRef<HTMLDivElement>(null);
   const demosDescriptionRef = useRef<HTMLDivElement[]>([]);
   const scrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const currentDescriptionNumber = useRef<number>(0);
@@ -36,41 +68,35 @@ export default function Demos({ sceneNumber }: { sceneNumber: number }) {
   useGSAP((_, contextSafe) => {
     if (contextSafe === undefined) return;
 
-    // 定数定義
-    type DescriptionIndex = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+    // メモ化されたコールバック関数
+    const descriptionShow = (currentDescription: number) => {
+      currentDescriptionNumber.current = currentDescription;
+      for (const [index, el] of demosDescriptionRef.current.entries()) {
+        if (index === currentDescription) {
+          gsap.to(el, { opacity: 0.3 });
+        } else {
+          gsap.to(el, { opacity: 0 });
+        }
+      }
+    };
 
-    // アニメーション進行度の定数
-    const ANIMATION_CONSTANTS = {
-      BAR_FOREGROUND_START: 0.1,
-      BAR_FOREGROUND_END: 0.85,
-      BAR_COLOR_CHANGE_START: 0.86,
-      BAR_COLOR_CHANGE_END: 0.96,
-      TITLE_START: 0.085,
-      TITLE_END: 0.18,
-      TITLE_TEXT_START: 0.14,
-      TITLE_TEXT_END: 0.19,
-      SUBTITLE_START: 0.19,
-      SUBTITLE_END: 0.25,
-      HGROUP_FADE_START: 0.3,
-      HGROUP_FADE_END: 0.41,
-      DESCRIPTION_OPACITY_START: 0.51,
-      DESCRIPTION_OPACITY_END: 0.52,
-      DESCRIPTION_OPACITY_FADE_START: 0.88,
-      DESCRIPTION_OPACITY_FADE_END: 0.89,
-      SCENE_PROGRESS_START: 0.9,
-      SCENE_PROGRESS_END: 1,
-    } as const;
+    const descriptionShowPerfect = () => {
+      gsap.to(demosDescriptionRef.current[currentDescriptionNumber.current], {
+        opacity: 1,
+      });
+    };
 
-    // 説明文の表示条件を定義
-    const DESCRIPTION_THRESHOLDS = [
-      { max: 0.567, index: 0 },
-      { max: 0.622, index: 1 },
-      { max: 0.675, index: 2 },
-      { max: 0.73, index: 3 },
-      { max: 0.782, index: 4 },
-      { max: 0.838, index: 5 },
-      { max: 1, index: 6 },
-    ] as const;
+    // マウス移動ハンドラーをメモ化
+    const handleMouseMove = (e: MouseEvent) => {
+      const xTo = gsap.quickTo(demosDescriptionWrapperRef.current, "x", {
+        duration: 0.2,
+      });
+      const yTo = gsap.quickTo(demosDescriptionWrapperRef.current, "y", {
+        duration: 0.2,
+      });
+      xTo((-e.clientX - window.innerWidth / 2) * 0.01);
+      yTo((-e.clientY - window.innerHeight / 2) * 0.005);
+    };
 
     // title 初期化
     const title = SplitText.create(titleRef.current, {
@@ -81,13 +107,13 @@ export default function Demos({ sceneNumber }: { sceneNumber: number }) {
       xPercent: 20,
       skewX: -25,
       transformOrigin: "left bottom",
-      autoAlpha: 0,
+      opacity: 0,
     });
     const titleText = SplitText.create(titleTextRef.current, {
       type: "lines",
     });
     gsap.set(titleText.lines, {
-      autoAlpha: 0,
+      opacity: 0,
       yPercent: 100,
     });
 
@@ -99,47 +125,9 @@ export default function Demos({ sceneNumber }: { sceneNumber: number }) {
     // discription 移動イベント
     for (const el of demosDescriptionRef.current) {
       gsap.set(el, {
-        autoAlpha: 0,
+        opacity: 0,
       });
     }
-    const descriptionShow = contextSafe(
-      (currentDescription: DescriptionIndex) => {
-        currentDescriptionNumber.current = currentDescription;
-        for (const [index, el] of demosDescriptionRef.current.entries()) {
-          if (index === currentDescription) {
-            gsap.to(el, { autoAlpha: 0.3 });
-          } else {
-            gsap.to(el, { autoAlpha: 0 });
-          }
-        }
-      }
-    );
-    const descriptionShowPerfect = contextSafe(() => {
-      gsap.to(demosDescriptionRef.current[currentDescriptionNumber.current], {
-        autoAlpha: 1,
-      });
-    });
-
-    // マウス位置でdemosDescriptionWrapperRefを移動
-    let xTo = gsap.quickTo(demosDescriptionWrapperRef.current, "x", {
-      duration: 0.2,
-    });
-    let yTo = gsap.quickTo(demosDescriptionWrapperRef.current, "y", {
-      duration: 0.2,
-    });
-
-    const xMove = contextSafe((fn: gsap.QuickToFunc, num: number) => {
-      fn(num);
-    });
-    const yMove = contextSafe((fn: gsap.QuickToFunc, num: number) => {
-      fn(num);
-    });
-
-    // マウスイベントハンドラーを一度だけ定義
-    const handleMouseMove = contextSafe((e: MouseEvent) => {
-      xMove(xTo, (-e.clientX - window.innerWidth / 2) * 0.01);
-      yMove(yTo, (-e.clientY - window.innerHeight / 2) * 0.005);
-    });
 
     // マウスイベントリスナーを登録
     window.addEventListener("mousemove", handleMouseMove);
@@ -189,7 +177,7 @@ export default function Demos({ sceneNumber }: { sceneNumber: number }) {
             yPercent: (1 - titleProgress) * 10,
             xPercent: (1 - titleProgress) * 20,
             skewX: (1 - titleProgress) * -25,
-            autoAlpha: titleProgress,
+            opacity: titleProgress,
           });
         }
 
@@ -200,7 +188,7 @@ export default function Demos({ sceneNumber }: { sceneNumber: number }) {
             ANIMATION_CONSTANTS.TITLE_TEXT_END + index * 0.008
           );
           gsap.set(line, {
-            autoAlpha: titleTextProgress,
+            opacity: titleTextProgress,
             yPercent: (1 - titleTextProgress) * 100,
           });
         }
@@ -211,7 +199,7 @@ export default function Demos({ sceneNumber }: { sceneNumber: number }) {
           ANIMATION_CONSTANTS.SUBTITLE_END
         );
         gsap.set(subTitleRef.current, {
-          autoAlpha: subTitleProgress,
+          opacity: subTitleProgress,
           yPercent: (1 - subTitleProgress) * 10,
           xPercent: (1 - subTitleProgress) * 20,
           skewX: (1 - subTitleProgress) * -25,
@@ -233,13 +221,14 @@ export default function Demos({ sceneNumber }: { sceneNumber: number }) {
 
         scrollTimeoutRef.current = setTimeout(() => {
           descriptionShowPerfect();
+          console.log("first");
         }, 100);
 
         // 説明文の表示を最適化
         const currentDescriptionIndex =
           DESCRIPTION_THRESHOLDS.find((threshold) => progress < threshold.max)
             ?.index ?? 6;
-        descriptionShow(currentDescriptionIndex as DescriptionIndex);
+        descriptionShow(currentDescriptionIndex);
 
         // マウス位置でdemosDescriptionWrapperRefを移動（イベントリスナーは既に登録済み）
 
@@ -252,7 +241,7 @@ export default function Demos({ sceneNumber }: { sceneNumber: number }) {
           ANIMATION_CONSTANTS.DESCRIPTION_OPACITY_FADE_END
         );
         gsap.set(demosDescriptionWrapperRef.current, {
-          autoAlpha: demosDescriptionOpacityProgress,
+          opacity: demosDescriptionOpacityProgress,
         });
 
         // SceneProgressを更新
@@ -271,7 +260,7 @@ export default function Demos({ sceneNumber }: { sceneNumber: number }) {
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
     };
-  });
+  }, []);
   return (
     <section ref={demosRef} aria-labelledby="demos-title">
       <div
@@ -282,24 +271,25 @@ export default function Demos({ sceneNumber }: { sceneNumber: number }) {
         <div className="sticky wrapper top-0 h-screen grid justify-center content-center py-8">
           <hgroup className="relative">
             <h2
-              ref={titleRef}
+              ref={subTitleRef}
+              className="absolute right-0 font-bold text-4xl flex items-center gap-2"
               id="demos-title"
+            >
+              <span className="inline-block w-8 h-1 bg-foreground"></span>
+              制作デモ
+            </h2>
+            <div
+              role="text"
+              ref={titleRef}
               className="font-serif text-8xl-en tracking-tight flex flex-col"
             >
               <span>
                 Several <span className="italic text-accent">Demos</span>
               </span>
               <span>as exercises</span>
-            </h2>
-            <p
-              ref={subTitleRef}
-              className="absolute right-0 font-bold text-4xl flex items-center gap-2"
-            >
-              <span className="inline-block w-8 h-1 bg-foreground"></span>
-              制作デモ
-            </p>
+            </div>
           </hgroup>
-          <p ref={titleTextRef} className="mt-8">
+          <p role="text" ref={titleTextRef} className="mt-8">
             練習の一環として制作したデモサイトのいくつかを紹介します。
             <br />
             実際に見て気になったデザインやYouTubeの動画を参考に短時間で再現したもので、
@@ -310,10 +300,10 @@ export default function Demos({ sceneNumber }: { sceneNumber: number }) {
       </div>
 
       {/* demos本編 */}
-      <div className="h-[600vh] relative contain-paint">
+      <div className="h-[600vh] relative contain-paint up-move-target">
         <div
           ref={demosDescriptionWrapperRef}
-          className="sticky top-0 h-screen wrapper grid items-center content-end py-8 text-center"
+          className="sticky top-0 h-screen wrapper grid items-center content-end py-8 text-center "
         >
           <section
             ref={(el) => {
@@ -499,3 +489,6 @@ export default function Demos({ sceneNumber }: { sceneNumber: number }) {
     </section>
   );
 }
+
+// React.memoでコンポーネント全体をメモ化
+export default memo(Demos);

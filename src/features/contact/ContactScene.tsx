@@ -15,6 +15,7 @@ import {
   AdditiveBlending,
   ShaderMaterial,
   Mesh,
+  Fog,
 } from "three";
 import { gateMaterial } from "./material/gateMaterial";
 import { BgModel } from "./model/BgModel";
@@ -33,6 +34,11 @@ export default function ContactScene({ isActive }: { isActive: boolean }) {
 
   // カメラ
   const cameraRef = useRef<THREEPerspectiveCamera>(null!);
+
+  // カメラ 1980pxでfov32, 1280pxでfov35
+  const cameraFov = useMemo(() => {
+    return 32 + (viewport.width / 1980) * (35 - 32);
+  }, [viewport]);
 
   // 雲
   const fogTexture = useTexture("/contact/fog.webp");
@@ -74,7 +80,6 @@ export default function ContactScene({ isActive }: { isActive: boolean }) {
       [0, 0, -140]
     ).width;
   }
-
   const bgMaterialRef = useRef<ShaderMaterial>(null!);
 
   useFrame((state) => {
@@ -103,12 +108,12 @@ export default function ContactScene({ isActive }: { isActive: boolean }) {
   return (
     <>
       <fog attach="fog" args={["#f5f5ff", 1, 300]} />
-      <color attach="background" args={["#ecffff"]} />
+      <color attach="background" args={["#fff7ef"]} />
       <PerspectiveCamera
         ref={cameraRef}
         makeDefault
         position={[0, 5, 100]}
-        fov={35}
+        fov={cameraFov}
       />
 
       {/* 背景 */}
@@ -149,8 +154,8 @@ export default function ContactScene({ isActive }: { isActive: boolean }) {
             />
           ))}
         </Instances>
-        <mesh position={[0, 20, -50]} material={fogMaterial}>
-          <planeGeometry args={[400, 12]} />
+        <mesh position={[0, 13, -30]} material={fogMaterial}>
+          <planeGeometry args={[300, 19]} />
         </mesh>
         <mesh position={[20, 8, -50]} material={fogMaterial}>
           <planeGeometry args={[80, 5]} />

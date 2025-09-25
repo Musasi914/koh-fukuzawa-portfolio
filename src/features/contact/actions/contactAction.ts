@@ -27,7 +27,6 @@ export async function submitFormAction(
 
   if (!validationResult.success) {
     const errors = validationResult.error.flatten().fieldErrors;
-    console.log("サーバーでエラー", errors);
     return {
       success: false,
       errors: {
@@ -39,7 +38,6 @@ export async function submitFormAction(
   }
 
   const { name, email, message } = validationResult.data;
-  console.log("メール送信データ", name, email, message);
 
   // Resend APIキーが設定されているかチェック
   if (!process.env.RESEND_API_KEY) {
@@ -60,15 +58,12 @@ export async function submitFormAction(
   });
 
   if (result.error) {
-    console.log("メール送信エラー", result.error);
     return {
       success: false,
       errors: {},
       serverError: "メール送信に失敗しました",
     };
   }
-
-  console.log("メール送信成功", result);
 
   return { success: true, errors: {} };
 }
@@ -82,10 +77,23 @@ function generateEmailContent({
   name: string;
   message: string;
 }) {
+  // HTMLエスケープ処理（XSS対策）
+  const escapeHtml = (text: string) => {
+    return text
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  };
+
+  // 改行を<br>タグに変換
+  const formattedMessage = escapeHtml(message).replace(/\n/g, "<br>");
+
   return `
   <h2>ポートフォリオからのお問い合わせ</h2>
-  <p>名前: ${name}</p>
-  <p>メールアドレス: ${email}</p>
-  <div>メッセージ: ${message}</div>
+  <p>名前: ${escapeHtml(name)}</p>
+  <p>メールアドレス: ${escapeHtml(email)}</p>
+  <div>メッセージ: ${formattedMessage}</div>
   `;
 }
