@@ -21,3 +21,11 @@ export const HERO_2_TEXT = [
     ],
   },
 ];
+
+export const HERO_3_TEXT = [
+  "Frontend Engineer",
+  "Creative Developer",
+  "Interactive Web Engineer",
+  "WebGL / Shader Developer",
+  "Freelance Frontend Developer",
+];

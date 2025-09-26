@@ -387,7 +387,7 @@ function About({ sceneNumber }: { sceneNumber: number }) {
             className="col-span-5 -col-end-1 row-span-4 row-start-4 mask-left-to-right"
           >
             <h3 className="mb-2 text-2xl font-bold text-right">目標・予定</h3>
-            <ul className="pl-4 text-right">
+            <ul className="text-right">
               <li>大手アワードサイトでの受賞・掲載</li>
               <li>WebAssembly,RUST習得</li>
               <li>WebWorker、WebGPUなど、次世代Web技術の習得</li>
@@ -401,7 +401,7 @@ function About({ sceneNumber }: { sceneNumber: number }) {
             className="col-span-5 -col-end-1 row-span-4 row-start-8 mask-left-to-right"
           >
             <h3 className="mb-2 text-2xl font-bold">夢</h3>
-            <ul className="">
+            <ul>
               <li>情報系の大学に所属し学ぶ</li>
               <li>web制作の知識を深める</li>
               <li>オープンソースコミュニティへの貢献</li>

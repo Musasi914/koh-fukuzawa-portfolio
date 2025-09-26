@@ -34,3 +34,7 @@ hero mb-4
 py-8
 
 ボタンで表示される section は autoAlpha,スクロールで表示される section は opacity で＾
+
+sp 実装前メモ
+パフォーマンス 0.3 ~ 0.33s
+lighthouse 68 点，６９点

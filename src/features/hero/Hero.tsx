@@ -6,7 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { memo, useMemo, useRef } from "react";
-import { HERO_2_TEXT } from "./constants";
+import { HERO_2_TEXT, HERO_3_TEXT } from "./constants";
 import { calculateAnimationProgress } from "@/utils/manageProgress";
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -564,60 +564,22 @@ function Hero({ sceneNumber }: { sceneNumber: number }) {
           className="sticky top-0 h-screen wrapper py-8 pb-12 grid mask-left-to-right"
         >
           <div className="self-end">
-            <p className="italic text-accent font-bold font-serif text-4xl-en">
+            <p className="italic text-accent font-bold font-serif text-2xl-en">
               To be...
             </p>
             <ul className="text-4xl-en font-bold">
-              <li className="overflow-hidden">
-                <span
-                  ref={(el) => {
-                    hero3TextRef.current[0] = el!;
-                  }}
-                  className="block mask-left-to-right"
-                >
-                  <span>Frontend</span> Engineer
-                </span>
-              </li>
-              <li className="overflow-hidden">
-                <span
-                  ref={(el) => {
-                    hero3TextRef.current[1] = el!;
-                  }}
-                  className="block mask-left-to-right"
-                >
-                  <span>Creative</span> Developer
-                </span>
-              </li>
-              <li className="overflow-hidden">
-                <span
-                  ref={(el) => {
-                    hero3TextRef.current[2] = el!;
-                  }}
-                  className="block mask-left-to-right"
-                >
-                  Interactive <span>Web</span> Engineer
-                </span>
-              </li>
-              <li className="overflow-hidden">
-                <span
-                  ref={(el) => {
-                    hero3TextRef.current[3] = el!;
-                  }}
-                  className="block mask-left-to-right"
-                >
-                  <span>WebGL / Shader</span> Developer
-                </span>
-              </li>
-              <li className="overflow-hidden">
-                <span
-                  ref={(el) => {
-                    hero3TextRef.current[4] = el!;
-                  }}
-                  className="block mask-left-to-right"
-                >
-                  <span>Freelance</span> Frontend Developer
-                </span>
-              </li>
+              {HERO_3_TEXT.map((text, index) => (
+                <li className="" key={index}>
+                  <span
+                    ref={(el) => {
+                      hero3TextRef.current[index] = el!;
+                    }}
+                    className="block mask-left-to-right"
+                  >
+                    {text}
+                  </span>
+                </li>
+              ))}
             </ul>
           </div>
         </div>

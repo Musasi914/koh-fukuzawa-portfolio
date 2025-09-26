@@ -10,6 +10,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { useRef, memo } from "react";
+import { DEMOS_DATA } from "./constants/demosData";
+import DemoItem from "./components/DemoItem";
 
 // 定数をコンポーネント外に移動してメモ化
 const ANIMATION_CONSTANTS = {
@@ -61,7 +63,7 @@ function Demos({ sceneNumber }: { sceneNumber: number }) {
 
   // demosDescription
   const demosDescriptionWrapperRef = useRef<HTMLDivElement>(null);
-  const demosDescriptionRef = useRef<HTMLDivElement[]>([]);
+  const demosDescriptionRef = useRef<Map<number, HTMLElement> | null>(null);
   const scrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const currentDescriptionNumber = useRef<number>(0);
 
@@ -71,7 +73,8 @@ function Demos({ sceneNumber }: { sceneNumber: number }) {
     // スクロール中
     const descriptionShow = (currentDescription: number) => {
       currentDescriptionNumber.current = currentDescription;
-      for (const [index, el] of demosDescriptionRef.current.entries()) {
+
+      for (const [index, el] of demosDescriptionRef.current ?? []) {
         if (index === currentDescription) {
           gsap.to(el, { autoAlpha: 0.3 });
         } else {
@@ -82,9 +85,14 @@ function Demos({ sceneNumber }: { sceneNumber: number }) {
 
     // スクロール完了
     const descriptionShowPerfect = () => {
-      gsap.to(demosDescriptionRef.current[currentDescriptionNumber.current], {
-        autoAlpha: 1,
-      });
+      const targetElement = demosDescriptionRef.current?.get(
+        currentDescriptionNumber.current
+      );
+      if (targetElement) {
+        gsap.to(targetElement, {
+          autoAlpha: 1,
+        });
+      }
     };
 
     // マウス移動ハンドラーをメモ化
@@ -125,13 +133,6 @@ function Demos({ sceneNumber }: { sceneNumber: number }) {
     gsap.set(hgroupRef.current, {
       "--progress": 1,
     });
-
-    // discription 移動イベント
-    for (const el of demosDescriptionRef.current) {
-      gsap.set(el, {
-        autoAlpha: 0,
-      });
-    }
 
     // マウスイベントリスナーを登録
     window.addEventListener("mousemove", handleMouseMove);
@@ -306,185 +307,15 @@ function Demos({ sceneNumber }: { sceneNumber: number }) {
           ref={demosDescriptionWrapperRef}
           className="sticky top-0 h-screen wrapper grid items-center content-end py-8 text-center "
         >
-          <section
-            ref={(el) => {
-              demosDescriptionRef.current[0] = el as HTMLDivElement;
-            }}
-            className="col-span-full row-span-full grid justify-items-center gap-2"
-          >
-            <h3 className="font-serif text-2xl">
-              3Dモデル表現とインタラクティブメニューの実装練習
-            </h3>
-            <p className="text-xs text-textgray">
-              React, Next.js, TS, React-Three-Fiber, GSAP, TailwindCSS, Lenis
-            </p>
-            <a
-              href="https://github.com/Musasi914/awaaards-like"
-              target="_blank"
-              rel="noopener"
-              className="relative flex gap-1 items-center hover:italic hover:font-serif mt-2"
-            >
-              <span className="absolute w-full h-[1px] bg-foreground top-full"></span>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="22"
-                height="22"
-                fill="none"
-                stroke="currentColor"
-                aria-hidden="true"
-              >
-                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-                <path d="M9 18c-4.51 2-5-2-7-2" />
-              </svg>
-              GitHub
-            </a>
-          </section>
-          <section
-            ref={(el) => {
-              demosDescriptionRef.current[1] = el as HTMLDivElement;
-            }}
-            className="col-span-full row-span-full grid justify-items-center gap-2"
-          >
-            <h3 className="font-serif text-2xl">Three.js GPGPU の練習</h3>
-            <p className="text-xs text-textgray">Three.js</p>
-          </section>
-          <section
-            ref={(el) => {
-              demosDescriptionRef.current[2] = el as HTMLDivElement;
-            }}
-            className="col-span-full row-span-full grid justify-items-center gap-2"
-          >
-            <h3 className="font-serif text-2xl">半年ぶりNext.jsの復習</h3>
-            <p className="text-xs text-textgray">
-              React, Next.js, TS, TailwindCSS, lenis
-            </p>
-            <a
-              href="https://github.com/Musasi914/hotel-visually"
-              target="_blank"
-              rel="noopener"
-              className="relative flex gap-1 items-center hover:italic hover:font-serif mt-2"
-            >
-              <span className="absolute w-full h-[1px] bg-foreground top-full"></span>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="22"
-                height="22"
-                fill="none"
-                stroke="currentColor"
-                aria-hidden="true"
-              >
-                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-                <path d="M9 18c-4.51 2-5-2-7-2" />
-              </svg>
-              GitHub
-            </a>
-          </section>
-          <section
-            ref={(el) => {
-              demosDescriptionRef.current[3] = el as HTMLDivElement;
-            }}
-            className="col-span-full row-span-full grid justify-items-center gap-2"
-          >
-            <h3 className="font-serif text-2xl">GSAP練習、shadcn/uiの試用</h3>
-            <p className="text-xs text-textgray">
-              React, TS, TailwindCSS, GSAP, Lenis
-            </p>
-            <a
-              href="https://github.com/Musasi914/lenis-copy"
-              target="_blank"
-              rel="noopener"
-              className="relative flex gap-1 items-center hover:italic hover:font-serif mt-2"
-            >
-              <span className="absolute w-full h-[1px] bg-foreground top-full"></span>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="22"
-                height="22"
-                fill="none"
-                stroke="currentColor"
-                aria-hidden="true"
-              >
-                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-                <path d="M9 18c-4.51 2-5-2-7-2" />
-              </svg>
-              GitHub
-            </a>
-          </section>
-          <section
-            ref={(el) => {
-              demosDescriptionRef.current[4] = el as HTMLDivElement;
-            }}
-            className="col-span-full row-span-full grid justify-items-center gap-2"
-          >
-            <h3 className="font-serif text-2xl">
-              ロゴ→商品へとパーティクル移動
-            </h3>
-            <p className="text-xs text-textgray">Three.js</p>
-          </section>
-          <section
-            ref={(el) => {
-              demosDescriptionRef.current[5] = el as HTMLDivElement;
-            }}
-            className="col-span-full row-span-full grid justify-items-center gap-2"
-          >
-            <h3 className="font-serif text-2xl">
-              GSAP練習、MPA のページ遷移アニメーション
-            </h3>
-            <p className="text-xs text-textgray">HTML, CSS, TS, GSAP, swup</p>
-            <a
-              href="https://github.com/Musasi914/eduardbodak"
-              target="_blank"
-              rel="noopener"
-              className="relative flex gap-1 items-center hover:italic hover:font-serif mt-2"
-            >
-              <span className="absolute w-full h-[1px] bg-foreground top-full"></span>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="22"
-                height="22"
-                fill="none"
-                stroke="currentColor"
-                aria-hidden="true"
-              >
-                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-                <path d="M9 18c-4.51 2-5-2-7-2" />
-              </svg>
-              GitHub
-            </a>
-          </section>
-          <section
-            ref={(el) => {
-              demosDescriptionRef.current[6] = el as HTMLDivElement;
-            }}
-            className="col-span-full row-span-full grid justify-items-center gap-2"
-          >
-            <h3 className="font-serif text-2xl">
-              GSAP、Three.jsを用いた初のサイト模写
-            </h3>
-            <p className="text-xs text-textgray">
-              HTML, CSS, TS, GSAP, Three.js
-            </p>
-            <a
-              href="https://github.com/Musasi914/sofi"
-              target="_blank"
-              rel="noopener"
-              className="relative flex gap-1 items-center hover:italic hover:font-serif mt-2"
-            >
-              <span className="absolute w-full h-[1px] bg-foreground top-full"></span>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="22"
-                height="22"
-                fill="none"
-                stroke="currentColor"
-                aria-hidden="true"
-              >
-                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-                <path d="M9 18c-4.51 2-5-2-7-2" />
-              </svg>
-              GitHub
-            </a>
-          </section>
+          {DEMOS_DATA.map((data) => {
+            return (
+              <DemoItem
+                key={data.id}
+                data={data}
+                demosDescriptionRef={demosDescriptionRef}
+              />
+            );
+          })}
         </div>
       </div>
     </section>
