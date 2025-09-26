@@ -12,21 +12,16 @@ import { SplitText } from "gsap/SplitText";
 import { useRef, memo } from "react";
 import { DEMOS_DATA } from "./constants/demosData";
 import DemoItem from "./components/DemoItem";
+import { useProgressBar } from "@/features/progressBar/hooks/useProgressBar";
+import { PROGRESS_BAR_CONFIGS } from "@/features/progressBar/constants/progressBarConfigs";
+import { useTitleAnimation } from "@/features/titleAnimation/hooks/useTitleAnimation";
+import {
+  TITLE_ANIMATION_CONFIGS,
+  TITLE_ANIMATION_CONSTANTS,
+} from "@/features/titleAnimation/constants/titleAnimationConfigs";
 
 // 定数をコンポーネント外に移動してメモ化
 const ANIMATION_CONSTANTS = {
-  BAR_FOREGROUND_START: 0.51,
-  BAR_FOREGROUND_END: 0.85,
-  BAR_COLOR_CHANGE_START: 0.86,
-  BAR_COLOR_CHANGE_END: 0.96,
-  TITLE_START: 0.085,
-  TITLE_END: 0.13,
-  TITLE_TEXT_START: 0.14,
-  TITLE_TEXT_END: 0.18,
-  SUBTITLE_START: 0.19,
-  SUBTITLE_END: 0.22,
-  HGROUP_FADE_START: 0.3,
-  HGROUP_FADE_END: 0.41,
   DESCRIPTION_OPACITY_START: 0.51,
   DESCRIPTION_OPACITY_END: 0.52,
   DESCRIPTION_OPACITY_FADE_START: 0.88,
@@ -55,11 +50,27 @@ function Demos({ sceneNumber }: { sceneNumber: number }) {
     (state) => state.setDemosScrollVelocity
   );
 
+  // プログレスバー管理
+  const { updateProgressBar } = useProgressBar(PROGRESS_BAR_CONFIGS.DEMOS);
+
   // title
   const titleRef = useRef<HTMLHeadingElement>(null);
   const subTitleRef = useRef<HTMLParagraphElement>(null);
   const titleTextRef = useRef<HTMLParagraphElement>(null);
   const hgroupRef = useRef<HTMLDivElement>(null);
+
+  // タイトルアニメーション管理
+  const { initializeTitleAnimation, updateTitleAnimation, cleanup } =
+    useTitleAnimation(
+      TITLE_ANIMATION_CONFIGS.DEMOS,
+      {
+        titleRef: titleRef,
+        titleTextRef: titleTextRef,
+        subtitleRef: subTitleRef,
+        hgroupRef: hgroupRef,
+      },
+      TITLE_ANIMATION_CONSTANTS.DEMOS
+    );
 
   // demosDescription
   const demosDescriptionWrapperRef = useRef<HTMLDivElement>(null);
@@ -107,27 +118,8 @@ function Demos({ sceneNumber }: { sceneNumber: number }) {
       yTo((-e.clientY - window.innerHeight / 2) * 0.005);
     };
 
-    // title 初期化
-    const title = SplitText.create(titleRef.current, {
-      type: "chars",
-    });
-    gsap.set(title.chars, {
-      yPercent: 30,
-      xPercent: 20,
-      skewX: -25,
-      transformOrigin: "left bottom",
-      opacity: 0,
-    });
-    const titleText = SplitText.create(titleTextRef.current, {
-      type: "lines",
-    });
-    gsap.set(titleText.lines, {
-      opacity: 0,
-      yPercent: 100,
-    });
-    gsap.set(subTitleRef.current, {
-      yPercent: 80,
-    });
+    // タイトルアニメーションの初期化
+    initializeTitleAnimation();
 
     // masktoright
     gsap.set(hgroupRef.current, {
@@ -147,77 +139,11 @@ function Demos({ sceneNumber }: { sceneNumber: number }) {
         setDemosScrollVelocity(getVelocity());
         setDemosProgress(progress);
 
-        // progressbar
-        const barForegroundProgress = calculateAnimationProgress(
-          progress,
-          ANIMATION_CONSTANTS.BAR_FOREGROUND_START,
-          ANIMATION_CONSTANTS.BAR_FOREGROUND_END
-        );
-        gsap.set("#bar-foreground", {
-          width: barForegroundProgress * 100 + "%",
-        });
-        const barForegroundColorChangeProgress = calculateAnimationProgress(
-          progress,
-          ANIMATION_CONSTANTS.BAR_COLOR_CHANGE_START,
-          ANIMATION_CONSTANTS.BAR_COLOR_CHANGE_END
-        );
-        gsap.set("#bar-foreground", {
-          opacity: 1 - barForegroundColorChangeProgress,
-        });
-        if (progress > ANIMATION_CONSTANTS.BAR_COLOR_CHANGE_END) {
-          gsap.set("#bar-foreground", {
-            width: 0,
-            opacity: 1,
-          });
-        }
+        // プログレスバー更新
+        updateProgressBar(progress);
 
-        // title
-        for (const [index, char] of title.chars.entries()) {
-          const titleProgress = calculateAnimationProgress(
-            progress,
-            ANIMATION_CONSTANTS.TITLE_START + index * 0.004,
-            ANIMATION_CONSTANTS.TITLE_END + index * 0.004
-          );
-          gsap.set(char, {
-            yPercent: (1 - titleProgress) * 30,
-            xPercent: (1 - titleProgress) * 20,
-            skewX: (1 - titleProgress) * -25,
-            opacity: titleProgress,
-          });
-        }
-
-        for (const [index, line] of titleText.lines.entries()) {
-          const titleTextProgress = calculateAnimationProgress(
-            progress,
-            ANIMATION_CONSTANTS.TITLE_TEXT_START + index * 0.008,
-            ANIMATION_CONSTANTS.TITLE_TEXT_END + index * 0.008
-          );
-          gsap.set(line, {
-            opacity: titleTextProgress,
-            yPercent: (1 - titleTextProgress) * 100,
-          });
-        }
-
-        const subTitleProgress = calculateAnimationProgress(
-          progress,
-          ANIMATION_CONSTANTS.SUBTITLE_START,
-          ANIMATION_CONSTANTS.SUBTITLE_END
-        );
-        gsap.set(subTitleRef.current, {
-          opacity: subTitleProgress,
-          yPercent: (1 - subTitleProgress) * 80,
-          xPercent: (1 - subTitleProgress) * 20,
-          skewX: (1 - subTitleProgress) * -25,
-        });
-
-        const demosHgroupProgress = calculateAnimationProgress(
-          progress,
-          ANIMATION_CONSTANTS.HGROUP_FADE_START,
-          ANIMATION_CONSTANTS.HGROUP_FADE_END
-        );
-        gsap.set(hgroupRef.current, {
-          "--progress": 1 - demosHgroupProgress,
-        });
+        // タイトルアニメーション更新
+        updateTitleAnimation(progress);
 
         // 説明文の表示を最適化
         const currentDescriptionIndex =
@@ -261,6 +187,7 @@ function Demos({ sceneNumber }: { sceneNumber: number }) {
 
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
+      cleanup();
     };
   }, []);
   return (

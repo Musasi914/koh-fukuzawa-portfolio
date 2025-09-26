@@ -8,7 +8,50 @@ import { SplitText } from "gsap/SplitText";
 import { memo, useMemo, useRef } from "react";
 import { HERO_2_TEXT, HERO_3_TEXT } from "./constants";
 import { calculateAnimationProgress } from "@/utils/manageProgress";
+import { useProgressBar } from "@/features/progressBar/hooks/useProgressBar";
+import { PROGRESS_BAR_CONFIGS } from "@/features/progressBar/constants/progressBarConfigs";
+import { useTitleAnimation } from "@/features/titleAnimation/hooks/useTitleAnimation";
+import { TITLE_ANIMATION_CONFIGS } from "@/features/titleAnimation/constants/titleAnimationConfigs";
 gsap.registerPlugin(ScrollTrigger, SplitText);
+
+// アニメーション進行度の定数をメモ化
+const ANIMATION_CONSTANTS = {
+  // Hero first animation
+  HERO_FIRST_START: 0,
+  HERO_FIRST_END: 0.044,
+
+  // Hero1 animation
+  HERO1_TITLE_START: 0.09,
+  HERO1_TITLE_END: 0.14,
+  HERO1_TEXT_START: 0.13,
+  HERO1_TEXT_END: 0.16,
+  HERO1_SUBTITLE_START: 0.13,
+  HERO1_SUBTITLE_END: 0.18,
+  HERO1_FADE_START: 0.25,
+  HERO1_FADE_END: 0.314,
+
+  // Hero2 animation
+  HERO2_END_START: 0.718,
+  HERO2_END_END: 0.668,
+  HERO2_1_1_START: 0.365,
+  HERO2_1_1_END: 0.41,
+  HERO2_1_2_START: 0.38,
+  HERO2_1_2_END: 0.43,
+  HERO2_1_END_START: 0.47,
+  HERO2_1_END_END: 0.51,
+  HERO2_2_START: 0.53,
+  HERO2_2_END: 0.59,
+
+  // Hero3 animation
+  HERO3_START_START: 0.77,
+  HERO3_START_END: 0.87,
+  HERO3_END_START: 0.9,
+  HERO3_END_END: 0.95,
+  HERO3_TEXT_START: 0.77,
+  HERO3_TEXT_END: 0.82,
+  HERO3_SCENE_START: 0.95,
+  HERO3_SCENE_END: 1,
+};
 
 function Hero({ sceneNumber }: { sceneNumber: number }) {
   const heroRef = useRef<HTMLDivElement>(null);
@@ -16,6 +59,9 @@ function Hero({ sceneNumber }: { sceneNumber: number }) {
   const setSceneProgress = useStore((state) => state.setSceneProgress);
   // heroProgressの前回の値に格納するためのtemp
   const temp = useRef(0);
+
+  // プログレスバー管理
+  const { updateProgressBar } = useProgressBar(PROGRESS_BAR_CONFIGS.HERO);
 
   // ページ最初
   const heroTextRef = useRef<HTMLDivElement>(null);
@@ -28,6 +74,17 @@ function Hero({ sceneNumber }: { sceneNumber: number }) {
   const hero1SubTitleRef = useRef<HTMLParagraphElement>(null);
   const hero1TextRef = useRef<HTMLParagraphElement>(null);
 
+  // hero1のタイトルアニメーション管理
+  const {
+    initializeTitleAnimation: initializeHero1TitleAnimation,
+    updateTitleAnimation: updateHero1TitleAnimation,
+    cleanup,
+  } = useTitleAnimation(TITLE_ANIMATION_CONFIGS.HERO, {
+    titleRef: hero1TitleRef,
+    titleTextRef: hero1TextRef,
+    subtitleRef: hero1SubTitleRef,
+  });
+
   // hero2
   const hero2Ref = useRef<HTMLDivElement>(null);
   const hero2_1Ref = useRef<HTMLDivElement>(null);
@@ -38,60 +95,12 @@ function Hero({ sceneNumber }: { sceneNumber: number }) {
   const hero3Ref = useRef<HTMLDivElement>(null);
   const hero3TextRef = useRef<HTMLSpanElement[]>([]);
 
-  // アニメーション進行度の定数をメモ化
-  const ANIMATION_CONSTANTS = useMemo(
-    () =>
-      ({
-        // Progress bar
-        BAR_FOREGROUND_START: 0,
-        BAR_FOREGROUND_END: 0.9,
-        BAR_COLOR_CHANGE_START: 0.9,
-        BAR_COLOR_CHANGE_END: 0.96,
-
-        // Hero first animation
-        HERO_FIRST_START: 0,
-        HERO_FIRST_END: 0.044,
-
-        // Hero1 animation
-        HERO1_TITLE_START: 0.09,
-        HERO1_TITLE_END: 0.14,
-        HERO1_TEXT_START: 0.13,
-        HERO1_TEXT_END: 0.16,
-        HERO1_SUBTITLE_START: 0.13,
-        HERO1_SUBTITLE_END: 0.18,
-        HERO1_FADE_START: 0.25,
-        HERO1_FADE_END: 0.314,
-
-        // Hero2 animation
-        HERO2_END_START: 0.718,
-        HERO2_END_END: 0.668,
-        HERO2_1_1_START: 0.365,
-        HERO2_1_1_END: 0.41,
-        HERO2_1_2_START: 0.38,
-        HERO2_1_2_END: 0.43,
-        HERO2_1_END_START: 0.47,
-        HERO2_1_END_END: 0.51,
-        HERO2_2_START: 0.53,
-        HERO2_2_END: 0.59,
-
-        // Hero3 animation
-        HERO3_START_START: 0.77,
-        HERO3_START_END: 0.87,
-        HERO3_END_START: 0.9,
-        HERO3_END_END: 0.95,
-        HERO3_TEXT_START: 0.77,
-        HERO3_TEXT_END: 0.82,
-        HERO3_SCENE_START: 0.95,
-        HERO3_SCENE_END: 1,
-      } as const),
-    []
-  );
-
   // loading完了アニメーション
   const heroTitleSplited = useRef<SplitText>(null);
   const pageLoadingAnimationRefs = useRef<HTMLSpanElement[]>([]);
   const isPageLoading = useStore((state) => state.isPageLoading);
 
+  // loading完了アニメーション
   useGSAP(() => {
     if (
       !isPageLoading &&
@@ -140,32 +149,8 @@ function Hero({ sceneNumber }: { sceneNumber: number }) {
       });
     }
 
-    // hero1準備
-    const hero1Title = SplitText.create(hero1TitleRef.current, {
-      type: "chars",
-    });
-    const hero1Text = SplitText.create(hero1TextRef.current, {
-      type: "lines",
-    });
-
-    gsap.set(hero1Title.chars, {
-      yPercent: 30,
-      xPercent: 20,
-      skewX: -25,
-      transformOrigin: "left bottom",
-      opacity: 0,
-    });
-    gsap.set(hero1Text.lines, {
-      opacity: 0,
-      yPercent: 100,
-    });
-    gsap.set(hero1SubTitleRef.current, {
-      opacity: 0,
-      yPercent: 80,
-      xPercent: 20,
-      skewX: -25,
-      transformOrigin: "left bottom",
-    });
+    // hero1のタイトルアニメーション初期化
+    initializeHero1TitleAnimation();
 
     // スクロールアニメーション
     ScrollTrigger.create({
@@ -177,30 +162,8 @@ function Hero({ sceneNumber }: { sceneNumber: number }) {
       onUpdate: ({ progress }) => {
         setHeroProgress(progress);
 
-        // progressbar
-        const barForegroundProgress = calculateAnimationProgress(
-          progress,
-          ANIMATION_CONSTANTS.BAR_FOREGROUND_START,
-          ANIMATION_CONSTANTS.BAR_FOREGROUND_END
-        );
-        gsap.set("#bar-foreground", {
-          width: barForegroundProgress * 100 + "%",
-        });
-
-        const barForegroundColorChangeProgress = calculateAnimationProgress(
-          progress,
-          ANIMATION_CONSTANTS.BAR_COLOR_CHANGE_START,
-          ANIMATION_CONSTANTS.BAR_COLOR_CHANGE_END
-        );
-        gsap.set("#bar-foreground", {
-          opacity: 1 - barForegroundColorChangeProgress,
-        });
-        if (progress > ANIMATION_CONSTANTS.BAR_COLOR_CHANGE_END) {
-          gsap.set("#bar-foreground", {
-            width: 0,
-            opacity: 1,
-          });
-        }
+        // プログレスバー更新
+        updateProgressBar(progress);
 
         // hero最初 スクロールアニメーション
         const heroFirstAnimationProgress = calculateAnimationProgress(
@@ -221,44 +184,8 @@ function Hero({ sceneNumber }: { sceneNumber: number }) {
           yPercent: heroFirstAnimationProgress * 200,
         });
 
-        // hero1 スクロールアニメーション
-        for (const [index, char] of hero1Title.chars.entries()) {
-          const hero1TitleProgress = calculateAnimationProgress(
-            progress,
-            ANIMATION_CONSTANTS.HERO1_TITLE_START + index * 0.002,
-            ANIMATION_CONSTANTS.HERO1_TITLE_END + index * 0.002
-          );
-          gsap.set(char, {
-            yPercent: (1 - hero1TitleProgress) * 30,
-            xPercent: (1 - hero1TitleProgress) * 20,
-            skewX: (1 - hero1TitleProgress) * -25,
-            opacity: hero1TitleProgress,
-          });
-        }
-
-        for (const [index, line] of hero1Text.lines.entries()) {
-          const hero1TextProgress = calculateAnimationProgress(
-            progress,
-            ANIMATION_CONSTANTS.HERO1_TEXT_START + index * 0.004,
-            ANIMATION_CONSTANTS.HERO1_TEXT_END + index * 0.004
-          );
-          gsap.set(line, {
-            opacity: hero1TextProgress,
-            yPercent: (1 - hero1TextProgress) * 100,
-          });
-        }
-
-        const hero1SubTitleProgress = calculateAnimationProgress(
-          progress,
-          ANIMATION_CONSTANTS.HERO1_SUBTITLE_START,
-          ANIMATION_CONSTANTS.HERO1_SUBTITLE_END
-        );
-        gsap.set(hero1SubTitleRef.current, {
-          opacity: hero1SubTitleProgress,
-          yPercent: (1 - hero1SubTitleProgress) * 80,
-          xPercent: (1 - hero1SubTitleProgress) * 20,
-          skewX: (1 - hero1SubTitleProgress) * -25,
-        });
+        // hero1のタイトルアニメーション更新
+        updateHero1TitleAnimation(progress);
 
         const hero1FedeProgress = calculateAnimationProgress(
           progress,
@@ -362,6 +289,10 @@ function Hero({ sceneNumber }: { sceneNumber: number }) {
         temp.current = heroEndSceneProgress;
       },
     });
+
+    return () => {
+      cleanup();
+    };
   }, []);
   return (
     <section

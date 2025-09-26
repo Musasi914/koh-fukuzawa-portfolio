@@ -7,6 +7,13 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { memo, useMemo, useRef } from "react";
+import { useProgressBar } from "@/features/progressBar/hooks/useProgressBar";
+import { PROGRESS_BAR_CONFIGS } from "@/features/progressBar/constants/progressBarConfigs";
+import { useTitleAnimation } from "@/features/titleAnimation/hooks/useTitleAnimation";
+import {
+  TITLE_ANIMATION_CONFIGS,
+  TITLE_ANIMATION_CONSTANTS,
+} from "@/features/titleAnimation/constants/titleAnimationConfigs";
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
 function About({ sceneNumber }: { sceneNumber: number }) {
@@ -16,11 +23,27 @@ function About({ sceneNumber }: { sceneNumber: number }) {
   const setSceneProgress = useStore((state) => state.setSceneProgress);
   const setAboutProgress = useStore((state) => state.setAboutProgress);
 
+  // プログレスバー管理
+  const { updateProgressBar } = useProgressBar(PROGRESS_BAR_CONFIGS.ABOUT);
+
   // animation title
   const aboutTitleRef = useRef<HTMLHeadingElement>(null);
   const aboutTextRef = useRef<HTMLParagraphElement>(null);
   const aboutSubTitleRef = useRef<HTMLParagraphElement>(null);
   const aboutHgroupRef = useRef<HTMLDivElement>(null);
+
+  // タイトルアニメーション管理
+  const { initializeTitleAnimation, updateTitleAnimation, cleanup } =
+    useTitleAnimation(
+      TITLE_ANIMATION_CONFIGS.ABOUT,
+      {
+        titleRef: aboutTitleRef,
+        titleTextRef: aboutTextRef,
+        subtitleRef: aboutSubTitleRef,
+        hgroupRef: aboutHgroupRef,
+      },
+      TITLE_ANIMATION_CONSTANTS.ABOUT
+    );
 
   // animation about
   const mainText1Ref = useRef<HTMLParagraphElement>(null);
@@ -40,22 +63,6 @@ function About({ sceneNumber }: { sceneNumber: number }) {
   const ANIMATION_CONSTANTS = useMemo(
     () =>
       ({
-        // Progress bar
-        BAR_FOREGROUND_START: 0.1,
-        BAR_FOREGROUND_END: 0.9,
-        BAR_COLOR_CHANGE_START: 0.9,
-        BAR_COLOR_CHANGE_END: 0.96,
-
-        // Title animation
-        TITLE_START: 0.08,
-        TITLE_END: 0.13,
-        TITLE_TEXT_START: 0.13,
-        TITLE_TEXT_END: 0.16,
-        SUBTITLE_START: 0.14,
-        SUBTITLE_END: 0.17,
-        HGROUP_START: 0.25,
-        HGROUP_END: 0.315,
-
         // Main content animation
         MAIN_TEXT1_START: 0.38,
         MAIN_TEXT1_END: 0.42,
@@ -98,32 +105,8 @@ function About({ sceneNumber }: { sceneNumber: number }) {
       return;
     }
 
-    // title
-    const title = SplitText.create(aboutTitleRef.current, {
-      type: "chars",
-    });
-    const titleText = SplitText.create(aboutTextRef.current, {
-      type: "lines",
-    });
-
-    gsap.set(title.chars, {
-      yPercent: 30,
-      xPercent: 20,
-      skewX: -25,
-      transformOrigin: "left bottom",
-      opacity: 0,
-    });
-    gsap.set(titleText.lines, {
-      opacity: 0,
-      yPercent: 100,
-    });
-    gsap.set(aboutSubTitleRef.current, {
-      opacity: 0,
-      yPercent: 80,
-      xPercent: 20,
-      skewX: -25,
-      transformOrigin: "left bottom",
-    });
+    // タイトルアニメーションの初期化
+    initializeTitleAnimation();
 
     ScrollTrigger.create({
       trigger: aboutRef.current,
@@ -134,78 +117,11 @@ function About({ sceneNumber }: { sceneNumber: number }) {
       onUpdate: ({ progress }) => {
         setAboutProgress(progress);
 
-        // progressbar
-        const barForegroundProgress = calculateAnimationProgress(
-          progress,
-          ANIMATION_CONSTANTS.BAR_FOREGROUND_START,
-          ANIMATION_CONSTANTS.BAR_FOREGROUND_END
-        );
-        gsap.set("#bar-foreground", {
-          width: barForegroundProgress * 100 + "%",
-        });
-        const barForegroundColorChangeProgress = calculateAnimationProgress(
-          progress,
-          ANIMATION_CONSTANTS.BAR_COLOR_CHANGE_START,
-          ANIMATION_CONSTANTS.BAR_COLOR_CHANGE_END
-        );
-        gsap.set("#bar-foreground", {
-          opacity: 1 - barForegroundColorChangeProgress,
-        });
-        if (progress > ANIMATION_CONSTANTS.BAR_COLOR_CHANGE_END) {
-          gsap.set("#bar-foreground", {
-            width: 0,
-            opacity: 1,
-          });
-        }
+        // プログレスバー更新
+        updateProgressBar(progress);
 
-        // title
-        for (const [index, char] of title.chars.entries()) {
-          const titleProgress = calculateAnimationProgress(
-            progress,
-            ANIMATION_CONSTANTS.TITLE_START + index * 0.002,
-            ANIMATION_CONSTANTS.TITLE_END + index * 0.002
-          );
-          gsap.set(char, {
-            yPercent: (1 - titleProgress) * 30,
-            xPercent: (1 - titleProgress) * 20,
-            skewX: (1 - titleProgress) * -25,
-            opacity: titleProgress,
-          });
-        }
-
-        for (const [index, line] of titleText.lines.entries()) {
-          const titleTextProgress = calculateAnimationProgress(
-            progress,
-            ANIMATION_CONSTANTS.TITLE_TEXT_START + index * 0.004,
-            ANIMATION_CONSTANTS.TITLE_TEXT_END + index * 0.004
-          );
-          gsap.set(line, {
-            opacity: titleTextProgress,
-            yPercent: (1 - titleTextProgress) * 100,
-          });
-        }
-
-        const aboutSubTitleProgress = calculateAnimationProgress(
-          progress,
-          ANIMATION_CONSTANTS.SUBTITLE_START,
-          ANIMATION_CONSTANTS.SUBTITLE_END
-        );
-        gsap.set(aboutSubTitleRef.current, {
-          opacity: aboutSubTitleProgress,
-          yPercent: (1 - aboutSubTitleProgress) * 80,
-          xPercent: (1 - aboutSubTitleProgress) * 20,
-          skewX: (1 - aboutSubTitleProgress) * -25,
-        });
-
-        // titleの終わり
-        const aboutHgroupProgress = calculateAnimationProgress(
-          progress,
-          ANIMATION_CONSTANTS.HGROUP_START,
-          ANIMATION_CONSTANTS.HGROUP_END
-        );
-        gsap.set(aboutHgroupRef.current, {
-          "--progress": aboutHgroupProgress,
-        });
+        // タイトルアニメーション更新
+        updateTitleAnimation(progress);
 
         // about本編
         const mainText1Progress = calculateAnimationProgress(
@@ -287,6 +203,10 @@ function About({ sceneNumber }: { sceneNumber: number }) {
         temp.current = aboutProgress;
       },
     });
+
+    return () => {
+      cleanup();
+    };
   }, []);
 
   return (

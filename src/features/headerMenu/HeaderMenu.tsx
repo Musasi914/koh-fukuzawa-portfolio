@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { useRef } from "react";
 import { MENU_ITEMS, MENU_SUB_ITEMS } from "./constants/menuItems";
 import { getMap, createRefCallback } from "@/utils/mapRefs";
+import ProgressBar from "../progressBar/ProgressBar";
 export default function HeaderMenu() {
   console.log("HeaderMenu");
   const lenisRef = useLenis();
@@ -181,15 +182,7 @@ export default function HeaderMenu() {
         </div>
 
         {/* プログレスバー */}
-        <div className="wrapper">
-          <div
-            ref={barBgRef}
-            id="bar-bg"
-            className="h-[8px] bg-textgray overflow-hidden"
-          >
-            <div id="bar-foreground" className="w-0 h-full bg-accent"></div>
-          </div>
-        </div>
+        <ProgressBar barBgRef={barBgRef as React.RefObject<HTMLDivElement>} />
 
         {/* nav */}
         <nav
