@@ -8,61 +8,13 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { memo, Suspense, useMemo, useRef } from "react";
 import ParticleScene from "./components/ParticleScene";
+import SkillSection from "./components/SkillSection";
 import { SplitText } from "gsap/SplitText";
+import { SKILL_NAMES, SKILL_LIST, SkillName } from "./constants/skills";
+import { SKILL_SECTIONS } from "./constants/skillSections";
+import { createRefCallback, getMap } from "@/utils/mapRefs";
 
 const MemolizedParticleScene = memo(ParticleScene);
-
-// スキル名のマッピング
-const SKILL_NAMES = [
-  "html",
-  "css",
-  "ts",
-  "react",
-  "webgl",
-  "house",
-  "hobby",
-  "baseballBat",
-  "table",
-] as const;
-
-const SKILL_LIST = [
-  {
-    tag: SKILL_NAMES[0],
-    itemName: "HTML",
-  },
-  {
-    tag: SKILL_NAMES[1],
-    itemName: "CSS",
-  },
-  {
-    tag: SKILL_NAMES[2],
-    itemName: "TypeScript",
-  },
-  {
-    tag: SKILL_NAMES[3],
-    itemName: "React / Next.js",
-  },
-  {
-    tag: SKILL_NAMES[4],
-    itemName: "3D / アニメーション",
-  },
-  {
-    tag: SKILL_NAMES[5],
-    itemName: "家のモデル",
-  },
-  {
-    tag: SKILL_NAMES[6],
-    itemName: "趣味",
-  },
-  {
-    tag: SKILL_NAMES[7],
-    itemName: "野球",
-  },
-  {
-    tag: SKILL_NAMES[8],
-    itemName: "デスク周り",
-  },
-];
 
 function Skills({ sceneNumber }: { sceneNumber: number }) {
   // base
@@ -73,10 +25,10 @@ function Skills({ sceneNumber }: { sceneNumber: number }) {
 
   // list
   const skillsListRef = useRef<HTMLUListElement>(null);
-  const skillsListItemRef = useRef<HTMLButtonElement[]>([]);
+  const skillsListItemRef = useRef<Map<number, HTMLButtonElement> | null>(null);
 
   // 紹介文の一つ一つ
-  const skillsIntroduceRef = useRef<HTMLElement[]>([]);
+  const skillsIntroduceRef = useRef<Map<number, HTMLElement> | null>(null);
   const currentSkill = useRef<number | null>(null);
 
   // 紹介文全体
@@ -135,21 +87,9 @@ function Skills({ sceneNumber }: { sceneNumber: number }) {
   useGSAP((_, contextSafe) => {
     if (!contextSafe) return;
 
-    // 必要なrefが存在するかチェック
-    if (
-      !skillsTitleRef.current ||
-      !titleTextRef.current ||
-      !skillsSubTitleRef.current ||
-      !hgroupRef.current ||
-      !skillsListRef.current ||
-      !skillsDescriptionRef.current
-    ) {
-      return;
-    }
-
     // 初期化
     gsap.set(skillsDescriptionRef.current, {
-      opacity: 0,
+      autoAlpha: 0,
     });
     const title = SplitText.create(skillsTitleRef.current, {
       type: "chars",
@@ -170,7 +110,7 @@ function Skills({ sceneNumber }: { sceneNumber: number }) {
     });
     gsap.set(skillsSubTitleRef.current, {
       opacity: 0,
-      yPercent: 10,
+      yPercent: 80,
       xPercent: 20,
       skewX: -25,
       transformOrigin: "left bottom",
@@ -179,24 +119,24 @@ function Skills({ sceneNumber }: { sceneNumber: number }) {
     // 説明テキストアニメーション
     const toggleDescription = contextSafe((isOpen: boolean) => {
       gsap.to(skillsDescriptionRef.current, {
-        opacity: isOpen ? 1 : 0,
+        autoAlpha: isOpen ? 1 : 0,
       });
     });
 
     // 説明テキスト閉じるボタンクリックイベント
     const onClickCloseButton = contextSafe(() => {
       toggleDescription(false);
-      gsap.set(
-        skillsIntroduceRef.current[currentSkill.current!].querySelector(
-          ".mask-left-to-right"
-        ),
-        {
-          "--progress": 0,
-        }
+      const currentElement = skillsIntroduceRef.current?.get(
+        currentSkill.current!
       );
-      gsap.set(skillsIntroduceRef.current[currentSkill.current!], {
-        "--progress": 0,
-      });
+      if (currentElement) {
+        gsap.set(currentElement.querySelector(".mask-left-to-right"), {
+          "--progress": 0,
+        });
+        gsap.set(currentElement, {
+          "--progress": 0,
+        });
+      }
       setFocusingSkill(null);
       currentSkill.current = null;
     });
@@ -215,31 +155,37 @@ function Skills({ sceneNumber }: { sceneNumber: number }) {
       // スキルのテキスト アニメーション
       // 消えるテキスト
       if (currentSkill.current !== null) {
-        gsap.to(skillsIntroduceRef.current[currentSkill.current], {
-          "--progress": 1,
-          onComplete: () => {
-            skillsIntroduceRef.current.forEach((el, index) => {
-              if (index === number) return;
-              gsap.set(el, {
-                "--progress": 0,
-                zIndex: -1,
+        const currentElement = skillsIntroduceRef.current?.get(
+          currentSkill.current
+        );
+        if (currentElement) {
+          gsap.to(currentElement, {
+            "--progress": 1,
+            onComplete: () => {
+              skillsIntroduceRef.current?.forEach((el, index) => {
+                if (index === number) return;
+                gsap.set(el, {
+                  "--progress": 0,
+                  zIndex: -1,
+                });
               });
-            });
-          },
-        });
+            },
+          });
+        }
       }
-      // zIndex
-      gsap.set(skillsIntroduceRef.current[number], {
-        zIndex: 1,
-      });
 
-      // 出るテキスト
-      gsap.to(
-        skillsIntroduceRef.current[number].querySelector(".mask-left-to-right"),
-        {
+      // zIndex
+      const targetElement = skillsIntroduceRef.current?.get(number);
+      if (targetElement) {
+        gsap.set(targetElement, {
+          zIndex: 1,
+        });
+
+        // 出るテキスト
+        gsap.to(targetElement.querySelector(".mask-left-to-right"), {
           "--progress": 1,
           onComplete: () => {
-            skillsIntroduceRef.current.forEach((el, index) => {
+            skillsIntroduceRef.current?.forEach((el, index) => {
               if (index === number) return;
               gsap.set(el.querySelector(".mask-left-to-right"), {
                 "--progress": 0,
@@ -248,11 +194,11 @@ function Skills({ sceneNumber }: { sceneNumber: number }) {
             currentSkill.current = number;
             isAnimating.current = false;
           },
-        }
-      );
+        });
+      }
     });
 
-    skillsListItemRef.current.forEach((el, index) => {
+    getMap(skillsListItemRef).forEach((el, index) => {
       el.addEventListener("click", () => onClickSkillsList(index));
     });
 
@@ -308,7 +254,7 @@ function Skills({ sceneNumber }: { sceneNumber: number }) {
           );
           gsap.set(char, {
             opacity: titleProgress,
-            yPercent: (1 - titleProgress) * 10,
+            yPercent: (1 - titleProgress) * 30,
             xPercent: (1 - titleProgress) * 20,
             skewX: (1 - titleProgress) * -25,
           });
@@ -333,7 +279,7 @@ function Skills({ sceneNumber }: { sceneNumber: number }) {
         );
         gsap.set(skillsSubTitleRef.current, {
           opacity: SubTitleProgress,
-          yPercent: (1 - SubTitleProgress) * 10,
+          yPercent: (1 - SubTitleProgress) * 80,
           xPercent: (1 - SubTitleProgress) * 20,
           skewX: (1 - SubTitleProgress) * -25,
         });
@@ -379,7 +325,7 @@ function Skills({ sceneNumber }: { sceneNumber: number }) {
     });
 
     return () => {
-      skillsListItemRef.current.forEach((el, index) => {
+      getMap(skillsListItemRef).forEach((el, index) => {
         el.removeEventListener("click", () => onClickSkillsList(index));
       });
 
@@ -425,7 +371,7 @@ function Skills({ sceneNumber }: { sceneNumber: number }) {
       </div>
 
       <div className="h-[700vh] relative contain-paint">
-        <div className="sticky top-0 h-screen wrapper grid grid-cols-12 py-8 up-move-target">
+        <div className="sticky top-0 h-screen wrapper grid grid-cols-12 py-8">
           <ul
             ref={skillsListRef}
             className="relative w-max self-end text-4xl mb-2 font-bold mask-left-to-right"
@@ -449,9 +395,7 @@ function Skills({ sceneNumber }: { sceneNumber: number }) {
             {SKILL_LIST.map((skillItem, index) => (
               <li key={index}>
                 <button
-                  ref={(el) => {
-                    skillsListItemRef.current[index] = el!;
-                  }}
+                  ref={createRefCallback(skillsListItemRef, index)}
                   onMouseEnter={() => setHoveringSkill(skillItem.tag)}
                   onMouseLeave={() => setHoveringSkill(null)}
                   className={`cursor-pointer block w-full text-left hover:font-serif transition-colors hover:italic ${
@@ -495,417 +439,19 @@ function Skills({ sceneNumber }: { sceneNumber: number }) {
 
               {/* 紹介文 */}
               <div className="relative grid">
-                <section
-                  ref={(el) => {
-                    skillsIntroduceRef.current[0] = el!;
-                  }}
-                  className="mask-feed-to-right -z-10 col-start-1 row-start-1"
-                >
-                  <div className="mask-left-to-right flex flex-col h-full">
-                    <hgroup>
-                      <h3 className="text-2xl font-bold text-center mt-4">
-                        HTML
-                      </h3>
-                      <p className="text-xs text-textgray text-center">
-                        アクセシビリティ 内部SEO PHP EJS
-                      </p>
-                    </hgroup>
-                    <p className="flex flex-col gap-2 my-4">
-                      <span>
-                        タグ・要素の使い方は本当に適切か、アクセシブルであるか、最適なマークアップとは何かを常に考えています。
-                      </span>
-                      <span>
-                        チームで開発をしていたため、みやすさや保守性の高さも意識し、「誰にとっても扱いやすいコード」を心がけています。
-                      </span>
-                    </p>
-                    <div className="flex justify-center py-4 mt-auto text-textgray text-xs">
-                      <button
-                        onMouseEnter={() => setHoveringSkill("table")}
-                        onMouseLeave={() => setHoveringSkill(null)}
-                        onClick={() => skillsListItemRef.current[8].click()}
-                        className="flex-1 flex items-center justify-evenly leading-none cursor-pointer hover:italic hover:foreground transition-colors"
-                      >
-                        <span className="mr-2 italic font-serif">&larr;</span>
-                        <span>デスク周り</span>
-                      </button>
-                      <span className="inline-block h-6 w-[0.5px] bg-textgray"></span>
-                      <button
-                        onMouseEnter={() => setHoveringSkill("css")}
-                        onMouseLeave={() => setHoveringSkill(null)}
-                        onClick={() => skillsListItemRef.current[1].click()}
-                        className="flex-1 flex items-center justify-evenly leading-none cursor-pointer hover:italic hover:foreground transition-colors"
-                      >
-                        <span>CSS</span>
-                        <span className="ml-2 italic font-serif">&rarr;</span>
-                      </button>
-                    </div>
-                  </div>
-                </section>
-                <section
-                  ref={(el) => {
-                    skillsIntroduceRef.current[1] = el!;
-                  }}
-                  className="mask-feed-to-right -z-10 col-start-1 row-start-1"
-                >
-                  <div className="mask-left-to-right flex flex-col h-full">
-                    <hgroup>
-                      <h3 className="text-2xl font-bold text-center mt-4">
-                        CSS
-                      </h3>
-                      <p className="text-xs text-textgray text-center">
-                        CSS設計 SCSS CSSModules TailwindCSS
-                      </p>
-                    </hgroup>
-                    <p className="flex flex-col gap-2 my-4">
-                      <span>
-                        より短い記述で実現できないかなあと考えるのが楽しいです。前職では古い書き方に触れることが多く、CSSの進化に遅れると非効率的な書き方を続けることになると感じています。
-                      </span>
-                      <span>
-                        技術評論社「CSS設計完全ガイド」を読まずにwebで仕事はできないと考えています。
-                      </span>
-                    </p>
-                    <div className="flex justify-center py-4 mt-auto text-textgray text-xs">
-                      <button
-                        onMouseEnter={() => setHoveringSkill("html")}
-                        onMouseLeave={() => setHoveringSkill(null)}
-                        onClick={() => skillsListItemRef.current[0].click()}
-                        className="flex-1 flex items-center justify-evenly leading-none cursor-pointer hover:italic hover:foreground transition-colors"
-                      >
-                        <span className="mr-2 italic font-serif">&larr;</span>
-                        <span>HTML</span>
-                      </button>
-                      <span className="inline-block h-6 w-[0.5px] bg-textgray"></span>
-                      <button
-                        onMouseEnter={() => setHoveringSkill("ts")}
-                        onMouseLeave={() => setHoveringSkill(null)}
-                        onClick={() => skillsListItemRef.current[2].click()}
-                        className="flex-1 flex items-center justify-evenly leading-none cursor-pointer hover:italic hover:foreground transition-colors"
-                      >
-                        <span>TypeScript</span>
-                        <span className="ml-2 italic font-serif">&rarr;</span>
-                      </button>
-                    </div>
-                  </div>
-                </section>
-                <section
-                  ref={(el) => {
-                    skillsIntroduceRef.current[2] = el!;
-                  }}
-                  className="mask-feed-to-right -z-10 col-start-1 row-start-1"
-                >
-                  <div className="mask-left-to-right flex flex-col h-full">
-                    <hgroup>
-                      <h3 className="text-2xl font-bold text-center mt-4">
-                        JavaScript / TypeScript
-                      </h3>
-                      <p className="text-xs text-textgray text-center">
-                        JavaScript TypeScript Node.js Express
-                      </p>
-                    </hgroup>
-                    <p className="flex flex-col gap-2 my-4">
-                      <span>
-                        web上で様々なことを実現でき、大好きです。今後もさらに理解を深め探求したいと思っています。
-                      </span>
-                      <span>
-                        オブジェクト指向に取り組んだり、クリーンコードを意識してから、コードを書くことがさらに楽しくなりました。
-                      </span>
-                    </p>
-                    <div className="flex justify-center py-4 mt-auto text-textgray text-xs">
-                      <button
-                        onMouseEnter={() => setHoveringSkill("css")}
-                        onMouseLeave={() => setHoveringSkill(null)}
-                        onClick={() => skillsListItemRef.current[1].click()}
-                        className="flex-1 flex items-center justify-evenly leading-none cursor-pointer hover:italic hover:foreground transition-colors"
-                      >
-                        <span className="mr-2 italic font-serif">&larr;</span>
-                        <span>CSS</span>
-                      </button>
-                      <span className="inline-block h-6 w-[0.5px] bg-textgray"></span>
-                      <button
-                        onMouseEnter={() => setHoveringSkill("react")}
-                        onMouseLeave={() => setHoveringSkill(null)}
-                        onClick={() => skillsListItemRef.current[3].click()}
-                        className="flex-1 flex items-center justify-evenly leading-none cursor-pointer hover:italic hover:foreground transition-colors"
-                      >
-                        <span>React / Next.js</span>
-                        <span className="ml-2 italic font-serif">&rarr;</span>
-                      </button>
-                    </div>
-                  </div>
-                </section>
-                <section
-                  ref={(el) => {
-                    skillsIntroduceRef.current[3] = el!;
-                  }}
-                  className="mask-feed-to-right -z-10 col-start-1 row-start-1"
-                >
-                  <div className="mask-left-to-right flex flex-col h-full">
-                    <hgroup>
-                      <h3 className="text-2xl font-bold text-center mt-4">
-                        React / Next.js
-                      </h3>
-                      <p className="text-xs text-textgray text-center">
-                        React Next.js microCMS Prisma
-                      </p>
-                    </hgroup>
-                    <p className="flex flex-col gap-2 my-4">
-                      <span>
-                        新しい技術を学ぶ際はフレームワークやライブラリを使わないため、何度か学び直しをしていますが、その便利さに毎回驚かされています。
-                      </span>
-                      <span>
-                        書籍やUDEMYを中心に勉強していましたが、最近は海外のYouTubeが解説・実例ともに豊富であることに気づきました。
-                      </span>
-                    </p>
-                    <div className="flex justify-center py-4 mt-auto text-textgray text-xs">
-                      <button
-                        onMouseEnter={() => setHoveringSkill("ts")}
-                        onMouseLeave={() => setHoveringSkill(null)}
-                        onClick={() => skillsListItemRef.current[2].click()}
-                        className="flex-1 flex items-center justify-evenly leading-none cursor-pointer hover:italic hover:foreground transition-colors"
-                      >
-                        <span className="mr-2 italic font-serif">&larr;</span>
-                        <span>TypeScript</span>
-                      </button>
-                      <span className="inline-block h-6 w-[0.5px] bg-textgray"></span>
-                      <button
-                        onMouseEnter={() => setHoveringSkill("webgl")}
-                        onMouseLeave={() => setHoveringSkill(null)}
-                        onClick={() => skillsListItemRef.current[4].click()}
-                        className="flex-1 flex items-center justify-evenly leading-none cursor-pointer hover:italic hover:foreground transition-colors"
-                      >
-                        <span>3D / Animation</span>
-                        <span className="ml-2 italic font-serif">&rarr;</span>
-                      </button>
-                    </div>
-                  </div>
-                </section>
-                <section
-                  ref={(el) => {
-                    skillsIntroduceRef.current[4] = el!;
-                  }}
-                  className="mask-feed-to-right -z-10 col-start-1 row-start-1"
-                >
-                  <div className="mask-left-to-right flex flex-col h-full">
-                    <hgroup>
-                      <h3 className="text-2xl font-bold text-center mt-4">
-                        3D表現 / アニメーション
-                      </h3>
-                      <p className="text-xs text-textgray text-center">
-                        WebGL Three.js GSAP react-three-fiber
-                      </p>
-                    </hgroup>
-                    <p className="flex flex-col gap-2 my-4">
-                      <span>
-                        アワードサイトを見てから、これらの技術の習得に強い関心を持ち始めました。
-                      </span>
-                      <span>
-                        まだまだ学習中ではありますが、シェーダーをより深く理解し、複雑で多彩な3D表現が実装できるようになることを目標とし、継続的に挑戦していきます。
-                      </span>
-                    </p>
-                    <div className="flex justify-center py-4 mt-auto text-textgray text-xs">
-                      <button
-                        onMouseEnter={() => setHoveringSkill("react")}
-                        onMouseLeave={() => setHoveringSkill(null)}
-                        onClick={() => skillsListItemRef.current[3].click()}
-                        className="flex-1 flex items-center justify-evenly leading-none cursor-pointer hover:italic hover:foreground transition-colors"
-                      >
-                        <span className="mr-2 italic font-serif">&larr;</span>
-                        <span>React / Next.js</span>
-                      </button>
-                      <span className="inline-block h-6 w-[0.5px] bg-textgray"></span>
-                      <button
-                        onMouseEnter={() => setHoveringSkill("house")}
-                        onMouseLeave={() => setHoveringSkill(null)}
-                        onClick={() => skillsListItemRef.current[5].click()}
-                        className="flex-1 flex items-center justify-evenly leading-none cursor-pointer hover:italic hover:foreground transition-colors"
-                      >
-                        <span>家のモデル</span>
-                        <span className="ml-2 italic font-serif">&rarr;</span>
-                      </button>
-                    </div>
-                  </div>
-                </section>
-                <section
-                  ref={(el) => {
-                    skillsIntroduceRef.current[5] = el!;
-                  }}
-                  className="mask-feed-to-right -z-10 col-start-1 row-start-1"
-                >
-                  <div className="mask-left-to-right flex flex-col h-full">
-                    <hgroup>
-                      <h3 className="text-2xl font-bold text-center mt-4">
-                        家のモデル
-                      </h3>
-                      <p className="text-xs text-textgray text-center">
-                        Blender
-                      </p>
-                    </hgroup>
-                    <p className="flex flex-col gap-2 my-4">
-                      <span>
-                        Blenderはチュートリアル程度の経験しかありませんが、ベイク機能の軽量さに感動し、「ぜひポートフォリオに活かしたい」と思い、このミニ家モデルを制作しました。このモデル自体も1MB未満に収めており、Web上での軽快な表示を意識しています。
-                      </span>
-                    </p>
-                    <div className="flex justify-center py-4 mt-auto text-textgray text-xs">
-                      <button
-                        onMouseEnter={() => setHoveringSkill("webgl")}
-                        onMouseLeave={() => setHoveringSkill(null)}
-                        onClick={() => skillsListItemRef.current[4].click()}
-                        className="flex-1 flex items-center justify-evenly leading-none cursor-pointer hover:italic hover:foreground transition-colors"
-                      >
-                        <span className="mr-2 italic font-serif">&larr;</span>
-                        <span>3D / Animation</span>
-                      </button>
-                      <span className="inline-block h-6 w-[0.5px] bg-textgray"></span>
-                      <button
-                        onMouseEnter={() => setHoveringSkill("hobby")}
-                        onMouseLeave={() => setHoveringSkill(null)}
-                        onClick={() => skillsListItemRef.current[6].click()}
-                        className="flex-1 flex items-center justify-evenly leading-none cursor-pointer hover:italic hover:foreground transition-colors"
-                      >
-                        <span>趣味</span>
-                        <span className="ml-2 italic font-serif">&rarr;</span>
-                      </button>
-                    </div>
-                  </div>
-                </section>
-                <section
-                  ref={(el) => {
-                    skillsIntroduceRef.current[6] = el!;
-                  }}
-                  className="mask-feed-to-right -z-10 col-start-1 row-start-1"
-                >
-                  <div className="mask-left-to-right flex flex-col h-full">
-                    <hgroup>
-                      <h3 className="text-2xl font-bold text-center mt-4">
-                        趣味
-                      </h3>
-                      <p className="text-xs text-textgray text-center">
-                        映画・アニメ・小説家になろう・配信者・温泉
-                      </p>
-                    </hgroup>
-                    <p className="flex flex-col gap-2 my-4">
-                      <span>
-                        インドア派です。映画や温泉に行くときは必ず「人が少ない」ことが条件です。
-                      </span>
-                      <span>
-                        月に2回ほど映画館に足を運びます。1本の作品にじっくり向き合う時間をリフレッシュにしています。
-                      </span>
-                    </p>
-                    <div className="flex justify-center py-4 mt-auto text-textgray text-xs">
-                      <button
-                        onMouseEnter={() => setHoveringSkill("house")}
-                        onMouseLeave={() => setHoveringSkill(null)}
-                        onClick={() => skillsListItemRef.current[5].click()}
-                        className="flex-1 flex items-center justify-evenly leading-none cursor-pointer hover:italic hover:foreground transition-colors"
-                      >
-                        <span className="mr-2 italic font-serif">&larr;</span>
-                        <span>家のモデル</span>
-                      </button>
-                      <span className="inline-block h-6 w-[0.5px] bg-textgray"></span>
-                      <button
-                        onMouseEnter={() => setHoveringSkill("baseballBat")}
-                        onMouseLeave={() => setHoveringSkill(null)}
-                        onClick={() => skillsListItemRef.current[7].click()}
-                        className="flex-1 flex items-center justify-evenly leading-none cursor-pointer hover:italic hover:foreground transition-colors"
-                      >
-                        <span>野球</span>
-                        <span className="ml-2 italic font-serif">&rarr;</span>
-                      </button>
-                    </div>
-                  </div>
-                </section>
-                <section
-                  ref={(el) => {
-                    skillsIntroduceRef.current[7] = el!;
-                  }}
-                  className="mask-feed-to-right -z-10 col-start-1 row-start-1"
-                >
-                  <div className="mask-left-to-right flex flex-col h-full">
-                    <hgroup>
-                      <h3 className="text-2xl font-bold text-center mt-4">
-                        野球
-                      </h3>
-                      <p className="text-xs text-textgray text-center">
-                        野球バット YouTube キャッチボール
-                      </p>
-                    </hgroup>
-                    <p className="flex flex-col gap-2 my-4">
-                      <span>
-                        野球経験者ではないですが、2015年頃から大谷翔平選手の活躍を毎度YouTubeで見ています。
-                      </span>
-                      <span>
-                        最近はキャッチボールをしてバッティングセンターに行った後、温泉で汗を流しています。
-                      </span>
-                    </p>
-                    <div className="flex justify-center py-4 mt-auto text-textgray text-xs">
-                      <button
-                        onMouseEnter={() => setHoveringSkill("hobby")}
-                        onMouseLeave={() => setHoveringSkill(null)}
-                        onClick={() => skillsListItemRef.current[6].click()}
-                        className="flex-1 flex items-center justify-evenly leading-none cursor-pointer hover:italic hover:foreground transition-colors"
-                      >
-                        <span className="mr-2 italic font-serif">&larr;</span>
-                        <span>趣味</span>
-                      </button>
-                      <span className="inline-block h-6 w-[0.5px] bg-textgray"></span>
-                      <button
-                        onMouseEnter={() => setHoveringSkill("table")}
-                        onMouseLeave={() => setHoveringSkill(null)}
-                        onClick={() => skillsListItemRef.current[8].click()}
-                        className="flex-1 flex items-center justify-evenly leading-none cursor-pointer hover:italic hover:foreground transition-colors"
-                      >
-                        <span>デスク周り</span>
-                        <span className="ml-2 italic font-serif">&rarr;</span>
-                      </button>
-                    </div>
-                  </div>
-                </section>
-                <section
-                  ref={(el) => {
-                    skillsIntroduceRef.current[8] = el!;
-                  }}
-                  className="mask-feed-to-right -z-10 col-start-1 row-start-1"
-                >
-                  <div className="mask-left-to-right flex flex-col h-full">
-                    <hgroup>
-                      <h3 className="text-2xl font-bold text-center mt-4">
-                        デスク周り
-                      </h3>
-                      <p className="text-xs text-textgray text-center">
-                        ノートPC キーボード マウス
-                      </p>
-                    </hgroup>
-                    <p className="flex flex-col gap-2 my-4">
-                      <span>
-                        Web制作を学習し始めてすぐ、思い切ってMacBookAirを買いました。振り返ると後先を考えない買い物でしたが、決意を形にできた良い選択だったと思います。
-                      </span>
-                      <span>
-                        カフェや図書館へ持ち運ぶので、キーボードはコンパクトなものを使っています。
-                      </span>
-                    </p>
-                    <div className="flex justify-center py-4 mt-auto text-textgray text-xs">
-                      <button
-                        onMouseEnter={() => setHoveringSkill("baseballBat")}
-                        onMouseLeave={() => setHoveringSkill(null)}
-                        onClick={() => skillsListItemRef.current[7].click()}
-                        className="flex-1 flex items-center justify-evenly leading-none cursor-pointer hover:italic hover:foreground transition-colors"
-                      >
-                        <span className="mr-2 italic font-serif">&larr;</span>
-                        <span>野球</span>
-                      </button>
-                      <span className="inline-block h-6 w-[0.5px] bg-textgray"></span>
-                      <button
-                        onMouseEnter={() => setHoveringSkill("html")}
-                        onMouseLeave={() => setHoveringSkill(null)}
-                        onClick={() => skillsListItemRef.current[0].click()}
-                        className="flex-1 flex items-center justify-evenly leading-none cursor-pointer hover:italic hover:foreground transition-colors"
-                      >
-                        <span>HTML</span>
-                        <span className="ml-2 italic font-serif">&rarr;</span>
-                      </button>
-                    </div>
-                  </div>
-                </section>
+                {SKILL_SECTIONS.map((sectionData) => (
+                  <SkillSection
+                    key={sectionData.id}
+                    data={sectionData}
+                    skillsIntroduceRef={skillsIntroduceRef}
+                    onNavigationClick={(index) =>
+                      skillsListItemRef.current?.get(index)?.click()
+                    }
+                    onPageNationHover={(skill: SkillName | null) =>
+                      setHoveringSkill(skill)
+                    }
+                  />
+                ))}
               </div>
             </div>
           </div>

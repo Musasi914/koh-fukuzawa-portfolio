@@ -84,11 +84,13 @@ export default function Contact({ sceneNumber }: { sceneNumber: number }) {
                 万が一フォームから送信できない場合は、
                 <a
                   className="underline"
-                  href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#102;&#117;&#122;&#101;&#107;&#111;&#117;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;"
+                  target="_blank"
+                  rel="noopener"
+                  href="https://docs.google.com/forms/d/e/1FAIpQLScvpQvbJOlfqOEnqct9hfWihKLSBXg0F1ut4JDwJs-VK7XhVw/viewform?usp=header"
                 >
-                  私のメールアドレス
+                  Googleフォーム
                 </a>
-                まで直接ご連絡いただけますと幸いです。
+                からご連絡いただけますと幸いです。
                 <br />
                 いただいた情報はお問い合わせへの対応のみに利用し、第三者に提供することはありません。
               </p>

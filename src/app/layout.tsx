@@ -30,18 +30,18 @@ const RobotoFont = Roboto({
 });
 
 export const metadata: Metadata = {
-  title: "Koh Fukuzawa | Portfolio",
+  title: "福沢コウ | Portfolio",
   description:
     "3Dとアニメーションに強いフロントエンドエンジニア、フリーランサー福沢コウ Koh Fukuzawa のポートフォリオサイトです。",
   keywords: [
+    "Web制作",
     "フリーランス",
     "フロントエンドエンジニア",
     "ポートフォリオ",
+    "Portfolio",
     "福沢コウ",
-    "Koh Fukuzawa",
     "3D",
     "アニメーション",
-    "Web制作",
     "フロントエンド",
   ],
 };

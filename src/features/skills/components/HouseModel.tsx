@@ -194,7 +194,7 @@ export function HouseModel(
           : focusingSkill === "webgl"
           ? CAMERA_ZOOM * 3
           : focusingSkill === "house"
-          ? CAMERA_ZOOM * 0.8
+          ? CAMERA_ZOOM * 0.6
           : focusingSkill === "hobby"
           ? CAMERA_ZOOM * 3
           : focusingSkill === "baseballBat"

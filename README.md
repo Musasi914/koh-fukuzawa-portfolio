@@ -1,6 +1,6 @@
 ・OGP
 ・ハンバーガー
-・定期的な AI コードレビュー
+・AI 　リファクタリング　ちょっとずつ
 ・gsap progress を css に渡してアニメーション　終わったあとに改善
 ・About 本番でも黄色いあれ出てるならあれならあれする
 ・一通りつくったらデザインアワードサイトで色々吸収してく
@@ -32,3 +32,5 @@ font-sans は font-bold で
 hero mb-4
 
 py-8
+
+ボタンで表示される section は autoAlpha,スクロールで表示される section は opacity で＾

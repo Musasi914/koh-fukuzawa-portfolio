@@ -149,7 +149,7 @@ function Hero({ sceneNumber }: { sceneNumber: number }) {
     });
 
     gsap.set(hero1Title.chars, {
-      yPercent: 10,
+      yPercent: 30,
       xPercent: 20,
       skewX: -25,
       transformOrigin: "left bottom",
@@ -161,7 +161,7 @@ function Hero({ sceneNumber }: { sceneNumber: number }) {
     });
     gsap.set(hero1SubTitleRef.current, {
       opacity: 0,
-      yPercent: 10,
+      yPercent: 80,
       xPercent: 20,
       skewX: -25,
       transformOrigin: "left bottom",
@@ -229,7 +229,7 @@ function Hero({ sceneNumber }: { sceneNumber: number }) {
             ANIMATION_CONSTANTS.HERO1_TITLE_END + index * 0.002
           );
           gsap.set(char, {
-            yPercent: (1 - hero1TitleProgress) * 10,
+            yPercent: (1 - hero1TitleProgress) * 30,
             xPercent: (1 - hero1TitleProgress) * 20,
             skewX: (1 - hero1TitleProgress) * -25,
             opacity: hero1TitleProgress,
@@ -255,7 +255,7 @@ function Hero({ sceneNumber }: { sceneNumber: number }) {
         );
         gsap.set(hero1SubTitleRef.current, {
           opacity: hero1SubTitleProgress,
-          yPercent: (1 - hero1SubTitleProgress) * 10,
+          yPercent: (1 - hero1SubTitleProgress) * 80,
           xPercent: (1 - hero1SubTitleProgress) * 20,
           skewX: (1 - hero1SubTitleProgress) * -25,
         });
@@ -411,7 +411,7 @@ function Hero({ sceneNumber }: { sceneNumber: number }) {
               ref={heroTextRef}
               className="col-span-full self-end -row-end-1 flex justify-between items-end"
             >
-              <p className="grid up-move-target">
+              <p className="grid">
                 <span
                   ref={(el) => {
                     pageLoadingAnimationRefs.current[2] = el!;
@@ -443,12 +443,10 @@ function Hero({ sceneNumber }: { sceneNumber: number }) {
                 }}
                 className="flex items-center gap-2"
               >
-                <div className="rounded-full grid place-items-center up-move-target">
+                <div className="rounded-full grid place-items-center">
                   <div className="w-0.5 sm:w-1 h-2 bg-foreground rounded-full animate-bounce"></div>
                 </div>
-                <p className="font-serif text-2xl-en leading-none up-move-target">
-                  Scroll
-                </p>
+                <p className="font-serif text-2xl-en leading-none">Scroll</p>
               </div>
             </div>
           </div>
@@ -565,7 +563,7 @@ function Hero({ sceneNumber }: { sceneNumber: number }) {
           ref={hero3Ref}
           className="sticky top-0 h-screen wrapper py-8 pb-12 grid mask-left-to-right"
         >
-          <div className="self-end up-move-target">
+          <div className="self-end">
             <p className="italic text-accent font-bold font-serif text-4xl-en">
               To be...
             </p>

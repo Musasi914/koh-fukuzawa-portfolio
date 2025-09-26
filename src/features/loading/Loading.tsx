@@ -43,7 +43,6 @@ export default function Loading() {
       scaleX: loadingProgress / 100,
       duration: 0.2,
       ease: "none",
-      overwrite: "auto",
     });
   }, [loaded]);
 
@@ -75,10 +74,10 @@ export default function Loading() {
         </p>
       </div>
       <div className="w-11/12 max-w-3xs">
-        <div className="bg-accent-dark h-2 rounded-full">
+        <div className="bg-accent-dark h-2 rounded-full overflow-hidden">
           <div
             ref={loadingBarRef}
-            className="bg-accent h-full origin-left scale-x-0 rounded-full"
+            className="bg-accent h-full origin-left scale-x-0"
           ></div>
         </div>
         <p className="font-serif text-base-en text-center mt-2">

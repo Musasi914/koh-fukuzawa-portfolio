@@ -9,7 +9,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
-import { useRef, memo, useCallback } from "react";
+import { useRef, memo } from "react";
 
 // 定数をコンポーネント外に移動してメモ化
 const ANIMATION_CONSTANTS = {
@@ -18,11 +18,11 @@ const ANIMATION_CONSTANTS = {
   BAR_COLOR_CHANGE_START: 0.86,
   BAR_COLOR_CHANGE_END: 0.96,
   TITLE_START: 0.085,
-  TITLE_END: 0.18,
+  TITLE_END: 0.13,
   TITLE_TEXT_START: 0.14,
-  TITLE_TEXT_END: 0.19,
+  TITLE_TEXT_END: 0.18,
   SUBTITLE_START: 0.19,
-  SUBTITLE_END: 0.25,
+  SUBTITLE_END: 0.22,
   HGROUP_FADE_START: 0.3,
   HGROUP_FADE_END: 0.41,
   DESCRIPTION_OPACITY_START: 0.51,
@@ -68,21 +68,22 @@ function Demos({ sceneNumber }: { sceneNumber: number }) {
   useGSAP((_, contextSafe) => {
     if (contextSafe === undefined) return;
 
-    // メモ化されたコールバック関数
+    // スクロール中
     const descriptionShow = (currentDescription: number) => {
       currentDescriptionNumber.current = currentDescription;
       for (const [index, el] of demosDescriptionRef.current.entries()) {
         if (index === currentDescription) {
-          gsap.to(el, { opacity: 0.3 });
+          gsap.to(el, { autoAlpha: 0.3 });
         } else {
-          gsap.to(el, { opacity: 0 });
+          gsap.to(el, { autoAlpha: 0 });
         }
       }
     };
 
+    // スクロール完了
     const descriptionShowPerfect = () => {
       gsap.to(demosDescriptionRef.current[currentDescriptionNumber.current], {
-        opacity: 1,
+        autoAlpha: 1,
       });
     };
 
@@ -103,7 +104,7 @@ function Demos({ sceneNumber }: { sceneNumber: number }) {
       type: "chars",
     });
     gsap.set(title.chars, {
-      yPercent: 10,
+      yPercent: 30,
       xPercent: 20,
       skewX: -25,
       transformOrigin: "left bottom",
@@ -116,6 +117,9 @@ function Demos({ sceneNumber }: { sceneNumber: number }) {
       opacity: 0,
       yPercent: 100,
     });
+    gsap.set(subTitleRef.current, {
+      yPercent: 80,
+    });
 
     // masktoright
     gsap.set(hgroupRef.current, {
@@ -125,7 +129,7 @@ function Demos({ sceneNumber }: { sceneNumber: number }) {
     // discription 移動イベント
     for (const el of demosDescriptionRef.current) {
       gsap.set(el, {
-        opacity: 0,
+        autoAlpha: 0,
       });
     }
 
@@ -174,7 +178,7 @@ function Demos({ sceneNumber }: { sceneNumber: number }) {
             ANIMATION_CONSTANTS.TITLE_END + index * 0.004
           );
           gsap.set(char, {
-            yPercent: (1 - titleProgress) * 10,
+            yPercent: (1 - titleProgress) * 30,
             xPercent: (1 - titleProgress) * 20,
             skewX: (1 - titleProgress) * -25,
             opacity: titleProgress,
@@ -200,7 +204,7 @@ function Demos({ sceneNumber }: { sceneNumber: number }) {
         );
         gsap.set(subTitleRef.current, {
           opacity: subTitleProgress,
-          yPercent: (1 - subTitleProgress) * 10,
+          yPercent: (1 - subTitleProgress) * 80,
           xPercent: (1 - subTitleProgress) * 20,
           skewX: (1 - subTitleProgress) * -25,
         });
@@ -214,6 +218,12 @@ function Demos({ sceneNumber }: { sceneNumber: number }) {
           "--progress": 1 - demosHgroupProgress,
         });
 
+        // 説明文の表示を最適化
+        const currentDescriptionIndex =
+          DESCRIPTION_THRESHOLDS.find((threshold) => progress < threshold.max)
+            ?.index ?? 6;
+        descriptionShow(currentDescriptionIndex);
+
         // demosDescription更新
         if (scrollTimeoutRef.current) {
           clearTimeout(scrollTimeoutRef.current);
@@ -221,16 +231,7 @@ function Demos({ sceneNumber }: { sceneNumber: number }) {
 
         scrollTimeoutRef.current = setTimeout(() => {
           descriptionShowPerfect();
-          console.log("first");
         }, 100);
-
-        // 説明文の表示を最適化
-        const currentDescriptionIndex =
-          DESCRIPTION_THRESHOLDS.find((threshold) => progress < threshold.max)
-            ?.index ?? 6;
-        descriptionShow(currentDescriptionIndex);
-
-        // マウス位置でdemosDescriptionWrapperRefを移動（イベントリスナーは既に登録済み）
 
         // 全体opacity
         const demosDescriptionOpacityProgress = calculateFadeProgress(
@@ -300,7 +301,7 @@ function Demos({ sceneNumber }: { sceneNumber: number }) {
       </div>
 
       {/* demos本編 */}
-      <div className="h-[600vh] relative contain-paint up-move-target">
+      <div className="h-[600vh] relative contain-paint">
         <div
           ref={demosDescriptionWrapperRef}
           className="sticky top-0 h-screen wrapper grid items-center content-end py-8 text-center "

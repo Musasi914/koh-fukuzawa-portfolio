@@ -107,7 +107,7 @@ function About({ sceneNumber }: { sceneNumber: number }) {
     });
 
     gsap.set(title.chars, {
-      yPercent: 10,
+      yPercent: 30,
       xPercent: 20,
       skewX: -25,
       transformOrigin: "left bottom",
@@ -119,7 +119,7 @@ function About({ sceneNumber }: { sceneNumber: number }) {
     });
     gsap.set(aboutSubTitleRef.current, {
       opacity: 0,
-      yPercent: 10,
+      yPercent: 80,
       xPercent: 20,
       skewX: -25,
       transformOrigin: "left bottom",
@@ -166,7 +166,7 @@ function About({ sceneNumber }: { sceneNumber: number }) {
             ANIMATION_CONSTANTS.TITLE_END + index * 0.002
           );
           gsap.set(char, {
-            yPercent: (1 - titleProgress) * 10,
+            yPercent: (1 - titleProgress) * 30,
             xPercent: (1 - titleProgress) * 20,
             skewX: (1 - titleProgress) * -25,
             opacity: titleProgress,
@@ -192,7 +192,7 @@ function About({ sceneNumber }: { sceneNumber: number }) {
         );
         gsap.set(aboutSubTitleRef.current, {
           opacity: aboutSubTitleProgress,
-          yPercent: (1 - aboutSubTitleProgress) * 10,
+          yPercent: (1 - aboutSubTitleProgress) * 80,
           xPercent: (1 - aboutSubTitleProgress) * 20,
           skewX: (1 - aboutSubTitleProgress) * -25,
         });
@@ -388,10 +388,8 @@ function About({ sceneNumber }: { sceneNumber: number }) {
           >
             <h3 className="mb-2 text-2xl font-bold text-right">目標・予定</h3>
             <ul className="pl-4 text-right">
-              <li>
-                アワードサイト（Awwwards, FWA, CSS Design Awards）での受賞
-              </li>
-              <li>WebAssemblyを利用しネイティブレベルのパフォーマンス実現</li>
+              <li>大手アワードサイトでの受賞・掲載</li>
+              <li>WebAssembly,RUST習得</li>
               <li>WebWorker、WebGPUなど、次世代Web技術の習得</li>
               <li>PWA、ServiceWorker、オフライン対応技術の実装</li>
               <li>より高度なGLSLやTSLの習得</li>

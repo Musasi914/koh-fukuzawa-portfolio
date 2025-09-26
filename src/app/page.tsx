@@ -9,7 +9,7 @@ import HeaderMenu from "@/features/headerMenu/HeaderMenu";
 
 export default function App() {
   return (
-    <div>
+    <>
       <HeaderMenu />
 
       <Loading />
@@ -17,7 +17,7 @@ export default function App() {
         <PageCanvas />
       </div>
 
-      <main>
+      <main id="main">
         {/* 各セクションを遅延読み込み */}
         <Hero sceneNumber={0} />
         <About sceneNumber={1} />
@@ -25,6 +25,6 @@ export default function App() {
         <Demos sceneNumber={3} />
         <Contact sceneNumber={4} />
       </main>
-    </div>
+    </>
   );
 }
