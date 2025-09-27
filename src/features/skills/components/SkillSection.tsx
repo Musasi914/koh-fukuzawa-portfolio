@@ -36,20 +36,20 @@ export default function SkillSection({
             onMouseEnter={() => onPageNationHover(data.navigation.left.skill)}
             onMouseLeave={() => onPageNationHover(null)}
             onClick={() => onNavigationClick(data.navigation.left.index)}
-            className="flex-1 flex items-center justify-evenly leading-none cursor-pointer hover:italic hover:foreground transition-colors"
+            className="flex-1 flex gap-2 items-center justify-center leading-none cursor-pointer hover:italic hover:foreground hover:font-serif transition-colors"
           >
-            <span className="mr-2 italic font-serif">&larr;</span>
-            <span>{data.navigation.left.label}</span>
+            <span className="italic font-serif">&larr;</span>
+            <span className="mr-4">{data.navigation.left.label}</span>
           </button>
           <span className="inline-block h-6 w-[0.5px] bg-textgray"></span>
           <button
             onMouseEnter={() => onPageNationHover(data.navigation.right.skill)}
             onMouseLeave={() => onPageNationHover(null)}
             onClick={() => onNavigationClick(data.navigation.right.index)}
-            className="flex-1 flex items-center justify-evenly leading-none cursor-pointer hover:italic hover:foreground transition-colors"
+            className="flex-1 flex gap-2 items-center justify-center leading-none cursor-pointer hover:italic hover:foreground hover:font-serif transition-colors"
           >
-            <span>{data.navigation.right.label}</span>
-            <span className="ml-2 italic font-serif">&rarr;</span>
+            <span className="ml-4">{data.navigation.right.label}</span>
+            <span className="italic font-serif">&rarr;</span>
           </button>
         </div>
       </div>

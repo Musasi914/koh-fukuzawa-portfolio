@@ -48,7 +48,6 @@ export const useTitleAnimation = (
       !refs.titleTextRef.current ||
       !refs.subtitleRef.current
     ) {
-      console.warn("useTitleAnimation: Required refs not available");
       return;
     }
 
@@ -84,10 +83,7 @@ export const useTitleAnimation = (
         transformOrigin: "left bottom",
       });
     } catch (error) {
-      console.error(
-        "useTitleAnimation: Error initializing title animation",
-        error
-      );
+      console.error("useTitleAnimation: ", error);
     }
   }, [refs]);
 
@@ -95,15 +91,10 @@ export const useTitleAnimation = (
     (progress: number) => {
       // 入力値の検証
       if (typeof progress !== "number" || isNaN(progress)) {
-        console.warn(
-          "useTitleAnimation: Invalid progress value provided",
-          progress
-        );
         return;
       }
 
       if (!titleSplitTextRef.current || !titleTextSplitTextRef.current) {
-        console.warn("useTitleAnimation: SplitText not initialized");
         return;
       }
 
@@ -168,10 +159,7 @@ export const useTitleAnimation = (
           });
         }
       } catch (error) {
-        console.error(
-          "useTitleAnimation: Error updating title animation",
-          error
-        );
+        console.error("useTitleAnimation: ", error);
       }
     },
     [config, refs, constants]

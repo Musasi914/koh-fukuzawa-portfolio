@@ -19,17 +19,12 @@ export const useProgressBar = (config: ProgressBarConfig) => {
     (progress: number) => {
       // 入力値の検証
       if (typeof progress !== "number" || isNaN(progress)) {
-        console.warn(
-          "useProgressBar: Invalid progress value provided",
-          progress
-        );
         return;
       }
 
       // プログレスバー要素の存在確認
       const barForegroundElement = document.querySelector("#bar-foreground");
       if (!barForegroundElement) {
-        console.warn("useProgressBar: #bar-foreground element not found");
         return;
       }
 
@@ -64,7 +59,7 @@ export const useProgressBar = (config: ProgressBarConfig) => {
           });
         }
       } catch (error) {
-        console.error("useProgressBar: Error updating progress bar", error);
+        console.error("useProgressBar: ", error);
       }
     },
     [config]

@@ -19,6 +19,7 @@ import {
   TITLE_ANIMATION_CONFIGS,
   TITLE_ANIMATION_CONSTANTS,
 } from "@/features/titleAnimation/constants/titleAnimationConfigs";
+import { getMap } from "@/utils/mapRefs";
 
 // 定数をコンポーネント外に移動してメモ化
 const ANIMATION_CONSTANTS = {
@@ -85,7 +86,7 @@ function Demos({ sceneNumber }: { sceneNumber: number }) {
     const descriptionShow = (currentDescription: number) => {
       currentDescriptionNumber.current = currentDescription;
 
-      for (const [index, el] of demosDescriptionRef.current ?? []) {
+      for (const [index, el] of getMap(demosDescriptionRef)) {
         if (index === currentDescription) {
           gsap.to(el, { autoAlpha: 0.3 });
         } else {
@@ -96,7 +97,7 @@ function Demos({ sceneNumber }: { sceneNumber: number }) {
 
     // スクロール完了
     const descriptionShowPerfect = () => {
-      const targetElement = demosDescriptionRef.current?.get(
+      const targetElement = getMap(demosDescriptionRef).get(
         currentDescriptionNumber.current
       );
       if (targetElement) {

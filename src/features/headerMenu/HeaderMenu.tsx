@@ -7,8 +7,8 @@ import { useRef } from "react";
 import { MENU_ITEMS, MENU_SUB_ITEMS } from "./constants/menuItems";
 import { getMap, createRefCallback } from "@/utils/mapRefs";
 import ProgressBar from "../progressBar/ProgressBar";
+import ExternalLinkIcon from "@/components/ExternalLinkIcon";
 export default function HeaderMenu() {
-  console.log("HeaderMenu");
   const lenisRef = useLenis();
 
   const barBgRef = useRef<HTMLDivElement>(null);
@@ -16,6 +16,7 @@ export default function HeaderMenu() {
 
   const isMenuOpen = useRef(false);
   const navRef = useRef<HTMLDivElement>(null);
+  const navBgRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const menuButtonTopBarRef = useRef<HTMLDivElement>(null);
   const menuButtonBottomBarRef = useRef<HTMLDivElement>(null);
@@ -67,11 +68,9 @@ export default function HeaderMenu() {
         0
       );
 
-    // navのアニメーション
-
     // メニュー項目のアニメーション
     const menuItemAnimation = gsap
-      .timeline({ paused: true, ease: "power4.out" })
+      .timeline({ paused: true })
       .fromTo(
         getMap(menuItemsRef) ? Array.from(getMap(menuItemsRef).values()) : [],
         {
@@ -108,6 +107,7 @@ export default function HeaderMenu() {
       // mainをフェード
       gsap.to("#main", {
         opacity: isMenuOpen.current ? 0 : 1,
+        delay: isMenuOpen.current ? 0 : 0.2,
         duration: 0.5,
       });
 
@@ -128,9 +128,12 @@ export default function HeaderMenu() {
         ? menuBarAnimatioin.play()
         : menuBarAnimatioin.reverse();
 
+      // メニューボタンのテキストのアニメーション
       isMenuOpen.current
         ? menuButtonTextAnimation.play()
         : menuButtonTextAnimation.reverse();
+
+      // メニュー項目のアニメーション
       isMenuOpen.current
         ? menuItemAnimation.play()
         : menuItemAnimation.reverse();
@@ -138,8 +141,71 @@ export default function HeaderMenu() {
 
     menuButtonRef.current?.addEventListener("click", onMenuClick);
 
+    // 項目クリック時
+    const onClickMenuItem = (index: number) => {
+      const moveTarget = document.querySelector(MENU_ITEMS[index].href);
+
+      isMenuOpen.current = false;
+      menuButtonTextAnimation.reverse();
+
+      // navをフェード
+      gsap.to(navRef.current, {
+        autoAlpha: 0,
+        duration: 0.2,
+      });
+
+      // 背景が出現して、消える
+      gsap.to(navBgRef.current, {
+        opacity: 1,
+        duration: 0.2,
+        onComplete: () => {
+          if (moveTarget) {
+            moveTarget.scrollIntoView({
+              block: index !== 0 ? "center" : "start",
+            });
+          } else {
+            location.hash = MENU_ITEMS[index].href;
+          }
+          // ボディのスクロールを制御
+          lenisRef.current?.lenis?.start();
+          document.body.style.overflow = "unset";
+
+          // menu周り
+          menuBarAnimatioin.reverse();
+
+          // mainをフェード
+          gsap.to("#main", {
+            opacity: 1,
+            duration: 0.4,
+          });
+
+          // 背景消す
+          gsap.to(navBgRef.current, {
+            opacity: 0,
+            duration: 0.5,
+            delay: 0.1,
+          });
+
+          menuItemAnimation.reverse();
+        },
+      });
+    };
+
+    for (const [index, el] of getMap(menuItemsRef)) {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        onClickMenuItem(index);
+      });
+    }
+
     return () => {
       menuButtonRef.current?.removeEventListener("click", onMenuClick);
+      for (const [index, el] of getMap(menuItemsRef)) {
+        el.removeEventListener("click", (e) => {
+          e.preventDefault();
+          onClickMenuItem(index);
+        });
+      }
     };
   }, []);
 
@@ -184,6 +250,11 @@ export default function HeaderMenu() {
         {/* プログレスバー */}
         <ProgressBar barBgRef={barBgRef as React.RefObject<HTMLDivElement>} />
 
+        <div
+          ref={navBgRef}
+          className="absolute inset-0 bg-background opacity-0"
+        ></div>
+
         {/* nav */}
         <nav
           ref={navRef}
@@ -197,11 +268,25 @@ export default function HeaderMenu() {
                   key={item.label}
                 >
                   <a
-                    className="block"
+                    className="block group/menu-item"
                     href={item.href}
                     ref={createRefCallback(menuItemsRef, index)}
                   >
-                    {item.label}
+                    <span className="relative inline-block [clip-path:polygon(0_0,100%_0,100%_100%,0_100%)]">
+                      <span className="opacity-0">{item.label}</span>
+                      <span
+                        aria-hidden="true"
+                        className="absolute w-full h-full bottom-0 left-0 transition-transform duration-600 group-hover/menu-item:-translate-y-full"
+                      >
+                        {item.label}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="absolute w-full h-full bottom-0 left-0 translate-y-full transition-transform duration-600 group-hover/menu-item:translate-y-0"
+                      >
+                        {item.label}
+                      </span>
+                    </span>
                     <span className="flex items-center gap-2 font-sans text-2xl [@media(min-aspect-ratio:8/3)_and_(min-width:48rem)]:text-base">
                       <span className="inline-block w-8 h-1 bg-foreground"></span>
                       {item.subTitle}
@@ -210,7 +295,7 @@ export default function HeaderMenu() {
                 </li>
               ))}
             </ul>
-            <ul className="text-2xl-en">
+            <ul className="text-2xl-en mb-4">
               {MENU_SUB_ITEMS.map((item, index) => (
                 <li
                   className="[clip-path:polygon(0_0,100%_0,100%_100%,0_100%)]"
@@ -221,10 +306,14 @@ export default function HeaderMenu() {
                     href={item.href}
                     target="_blank"
                     rel="noopener"
-                    className="py-2 flex items-center gap-2"
+                    className="relative py-2 flex items-center gap-2 w-fit group/sub-menu-item"
                   >
                     {item.icon}
                     {item.label}
+                    <span className="w-6 opacity-0 translate-y-1 group-hover/sub-menu-item:translate-y-0 group-hover/sub-menu-item:opacity-100 transition-all duration-500">
+                      <ExternalLinkIcon />
+                    </span>
+                    <span className="absolute bottom-0 left-0 bg-current w-0 h-[2px] inline-block group-hover/sub-menu-item:w-full transition-all duration-500"></span>
                   </a>
                 </li>
               ))}

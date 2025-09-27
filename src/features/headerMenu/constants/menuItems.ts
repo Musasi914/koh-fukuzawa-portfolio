@@ -42,14 +42,14 @@ export const MENU_ITEMS: readonly MenuItem[] = [
 
 export const MENU_SUB_ITEMS: readonly MenuSubItem[] = [
   {
-    label: "Form",
-    href: "https://docs.google.com/forms/d/e/1FAIpQLScvpQvbJOlfqOEnqct9hfWihKLSBXg0F1ut4JDwJs-VK7XhVw/viewform?usp=header",
-    icon: FORM_ICON,
-  },
-  {
     label: "Blog",
     href: "https://blog2-one-phi.vercel.app/",
     icon: BLOG_ICON,
+  },
+  {
+    label: "Form",
+    href: "https://docs.google.com/forms/d/e/1FAIpQLScvpQvbJOlfqOEnqct9hfWihKLSBXg0F1ut4JDwJs-VK7XhVw/viewform?usp=header",
+    icon: FORM_ICON,
   },
   {
     label: "GitHub",
