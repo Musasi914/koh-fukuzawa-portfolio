@@ -12,7 +12,7 @@ export default function App() {
     <>
       <HeaderMenu />
 
-      {/* <Loading /> */}
+      <Loading />
       <div className="fixed w-full h-screen -z-10">
         <PageCanvas />
       </div>
