@@ -1,5 +1,5 @@
 import { PerspectiveCamera, useTexture, Wireframe } from "@react-three/drei";
-import { extend, useFrame } from "@react-three/fiber";
+import { useFrame } from "@react-three/fiber";
 import {
   BackSide,
   Vector3,
@@ -12,12 +12,11 @@ import {
 import { useMemo, useCallback, useRef } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import gsap from "gsap";
-import spline from "./constants/spline";
+import { spline as tubePath } from "./constants/spline";
 import { useStore } from "@/store/store";
 gsap.registerPlugin(ScrollTrigger);
 
 // パフォーマンス定数
-const POINT_SIZE = 0.01;
 const POINT_COUNT = 200;
 const TUBE_SEGMENTS = 130;
 const TUBE_RADIUS = 0.65;
@@ -26,7 +25,6 @@ const CAMERA_LOOK_AHEAD = 0.02;
 
 export default function AboutScene({ isActive }: { isActive: boolean }) {
   const aboutProgress = useStore((state) => state.aboutProgress);
-  const tubePath = useMemo(() => spline, []);
   const cameraRef = useRef<THREEPerspectiveCamera>(null!);
 
   // tube内にpoint散りばめ
@@ -40,7 +38,7 @@ export default function AboutScene({ isActive }: { isActive: boolean }) {
       );
       return position.clone().add(offset);
     });
-  }, [tubePath]);
+  }, []);
 
   const PointGeometry = useMemo(() => {
     const geometry = new BufferGeometry();
@@ -79,8 +77,6 @@ export default function AboutScene({ isActive }: { isActive: boolean }) {
     if (indices) {
       // インデックスに基づいて頂点データを展開
       const newPositions = new Float32Array(indices.count * 3);
-      // const newNormals = new Float32Array(indices.count * 3);
-      // const newUvs = new Float32Array(indices.count * 2);
 
       for (let i = 0; i < indices.count; i++) {
         const vertexIndex = indices.getX(i);
@@ -191,7 +187,7 @@ export default function AboutScene({ isActive }: { isActive: boolean }) {
 
       <points geometry={PointGeometry}>
         <pointsMaterial
-          size={POINT_SIZE}
+          size={0.01}
           color="#efebe9"
           transparent
           opacity={0.6}

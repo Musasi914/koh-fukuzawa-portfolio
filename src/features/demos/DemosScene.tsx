@@ -24,7 +24,7 @@ const videoOffset = 20;
 const sceneMargin = 3;
 const groupRange = videoNum * videoGap + videoOffset + sceneMargin;
 const videos = [
-  "/demos/awaards.webm",
+  "/demos/awwwards.webm",
   "/demos/water.webm",
   "/demos/perl.webm",
   "/demos/leniscopy.webm",
@@ -33,7 +33,6 @@ const videos = [
   "/demos/axe.webm",
 ];
 const POINT_COUNT = 100;
-const POINT_SIZE = 0.04;
 
 import { PerspectiveCamera } from "@react-three/drei";
 import { useStore } from "@/store/store";
@@ -165,9 +164,7 @@ export default function DemosScene({ isActive }: { isActive: boolean }) {
         <points geometry={pointGeometry}>
           <PointMaterial
             ref={pointMaterialRef}
-            uPointSize={POINT_SIZE}
             uHeightResolution={size.height}
-            uXOffset={videoOffset}
           />
         </points>
       </group>

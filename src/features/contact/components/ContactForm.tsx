@@ -51,37 +51,60 @@ export default function ContactForm() {
   return (
     <form action={formAction}>
       <div>
-        <div className="grid grid-cols-12 gap-4">
-          <div className={`col-span-6 ${state.success ? "opacity-50" : ""}`}>
+        <div className="grid grid-cols-12 gap-16 md:gap-4">
+          <div
+            className={`col-span-full md:col-span-6 ${
+              state.success ? "opacity-50" : ""
+            }`}
+          >
             <label className="flex flex-col">
-              <span className="ml-2">
-                名前<span className="text-accent">（必須）</span>
+              <span
+                className="ml-2 text-sub md:text-foreground"
+                id="name-label"
+              >
+                お名前<span className="text-accent">（必須）</span>
               </span>
               <input
                 onBlur={handleBlur}
-                type="name"
+                type="text"
                 name="name"
                 placeholder="例: 山田 太郎"
-                required
+                autoComplete="name"
+                aria-labelledby="name-label"
+                aria-describedby="name-error"
+                aria-invalid={
+                  !!state.errors.name?.length || clientErrors.name !== ""
+                    ? "true"
+                    : "false"
+                }
                 disabled={state.success}
-                className={`bg-foreground/20 rounded-lg px-6 py-4 ${
+                className={`bg-foreground/20 rounded-lg p-12 md:px-6 md:py-4 ${
                   state.success ? "cursor-not-allowed" : ""
                 }`}
               />
-              {state.errors.name &&
-                state.errors.name.map((error) => (
-                  <p key={error} className="text-accent text-xs mt-1">
-                    {error}
-                  </p>
-                ))}
-              {clientErrors.name && (
-                <p className="text-accent text-xs mt-1">{clientErrors.name}</p>
-              )}
+              <span
+                id="name-error"
+                className="flex flex-col text-accent text-xs mt-1"
+                aria-live="polite"
+              >
+                {state.errors.name &&
+                  state.errors.name.map((error) => (
+                    <span key={error}>{error}</span>
+                  ))}
+                {clientErrors.name && <span>{clientErrors.name}</span>}
+              </span>
             </label>
           </div>
-          <div className={`col-span-6 ${state.success ? "opacity-50" : ""}`}>
+          <div
+            className={`col-span-full md:col-span-6 ${
+              state.success ? "opacity-50" : ""
+            }`}
+          >
             <label className="flex flex-col">
-              <span className="ml-2">
+              <span
+                className="ml-2 text-sub md:text-foreground"
+                id="email-label"
+              >
                 メールアドレス<span className="text-accent">（必須）</span>
               </span>
               <input
@@ -89,55 +112,70 @@ export default function ContactForm() {
                 type="email"
                 name="email"
                 placeholder="例: taro.yamada@example.com"
-                required
+                autoComplete="email"
+                aria-labelledby="email-label"
+                aria-describedby="email-error"
+                aria-invalid={
+                  !!state.errors.email?.length || clientErrors.email !== ""
+                }
                 disabled={state.success}
-                className={`bg-foreground/20 rounded-lg px-6 py-4 ${
+                className={`bg-foreground/20 rounded-lg p-12 md:px-6 md:py-4 ${
                   state.success ? "cursor-not-allowed" : ""
                 }`}
               />
-              {state.errors.email &&
-                state.errors.email.map((error) => (
-                  <p key={error} className="text-accent text-xs mt-1">
-                    {error}
-                  </p>
-                ))}
-              {clientErrors.email && (
-                <p className="text-accent text-xs mt-1">{clientErrors.email}</p>
-              )}
+              <span
+                id="email-error"
+                className="flex flex-col text-accent text-xs mt-1"
+                aria-live="polite"
+              >
+                {state.errors.email &&
+                  state.errors.email.map((error) => (
+                    <span key={error}>{error}</span>
+                  ))}
+                {clientErrors.email && <span>{clientErrors.email}</span>}
+              </span>
             </label>
           </div>
           <div className={`col-span-full ${state.success ? "opacity-50" : ""}`}>
             <label className="flex flex-col">
-              <span className="ml-2">
+              <span
+                className="ml-2 text-sub md:text-foreground"
+                id="message-label"
+              >
                 メッセージ<span className="text-accent">（必須）</span>
               </span>
               <textarea
+                autoComplete="message"
+                aria-labelledby="message-label"
+                aria-describedby="message-error"
+                aria-invalid={
+                  !!state.errors.message?.length || clientErrors.message !== ""
+                }
                 name="message"
-                required
                 disabled={state.success}
                 placeholder="ご依頼、ご相談内容をご記入ください。(1000文字以内)"
-                className={`min-h-32 bg-foreground/20 rounded-lg px-6 py-4 resize-none ${
+                className={`min-h-80 md:min-h-32 bg-foreground/20 rounded-lg p-12 md:px-6 md:py-4 resize-none ${
                   state.success ? "cursor-not-allowed" : ""
                 }`}
                 onBlur={handleBlur}
               />
-              {state.errors.message &&
-                state.errors.message.map((error) => (
-                  <p key={error} className="text-accent text-xs mt-1">
-                    {error}
-                  </p>
-                ))}
-              {clientErrors.message && (
-                <p className="text-accent text-xs mt-1">
-                  {clientErrors.message}
-                </p>
-              )}
+              <span
+                id="message-error"
+                className="flex flex-col text-accent text-xs mt-1"
+                aria-live="polite"
+              >
+                {state.errors.message &&
+                  state.errors.message.map((error) => (
+                    <span key={error}>{error}</span>
+                  ))}
+                {clientErrors.message && <span>{clientErrors.message}</span>}
+              </span>
             </label>
           </div>
-          <div className="col-span-full">
+          <div className="col-span-full mt-4 md:mt-2">
             <button
               type="submit"
-              className="border-4 border-accent px-6 py-4 rounded-lg cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="text-white hover:text-sub bg-[#c74e16] hover:bg-accent-dark transition-colors px-8 py-12 md:py-4 w-full rounded-lg cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               disabled={
                 Boolean(clientErrors.name) ||
                 Boolean(clientErrors.email) ||
@@ -150,7 +188,7 @@ export default function ContactForm() {
           </div>
           {state.success && (
             <p className="col-span-full text-center text-accent mt-2">
-              メッセージを送信しました！確認いたしますので、しばらくお待ちください。
+              メッセージを送信しました！確認次第ご連絡いたしますので、しばらくお待ちください。
             </p>
           )}
         </div>

@@ -1,5 +1,17 @@
-import { BufferAttribute } from "three";
+import type { BufferAttribute } from "three";
 import { create } from "zustand";
+
+type SkillType =
+  | null
+  | "html"
+  | "css"
+  | "ts"
+  | "react"
+  | "webgl"
+  | "hobby"
+  | "baseballBat"
+  | "table"
+  | "house";
 
 type State = {
   // ページローディング用
@@ -26,54 +38,10 @@ type State = {
   setContactProgress: (contactProgress: number) => void;
 
   // skills
-  hoveringSkill:
-    | null
-    | "html"
-    | "css"
-    | "ts"
-    | "react"
-    | "webgl"
-    | "hobby"
-    | "baseballBat"
-    | "table"
-    | "house";
-  setHoveringSkill: (
-    hoveringSkill:
-      | null
-      | "html"
-      | "css"
-      | "ts"
-      | "react"
-      | "webgl"
-      | "hobby"
-      | "baseballBat"
-      | "table"
-      | "house"
-  ) => void;
-  focusingSkill:
-    | null
-    | "html"
-    | "css"
-    | "ts"
-    | "react"
-    | "webgl"
-    | "hobby"
-    | "baseballBat"
-    | "table"
-    | "house";
-  setFocusingSkill: (
-    focusingSkill:
-      | null
-      | "html"
-      | "css"
-      | "ts"
-      | "react"
-      | "webgl"
-      | "hobby"
-      | "baseballBat"
-      | "table"
-      | "house"
-  ) => void;
+  hoveringSkill: SkillType;
+  setHoveringSkill: (hoveringSkill: SkillType) => void;
+  focusingSkill: SkillType;
+  setFocusingSkill: (focusingSkill: SkillType) => void;
 };
 
 export const useStore = create<State>()((set) => ({
@@ -103,43 +71,19 @@ export const useStore = create<State>()((set) => ({
 
   // skills
   hoveringSkill: null,
-  setHoveringSkill: (
-    hoveringSkill:
-      | null
-      | "html"
-      | "css"
-      | "ts"
-      | "react"
-      | "webgl"
-      | "hobby"
-      | "baseballBat"
-      | "table"
-      | "house"
-  ) => set({ hoveringSkill }),
+  setHoveringSkill: (hoveringSkill: SkillType) => set({ hoveringSkill }),
   focusingSkill: null,
-  setFocusingSkill: (
-    focusingSkill:
-      | null
-      | "html"
-      | "css"
-      | "ts"
-      | "react"
-      | "webgl"
-      | "house"
-      | "hobby"
-      | "baseballBat"
-      | "table"
-  ) => set({ focusingSkill }),
+  setFocusingSkill: (focusingSkill: SkillType) => set({ focusingSkill }),
 }));
 
 // skillsのパーティクル用
-interface ParticleStore {
+type ParticleStore = {
   progress: number;
   currentModelPosition: BufferAttribute | null;
   nextModelPosition: BufferAttribute | null;
   modelBufferAttributes: BufferAttribute[];
   startProgress: (num: number) => void;
-}
+};
 
 let progressInterval: NodeJS.Timeout | null = null;
 

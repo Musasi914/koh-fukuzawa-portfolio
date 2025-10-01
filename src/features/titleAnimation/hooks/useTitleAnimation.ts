@@ -3,7 +3,7 @@ import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { calculateAnimationProgress } from "@/utils/manageProgress";
 
-export interface TitleAnimationConfig {
+export type TitleAnimationConfig = {
   titleStart: number;
   titleEnd: number;
   titleTextStart: number;
@@ -12,19 +12,19 @@ export interface TitleAnimationConfig {
   subtitleEnd: number;
   staggerDelay?: number;
   textStaggerDelay?: number;
-}
+};
 
-export interface TitleAnimationRefs {
+export type TitleAnimationRefs = {
   titleRef: React.RefObject<HTMLHeadingElement | null>;
   titleTextRef: React.RefObject<HTMLParagraphElement | null>;
   subtitleRef: React.RefObject<HTMLParagraphElement | null>;
   hgroupRef?: React.RefObject<HTMLDivElement | null>;
-}
+};
 
-export interface TitleAnimationConstants {
+export type TitleAnimationConstants = {
   hgroupStart?: number;
   hgroupEnd?: number;
-}
+};
 
 /**
  * タイトルアニメーションを管理するカスタムフック
@@ -51,7 +51,9 @@ export const useTitleAnimation = (
       return;
     }
 
-    try {
+    const mm = gsap.matchMedia();
+
+    mm.add("(min-width: 768px)", () => {
       // SplitTextの初期化
       titleSplitTextRef.current = SplitText.create(refs.titleRef.current, {
         type: "chars",
@@ -82,9 +84,7 @@ export const useTitleAnimation = (
         skewX: -25,
         transformOrigin: "left bottom",
       });
-    } catch (error) {
-      console.error("useTitleAnimation: ", error);
-    }
+    });
   }, [refs]);
 
   const updateTitleAnimation = useCallback(
@@ -98,68 +98,64 @@ export const useTitleAnimation = (
         return;
       }
 
-      try {
-        // タイトル文字のアニメーション
-        for (const [index, char] of titleSplitTextRef.current.chars.entries()) {
-          const titleProgress = calculateAnimationProgress(
-            progress,
-            config.titleStart + index * (config.staggerDelay || 0.002),
-            config.titleEnd + index * (config.staggerDelay || 0.002)
-          );
-          gsap.set(char, {
-            yPercent: (1 - titleProgress) * 30,
-            xPercent: (1 - titleProgress) * 20,
-            skewX: (1 - titleProgress) * -25,
-            opacity: titleProgress,
-          });
-        }
-
-        // タイトルテキストのアニメーション
-        for (const [
-          index,
-          line,
-        ] of titleTextSplitTextRef.current.lines.entries()) {
-          const titleTextProgress = calculateAnimationProgress(
-            progress,
-            config.titleTextStart + index * (config.textStaggerDelay || 0.004),
-            config.titleTextEnd + index * (config.textStaggerDelay || 0.004)
-          );
-          gsap.set(line, {
-            opacity: titleTextProgress,
-            yPercent: (1 - titleTextProgress) * 100,
-          });
-        }
-
-        // サブタイトルのアニメーション
-        const subtitleProgress = calculateAnimationProgress(
+      // タイトル文字のアニメーション
+      for (const [index, char] of titleSplitTextRef.current.chars.entries()) {
+        const titleProgress = calculateAnimationProgress(
           progress,
-          config.subtitleStart,
-          config.subtitleEnd
+          config.titleStart + index * (config.staggerDelay || 0.002),
+          config.titleEnd + index * (config.staggerDelay || 0.002)
         );
-        gsap.set(refs.subtitleRef.current, {
-          opacity: subtitleProgress,
-          yPercent: (1 - subtitleProgress) * 80,
-          xPercent: (1 - subtitleProgress) * 20,
-          skewX: (1 - subtitleProgress) * -25,
+        gsap.set(char, {
+          yPercent: (1 - titleProgress) * 30,
+          xPercent: (1 - titleProgress) * 20,
+          skewX: (1 - titleProgress) * -25,
+          opacity: titleProgress,
         });
+      }
 
-        // hgroupのアニメーション（オプション）
-        if (
-          constants?.hgroupStart &&
-          constants?.hgroupEnd &&
-          refs.hgroupRef?.current
-        ) {
-          const hgroupProgress = calculateAnimationProgress(
-            progress,
-            constants.hgroupStart,
-            constants.hgroupEnd
-          );
-          gsap.set(refs.hgroupRef.current, {
-            "--progress": hgroupProgress,
-          });
-        }
-      } catch (error) {
-        console.error("useTitleAnimation: ", error);
+      // タイトルテキストのアニメーション
+      for (const [
+        index,
+        line,
+      ] of titleTextSplitTextRef.current.lines.entries()) {
+        const titleTextProgress = calculateAnimationProgress(
+          progress,
+          config.titleTextStart + index * (config.textStaggerDelay || 0.004),
+          config.titleTextEnd + index * (config.textStaggerDelay || 0.004)
+        );
+        gsap.set(line, {
+          opacity: titleTextProgress,
+          yPercent: (1 - titleTextProgress) * 100,
+        });
+      }
+
+      // サブタイトルのアニメーション
+      const subtitleProgress = calculateAnimationProgress(
+        progress,
+        config.subtitleStart,
+        config.subtitleEnd
+      );
+      gsap.set(refs.subtitleRef.current, {
+        opacity: subtitleProgress,
+        yPercent: (1 - subtitleProgress) * 80,
+        xPercent: (1 - subtitleProgress) * 20,
+        skewX: (1 - subtitleProgress) * -25,
+      });
+
+      // hgroupのアニメーション（オプション）
+      if (
+        constants?.hgroupStart &&
+        constants?.hgroupEnd &&
+        refs.hgroupRef?.current
+      ) {
+        const hgroupProgress = calculateAnimationProgress(
+          progress,
+          constants.hgroupStart,
+          constants.hgroupEnd
+        );
+        gsap.set(refs.hgroupRef.current, {
+          "--progress": hgroupProgress,
+        });
       }
     },
     [config, refs, constants]

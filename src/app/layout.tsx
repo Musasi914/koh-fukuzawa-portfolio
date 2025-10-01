@@ -30,19 +30,22 @@ const RobotoFont = Roboto({
 });
 
 export const metadata: Metadata = {
-  title: "福沢コウ | Portfolio",
+  title: "福沢コウ | Web Developer Portfolio",
   description:
-    "3Dとアニメーションに強いフロントエンドエンジニア、フリーランサー福沢コウ Koh Fukuzawa のポートフォリオサイトです。",
+    "フロントエンドエンジニア福沢コウのポートフォリオサイトです。Web制作、アニメーション、3D表現を得意とし、React・Next.js・Three.jsなどを用いた開発実績をご紹介しています。",
   keywords: [
-    "Web制作",
     "フリーランス",
     "フロントエンドエンジニア",
     "ポートフォリオ",
-    "Portfolio",
     "福沢コウ",
-    "3D",
+    "Webデザイン",
+    "Web制作",
     "アニメーション",
-    "フロントエンド",
+    "Next.js",
+    "Three.js",
+    "React",
+    "WebGL",
+    "セマンティックHTML",
   ],
 };
 

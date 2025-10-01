@@ -1,6 +1,6 @@
 import { SkillName } from "./skills";
 
-export interface SkillSectionData {
+export type SkillSectionData = {
   id: number;
   title: string;
   subtitle: string;
@@ -17,7 +17,9 @@ export interface SkillSectionData {
       index: number;
     };
   };
-}
+  image: string;
+  imageHeight: number;
+};
 
 export const SKILL_SECTIONS: readonly SkillSectionData[] = [
   {
@@ -32,6 +34,8 @@ export const SKILL_SECTIONS: readonly SkillSectionData[] = [
       left: { skill: "table", label: "デスク周り", index: 8 },
       right: { skill: "css", label: "CSS", index: 1 },
     },
+    image: "/skills/sp/html.webp",
+    imageHeight: 102,
   },
   {
     id: 1,
@@ -45,6 +49,8 @@ export const SKILL_SECTIONS: readonly SkillSectionData[] = [
       left: { skill: "html", label: "HTML", index: 0 },
       right: { skill: "ts", label: "TypeScript", index: 2 },
     },
+    image: "/skills/sp/css.webp",
+    imageHeight: 89,
   },
   {
     id: 2,
@@ -58,6 +64,8 @@ export const SKILL_SECTIONS: readonly SkillSectionData[] = [
       left: { skill: "css", label: "CSS", index: 1 },
       right: { skill: "react", label: "React / Next.js", index: 3 },
     },
+    image: "/skills/sp/ts.webp",
+    imageHeight: 75,
   },
   {
     id: 3,
@@ -71,10 +79,12 @@ export const SKILL_SECTIONS: readonly SkillSectionData[] = [
       left: { skill: "ts", label: "TypeScript", index: 2 },
       right: { skill: "webgl", label: "3D / Animation", index: 4 },
     },
+    image: "/skills/sp/react.webp",
+    imageHeight: 118,
   },
   {
     id: 4,
-    title: "3D表現 / アニメーション",
+    title: "3D / アニメーション",
     subtitle: "WebGL Three.js GSAP react-three-fiber",
     description: [
       "アワードサイトを見てから、これらの技術の習得に強い関心を持ち始めました。",
@@ -84,6 +94,8 @@ export const SKILL_SECTIONS: readonly SkillSectionData[] = [
       left: { skill: "react", label: "React / Next.js", index: 3 },
       right: { skill: "house", label: "家のモデル", index: 5 },
     },
+    image: "/skills/sp/3d.webp",
+    imageHeight: 102,
   },
   {
     id: 5,
@@ -96,6 +108,8 @@ export const SKILL_SECTIONS: readonly SkillSectionData[] = [
       left: { skill: "webgl", label: "3D / Animation", index: 4 },
       right: { skill: "hobby", label: "趣味", index: 6 },
     },
+    image: "/skills/sp/house.webp",
+    imageHeight: 154,
   },
   {
     id: 6,
@@ -109,6 +123,8 @@ export const SKILL_SECTIONS: readonly SkillSectionData[] = [
       left: { skill: "house", label: "家のモデル", index: 5 },
       right: { skill: "baseballBat", label: "野球", index: 7 },
     },
+    image: "/skills/sp/anime.webp",
+    imageHeight: 135,
   },
   {
     id: 7,
@@ -122,11 +138,13 @@ export const SKILL_SECTIONS: readonly SkillSectionData[] = [
       left: { skill: "hobby", label: "趣味", index: 6 },
       right: { skill: "table", label: "デスク周り", index: 8 },
     },
+    image: "/skills/sp/bat.webp",
+    imageHeight: 119,
   },
   {
     id: 8,
     title: "デスク周り",
-    subtitle: "ノートPC キーボード マウス",
+    subtitle: "PC キーボード マウス",
     description: [
       "Web制作を学習し始めてすぐ、思い切ってMacBookAirを買いました。振り返ると後先を考えない買い物でしたが、決意を形にできた良い選択だったと思います。",
       "カフェや図書館へ持ち運ぶので、キーボードはコンパクトなものを使っています。",
@@ -135,5 +153,7 @@ export const SKILL_SECTIONS: readonly SkillSectionData[] = [
       left: { skill: "baseballBat", label: "野球", index: 7 },
       right: { skill: "html", label: "HTML", index: 0 },
     },
+    image: "/skills/sp/table.webp",
+    imageHeight: 137,
   },
 ] as const;

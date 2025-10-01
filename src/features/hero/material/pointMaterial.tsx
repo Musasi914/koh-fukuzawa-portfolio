@@ -2,12 +2,10 @@ import { shaderMaterial } from "@react-three/drei";
 
 export const pointMaterial = shaderMaterial(
   {
-    uPointSize: 0.1,
     uHeightResolution: 500.0,
     uTime: 0.0,
   },
   `
-  uniform float uPointSize;
   uniform float uHeightResolution;
   uniform float uTime;
 
@@ -35,7 +33,7 @@ export const pointMaterial = shaderMaterial(
     vec4 viewPosition = viewMatrix * modelPosition;
 
     gl_Position = projectionMatrix * viewPosition;
-    gl_PointSize = uPointSize * uHeightResolution * sizeMultiplier;
+    gl_PointSize = 0.1 * uHeightResolution * sizeMultiplier;
     gl_PointSize *= (1.0 / -viewPosition.z);
   }
   `,

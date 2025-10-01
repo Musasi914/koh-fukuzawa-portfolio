@@ -2,7 +2,7 @@ import { extend, useThree } from "@react-three/fiber";
 import { useMemo } from "react";
 import { AdditiveBlending, BufferGeometry, Vector2 } from "three";
 import { MorphMaterial } from "./MorphMaterial";
-import useInitializeModels from "../hooks/useInitializeModels";
+import { useInitializeModels } from "../hooks/useInitializeModels";
 import { useParticleStore } from "@/store/store";
 import { OrbitControls } from "@react-three/drei";
 const ExtendMorphMaterial = extend(MorphMaterial);

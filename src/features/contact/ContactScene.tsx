@@ -12,16 +12,17 @@ import {
   Vector3,
   PerspectiveCamera as THREEPerspectiveCamera,
   MeshBasicMaterial,
-  AdditiveBlending,
   ShaderMaterial,
   Mesh,
-  Fog,
 } from "three";
 import { gateMaterial } from "./material/gateMaterial";
 import { BgModel } from "./model/BgModel";
 import { bgMaterial } from "./material/bgMaterial";
 const GateMaterial = extend(gateMaterial);
 const BgMaterial = extend(bgMaterial);
+
+const FOG_COUNT = 15;
+
 export default function ContactScene({ isActive }: { isActive: boolean }) {
   const contactProgress = useStore((state) => state.contactProgress);
 
@@ -47,13 +48,12 @@ export default function ContactScene({ isActive }: { isActive: boolean }) {
       map: fogTexture,
       transparent: true,
       depthWrite: false,
-      blending: AdditiveBlending,
       opacity: 0.2,
     });
   }, [fogTexture]);
   const fogData = useMemo(
     () =>
-      Array.from({ length: 20 }, () => {
+      Array.from({ length: FOG_COUNT }, () => {
         const randomScale = Math.random() * 2 + 2;
         return {
           position: new Vector3(
@@ -86,15 +86,15 @@ export default function ContactScene({ isActive }: { isActive: boolean }) {
     if (!isActive) return;
 
     // camera
-    cameraRef.current.position.y = contactProgress * 15 + 2;
+    cameraRef.current.position.y = contactProgress * 25 + 2;
 
     const cameraRotationProgress = calculateAnimationProgress(
       contactProgress,
-      0.15,
-      0.55
+      0.05,
+      0.7
     );
     cameraRef.current.rotation.x =
-      (-Math.PI / 2) * (1 - cameraRotationProgress * 0.9);
+      (-Math.PI / 2) * (1 - Math.max(cameraRotationProgress, 0.1) * 0.9);
 
     bgMaterialRef.current.uniforms.uIntensity.value = contactProgress;
 
@@ -142,7 +142,7 @@ export default function ContactScene({ isActive }: { isActive: boolean }) {
 
       {/* fog */}
       <group>
-        <Instances limit={20} range={20} material={fogMaterial}>
+        <Instances limit={FOG_COUNT} range={FOG_COUNT} material={fogMaterial}>
           <planeGeometry args={[30, 5]} />
           {fogData.map((props, i) => (
             <Instance

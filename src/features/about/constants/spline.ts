@@ -27,6 +27,4 @@ for (let p = 0; p < len; p += 3) {
   points.push(new Vector3(curvePath[p], curvePath[p + 1], curvePath[p + 2]));
 }
 
-const spline = new CatmullRomCurve3(points);
-
-export default spline;
+export const spline = new CatmullRomCurve3(points);

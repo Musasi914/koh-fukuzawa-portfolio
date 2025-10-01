@@ -2,12 +2,12 @@ import { useCallback } from "react";
 import gsap from "gsap";
 import { calculateAnimationProgress } from "@/utils/manageProgress";
 
-export interface ProgressBarConfig {
+export type ProgressBarConfig = {
   foregroundStart: number;
   foregroundEnd: number;
   colorChangeStart: number;
   colorChangeEnd: number;
-}
+};
 
 /**
  * プログレスバーの更新を管理するカスタムフック
@@ -28,38 +28,34 @@ export const useProgressBar = (config: ProgressBarConfig) => {
         return;
       }
 
-      try {
-        // プログレスバーの幅を更新
-        const barForegroundProgress = calculateAnimationProgress(
-          progress,
-          config.foregroundStart,
-          config.foregroundEnd
-        );
+      // プログレスバーの幅を更新
+      const barForegroundProgress = calculateAnimationProgress(
+        progress,
+        config.foregroundStart,
+        config.foregroundEnd
+      );
 
+      gsap.set(barForegroundElement, {
+        width: barForegroundProgress * 100 + "%",
+      });
+
+      // プログレスバーの色変更アニメーション
+      const barForegroundColorChangeProgress = calculateAnimationProgress(
+        progress,
+        config.colorChangeStart,
+        config.colorChangeEnd
+      );
+
+      gsap.set(barForegroundElement, {
+        opacity: 1 - barForegroundColorChangeProgress,
+      });
+
+      // プログレスバーのリセット処理
+      if (progress > config.colorChangeEnd) {
         gsap.set(barForegroundElement, {
-          width: barForegroundProgress * 100 + "%",
+          width: 0,
+          opacity: 1,
         });
-
-        // プログレスバーの色変更アニメーション
-        const barForegroundColorChangeProgress = calculateAnimationProgress(
-          progress,
-          config.colorChangeStart,
-          config.colorChangeEnd
-        );
-
-        gsap.set(barForegroundElement, {
-          opacity: 1 - barForegroundColorChangeProgress,
-        });
-
-        // プログレスバーのリセット処理
-        if (progress > config.colorChangeEnd) {
-          gsap.set(barForegroundElement, {
-            width: 0,
-            opacity: 1,
-          });
-        }
-      } catch (error) {
-        console.error("useProgressBar: ", error);
       }
     },
     [config]

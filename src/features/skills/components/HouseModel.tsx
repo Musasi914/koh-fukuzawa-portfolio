@@ -28,7 +28,7 @@ type GLTFResult = GLTF & {
   };
 };
 
-const CAMERA_POSITION = [-10, 10.8, -10] as [number, number, number];
+const CAMERA_POSITION = [-10, 11, -10] as [number, number, number];
 const CAMERA_ZOOM = 60;
 const CAMERA_LOOK_AT = new Vector3(0, 3, 0);
 
@@ -169,10 +169,7 @@ export function HouseModel(
       0.51
     );
 
-    if (skillsProgress <= 0) {
-      cameraRef.current.zoom =
-        CAMERA_ZOOM * skillsProgress + (1 - skillsProgress) * 5;
-    } else if (skillsProgress <= 0.51 || skillsProgress > 0.9) {
+    if (skillsProgress <= 0.51 || skillsProgress > 0.9) {
       easing.damp(
         cameraRef.current,
         "zoom",
@@ -190,7 +187,7 @@ export function HouseModel(
             focusingSkill === "css" ||
             focusingSkill === "ts" ||
             focusingSkill === "react"
-          ? CAMERA_ZOOM * 2.5
+          ? CAMERA_ZOOM * 3.5
           : focusingSkill === "webgl"
           ? CAMERA_ZOOM * 3
           : focusingSkill === "house"
@@ -209,60 +206,73 @@ export function HouseModel(
 
     // focusingSkill
     // camera position
-    easing.damp3(
-      cameraRef.current.position,
-      focusingSkill === null
-        ? [
-            CAMERA_POSITION[0] - state.pointer.x,
-            CAMERA_POSITION[1] + state.pointer.y,
-            CAMERA_POSITION[2],
-          ]
-        : focusingSkill === "html" || focusingSkill === "css"
-        ? [
-            CAMERA_POSITION[0] - 15,
-            CAMERA_POSITION[1] + 4 + state.pointer.y / 2,
-            CAMERA_POSITION[2] + 7 + state.pointer.x / 2,
-          ]
-        : focusingSkill === "ts" || focusingSkill === "react"
-        ? [
-            CAMERA_POSITION[0] - 12,
-            CAMERA_POSITION[1] + 3 + state.pointer.y / 2,
-            CAMERA_POSITION[2] + 7 + state.pointer.x / 2,
-          ]
-        : focusingSkill === "webgl"
-        ? [
-            CAMERA_POSITION[0] - 2,
-            CAMERA_POSITION[1] + state.pointer.y / 2,
-            CAMERA_POSITION[2] + state.pointer.x / 2,
-          ]
-        : focusingSkill === "house"
-        ? [
-            CAMERA_POSITION[0] - state.pointer.x,
-            CAMERA_POSITION[1] + state.pointer.y,
-            CAMERA_POSITION[2],
-          ]
-        : focusingSkill === "hobby"
-        ? [
-            CAMERA_POSITION[0] - 15,
-            CAMERA_POSITION[1] + 5,
-            CAMERA_POSITION[2] + 7,
-          ]
-        : focusingSkill === "baseballBat"
-        ? [
-            CAMERA_POSITION[0] - 15,
-            CAMERA_POSITION[1] + 6,
-            CAMERA_POSITION[2] + 7,
-          ]
-        : focusingSkill === "table"
-        ? [
-            CAMERA_POSITION[0] - 7,
-            CAMERA_POSITION[1] + 6 + state.pointer.y / 2,
-            CAMERA_POSITION[2] + 4 + state.pointer.x / 2,
-          ]
-        : CAMERA_POSITION,
-      0.4,
-      delta
-    );
+    if (skillsProgress <= 0.82) {
+      easing.damp3(
+        cameraRef.current.position,
+        focusingSkill === null
+          ? [
+              CAMERA_POSITION[0] - state.pointer.x,
+              CAMERA_POSITION[1] + state.pointer.y / 2,
+              CAMERA_POSITION[2],
+            ]
+          : focusingSkill === "html" || focusingSkill === "css"
+          ? [
+              CAMERA_POSITION[0] - 15,
+              CAMERA_POSITION[1] + 4 + state.pointer.y / 2,
+              CAMERA_POSITION[2] + 7 + state.pointer.x / 2,
+            ]
+          : focusingSkill === "ts" || focusingSkill === "react"
+          ? [
+              CAMERA_POSITION[0] - 12,
+              CAMERA_POSITION[1] + 3 + state.pointer.y / 2,
+              CAMERA_POSITION[2] + 7 + state.pointer.x / 2,
+            ]
+          : focusingSkill === "webgl"
+          ? [
+              CAMERA_POSITION[0] - 2,
+              CAMERA_POSITION[1] + state.pointer.y / 2,
+              CAMERA_POSITION[2] + state.pointer.x / 2,
+            ]
+          : focusingSkill === "house"
+          ? [
+              CAMERA_POSITION[0] - state.pointer.x,
+              CAMERA_POSITION[1] + state.pointer.y / 3,
+              CAMERA_POSITION[2],
+            ]
+          : focusingSkill === "hobby"
+          ? [
+              CAMERA_POSITION[0] - 15,
+              CAMERA_POSITION[1] + 5,
+              CAMERA_POSITION[2] + 7,
+            ]
+          : focusingSkill === "baseballBat"
+          ? [
+              CAMERA_POSITION[0] - 15,
+              CAMERA_POSITION[1] + 6,
+              CAMERA_POSITION[2] + 7,
+            ]
+          : focusingSkill === "table"
+          ? [
+              CAMERA_POSITION[0] - 7,
+              CAMERA_POSITION[1] + 6 + state.pointer.y / 2,
+              CAMERA_POSITION[2] + 4 + state.pointer.x / 2,
+            ]
+          : CAMERA_POSITION,
+        0.4,
+        delta
+      );
+    } else {
+      easing.damp3(
+        cameraRef.current.position,
+        [
+          CAMERA_POSITION[0] - state.pointer.x - (skillsProgress - 0.82) * 100,
+          CAMERA_POSITION[1] + state.pointer.y / 2,
+          CAMERA_POSITION[2],
+        ],
+        0.4,
+        delta
+      );
+    }
 
     // camera look at
     if (skillsProgress <= 0.82) {

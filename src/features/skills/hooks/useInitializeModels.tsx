@@ -10,7 +10,17 @@ import {
 } from "three";
 import { GLTF } from "three-stdlib";
 
-export default function useInitializeModels() {
+useGLTF.preload("/skills/particles/html.glb");
+useGLTF.preload("/skills/particles/css.glb");
+useGLTF.preload("/skills/particles/ts.glb");
+useGLTF.preload("/skills/particles/react-next.glb");
+useGLTF.preload("/skills/particles/box.glb");
+useGLTF.preload("/skills/particles/cone.glb");
+useGLTF.preload("/skills/particles/heart.glb");
+useGLTF.preload("/skills/particles/baseball.glb");
+useGLTF.preload("/skills/particles/apple.glb");
+
+export function useInitializeModels() {
   const gltf1 = useGLTF("/skills/particles/html.glb");
   const gltf2 = useGLTF("/skills/particles/css.glb");
   const gltf3 = useGLTF("/skills/particles/ts.glb");

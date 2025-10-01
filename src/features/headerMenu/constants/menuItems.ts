@@ -1,16 +1,16 @@
 import { GITHUB_ICON, LINKEDIN_ICON, FORM_ICON, BLOG_ICON } from "./icons";
 
-export interface MenuItem {
+export type MenuItem = {
   label: string;
   href: string;
   subTitle: string;
-}
+};
 
-export interface MenuSubItem {
+export type MenuSubItem = {
   label: string;
   href: string;
   icon: React.ReactNode;
-}
+};
 
 export const MENU_ITEMS: readonly MenuItem[] = [
   {
@@ -21,12 +21,12 @@ export const MENU_ITEMS: readonly MenuItem[] = [
   {
     label: "about",
     href: "#about",
-    subTitle: "自己紹介",
+    subTitle: "私について",
   },
   {
     label: "skills",
     href: "#skills",
-    subTitle: "スキル",
+    subTitle: "スキル等紹介",
   },
   {
     label: "demos",

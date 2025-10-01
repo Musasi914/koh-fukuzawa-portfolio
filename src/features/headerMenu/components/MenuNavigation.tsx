@@ -1,0 +1,107 @@
+import { memo, RefObject } from "react";
+import { createRefCallback } from "@/utils/mapRefs";
+import { ExternalLinkIcon } from "@/components/ExternalLinkIcon";
+import { MENU_ITEMS, MENU_SUB_ITEMS } from "../constants/menuItems";
+
+type MenuNavigationProps = {
+  navRef: RefObject<HTMLDivElement | null>;
+  menuItemsRef: RefObject<Map<number, HTMLAnchorElement> | null>;
+  menuSubItemsRef: RefObject<Map<number, HTMLAnchorElement> | null>;
+  menuButtonRef: RefObject<HTMLButtonElement | null>;
+};
+
+/**
+ * ヘッダーメニューのナビゲーションコンポーネント
+ * メニュー項目とサブメニュー項目を含む
+ */
+export const MenuNavigation = memo(
+  ({
+    navRef,
+    menuItemsRef,
+    menuSubItemsRef,
+    menuButtonRef,
+  }: MenuNavigationProps) => {
+    return (
+      <nav
+        id="mainMenu"
+        ref={navRef}
+        className="absolute wrapper inset-0 min-h-screen z-10 grid invisible pointer-events-auto"
+        aria-modal="true"
+        aria-labelledby="mainMenuTitle"
+      >
+        <h2 className="sr-only" id="mainMenuTitle">
+          メニュー
+        </h2>
+        <div className="py-48 md:py-8 grid items-end justify-between grid-flow-col gap-8 md:gap-0 contain-paint">
+          {/* メインメニュー項目 */}
+          <ul className="font-serif text-8xl-en-uppercase [@media(min-aspect-ratio:4/3)_and_(min-width:48rem)]:text-[11vh] [@media(min-aspect-ratio:8/3)_and_(min-width:48rem)]:text-[8vh] [@media(min-aspect-ratio:1/1)_and_(width<48rem)]:text-[8vh] leading-none uppercase row-span-full space-y-8 md:space-y-4">
+            {MENU_ITEMS.map((item, index) => (
+              <li
+                className="[clip-path:polygon(0_0,100%_0,100%_100%,0_100%)] p-[2px]"
+                key={item.label}
+              >
+                <a
+                  className="block group/menu-item"
+                  href={item.href}
+                  ref={createRefCallback(menuItemsRef, index)}
+                >
+                  <span className="relative inline-block [clip-path:polygon(0_0,100%_0,100%_100%,0_100%)]">
+                    <span className="opacity-0">{item.label}</span>
+                    <span
+                      aria-hidden="true"
+                      className="absolute w-full h-full bottom-0 left-0 transition-transform duration-300 group-hover/menu-item:-translate-y-full"
+                    >
+                      {item.label}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="absolute w-full h-full bottom-0 left-0 translate-y-full transition-transform duration-300 group-hover/menu-item:translate-y-0"
+                    >
+                      {item.label}
+                    </span>
+                  </span>
+                  <span className="flex items-center gap-2 font-sans text-2xl [@media(min-aspect-ratio:4/3)_and_(min-width:48rem)]:text-[3vh] [@media(min-aspect-ratio:8/3)_and_(min-width:48rem)]:text-[2vh] [@media(min-aspect-ratio:8/3)_and_(min-width:48rem)]:text-base [@media(min-aspect-ratio:1/1)_and_(width<48rem)]:text-[2vh]">
+                    <span className="inline-block w-8 h-[1px] md:h-[2px] [@media(min-aspect-ratio:8/3)_and_(min-width:48rem)]:h-[1px] bg-foreground"></span>
+                    {item.subTitle}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          {/* サブメニュー項目 */}
+          <ul className="text-2xl-en">
+            {MENU_SUB_ITEMS.map((item, index) => (
+              <li
+                className="[clip-path:polygon(0_0,100%_0,100%_100%,0_100%)] p-[2px]"
+                key={item.label}
+              >
+                <a
+                  ref={createRefCallback(menuSubItemsRef, index)}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener"
+                  className="relative flex items-center gap-2 w-fit group/sub-menu-item pt-4 md:py-2"
+                >
+                  <span className="w-16 h-16 md:w-8 md:h-8">{item.icon}</span>
+                  {item.label}
+                  <span className="w-6 opacity-0 translate-y-1 group-hover/sub-menu-item:translate-y-0 group-hover/sub-menu-item:opacity-100 transition-all duration-300">
+                    <ExternalLinkIcon />
+                  </span>
+                  <span className="absolute bottom-0 left-0 bg-current w-full h-[2px] inline-block scale-x-0 group-hover/sub-menu-item:scale-x-100 origin-right group-hover/sub-menu-item:origin-left transition-transform duration-300"></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          {/* フォーカストラップ */}
+          <div
+            className="absolute top-0 left-0"
+            tabIndex={0}
+            onFocus={() => menuButtonRef.current?.focus()}
+          ></div>
+        </div>
+      </nav>
+    );
+  }
+);

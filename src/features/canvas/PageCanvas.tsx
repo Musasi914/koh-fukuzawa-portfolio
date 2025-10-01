@@ -1,10 +1,8 @@
 "use client";
 
 import { Canvas } from "@react-three/fiber";
-import { Perf } from "r3f-perf";
-import { Preload } from "@react-three/drei";
 import SceneSwitcher from "./SceneSwitcher";
-import { Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import PostProcessing from "./PostProcessing";
 
 export default function PageCanvas() {
@@ -26,10 +24,8 @@ export default function PageCanvas() {
       gl={{ antialias: true }}
       className="touch-none overscroll-contain"
     >
-      {/* <Perf /> */}
       <PostProcessing />
       <SceneSwitcher />
-      <Preload all />
     </Canvas>
   );
 }
