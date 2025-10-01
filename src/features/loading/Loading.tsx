@@ -5,7 +5,7 @@ import { useStore } from "@/store/store";
 import { useGSAP } from "@gsap/react";
 import { useProgress } from "@react-three/drei";
 import gsap from "gsap";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 
 const ACTUAL_TOTAL = 38; // 実際に読み込まれるリソース数
 
@@ -59,7 +59,7 @@ export default function Loading() {
       document.body.style.overflow = "unset";
       loadingRef.current.style.display = "none";
       lenisRef.current?.lenis?.start();
-      loadingRef.current.remove();
+      // loadingRef.current.remove();
     }
   }, [isPageLoading]);
 
