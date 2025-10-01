@@ -5,7 +5,7 @@ import { useStore } from "@/store/store";
 import { useGSAP } from "@gsap/react";
 import { useProgress } from "@react-three/drei";
 import gsap from "gsap";
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 const ACTUAL_TOTAL = 38; // 実際に読み込まれるリソース数
 
@@ -14,6 +14,7 @@ export default function Loading() {
   const setIsPageLoading = useStore((state) => state.setIsPageLoading);
   const loadingRef = useRef<HTMLDivElement>(null);
   const { loaded } = useProgress();
+  const [isWindowLoaded, setIsWindowLoaded] = useState(false);
 
   // ローディングバー
   const loadingBarRef = useRef<HTMLDivElement>(null);
@@ -27,39 +28,61 @@ export default function Loading() {
 
   const lenisRef = useLenis();
 
+  // window.loadイベントを監視（フォント読み込み対策）
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const handleLoad = () => setIsWindowLoaded(true);
+
+    // 既に読み込み済みの場合
+    if (document.readyState === "complete") {
+      setIsWindowLoaded(true);
+    } else {
+      window.addEventListener("load", handleLoad);
+      return () => window.removeEventListener("load", handleLoad);
+    }
+  }, []);
+
   // 素材ロードのたびに実行
   useGSAP(() => {
-    if (loaded % 2 !== 0) return;
-    // スクロール制御
     document.body.style.overflow = "hidden";
     lenisRef.current?.lenis?.stop();
 
-    // ローディングバー
-    gsap.to(loadingBarRef.current, {
-      scaleX: loadingProgress / 100,
-      duration: 0.2,
-      ease: "none",
-      onComplete: () => {
-        loadingProgressRef.current &&
-          (loadingProgressRef.current.textContent = loadingProgress.toString());
-        if (loaded >= ACTUAL_TOTAL) {
+    // 3Dリソースとwindow.loadの両方が完了したら終了
+    if (loaded >= ACTUAL_TOTAL && isWindowLoaded) {
+      gsap.to(loadingBarRef.current, {
+        scaleX: 1,
+        duration: 0.2,
+        onComplete: () => {
+          if (loadingProgressRef.current) {
+            loadingProgressRef.current.textContent = loadingProgress.toString();
+          }
           gsap.to(loadingRef.current, {
-            opacity: 0,
+            autoAlpha: 0,
             duration: 0.3,
           });
           gsap.delayedCall(0.3, () => setIsPageLoading(false));
-        }
-      },
-    });
-  }, [loaded]);
+        },
+      });
+    } else {
+      gsap.to(loadingBarRef.current, {
+        scaleX: loadingProgress / 100,
+        duration: 0.2,
+        ease: "none",
+        onComplete: () => {
+          if (loadingProgressRef.current) {
+            loadingProgressRef.current.textContent = loadingProgress.toString();
+          }
+        },
+      });
+    }
+  }, [loaded, loadingProgress, isWindowLoaded]);
 
   // ローディング完了時のアニメーション
   useGSAP(() => {
     if (!isPageLoading && loadingRef.current) {
       document.body.style.overflow = "unset";
-      loadingRef.current.style.display = "none";
       lenisRef.current?.lenis?.start();
-      // loadingRef.current.remove();
     }
   }, [isPageLoading]);
 
