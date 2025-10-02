@@ -7,8 +7,6 @@ import { useProgress } from "@react-three/drei";
 import gsap from "gsap";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-const ACTUAL_TOTAL = 35; // 実際に読み込まれるリソース数
-
 export default function Loading() {
   const isPageLoading = useStore((state) => state.isPageLoading);
   const setIsPageLoading = useStore((state) => state.setIsPageLoading);
@@ -20,10 +18,18 @@ export default function Loading() {
   const loadingBarRef = useRef<HTMLDivElement>(null);
   const loadingProgressRef = useRef<HTMLSpanElement>(null);
 
+  // デバイスに応じてリソース数が異なる
+  // SP (< 768px): 17リソース（動画が3Dシーンで読み込まれない）
+  // PC/Tablet (>= 768px): 34リソース（全リソース）
+  const ACTUAL_TOTAL = useMemo(() => {
+    if (typeof window === "undefined") return 35;
+    return window.innerWidth < 768 ? 17 : 35;
+  }, []);
+
   // 実際のリソース数に基づく固定値での計算
   const loadingProgress = useMemo(
     () => Math.round(Math.min((loaded / ACTUAL_TOTAL) * 100, 100)),
-    [loaded]
+    [loaded, ACTUAL_TOTAL]
   );
 
   const lenisRef = useLenis();

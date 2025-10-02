@@ -34,7 +34,7 @@ export const MenuNavigation = memo(
         </h2>
         <div className="py-48 md:py-8 grid items-end justify-between grid-flow-col gap-8 md:gap-0 contain-paint">
           {/* メインメニュー項目 */}
-          <ul className="font-serif text-8xl-en-uppercase [@media(min-aspect-ratio:4/3)_and_(min-width:48rem)]:text-[11vh] [@media(min-aspect-ratio:8/3)_and_(min-width:48rem)]:text-[8vh] [@media(min-aspect-ratio:1/1)_and_(width<48rem)]:text-[8vh] leading-none uppercase row-span-full space-y-8 md:space-y-4">
+          <ul className="font-serif text-8xl-en-uppercase [@media(min-aspect-ratio:4/3)_and_(min-width:48rem)]:text-[11vh] [@media(min-aspect-ratio:8/3)_and_(min-width:48rem)]:text-[8vh] [@media(min-aspect-ratio:1/1)_and_(width<48rem)]:text-[8vh] leading-none uppercase row-span-full space-y-[4vh] md:space-y-[2vh]">
             {MENU_ITEMS.map((item, index) => (
               <li
                 className="[clip-path:polygon(0_0,100%_0,100%_100%,0_100%)] p-[2px]"
@@ -70,7 +70,7 @@ export const MenuNavigation = memo(
           </ul>
 
           {/* サブメニュー項目 */}
-          <ul className="text-2xl-en">
+          <ul className="text-2xl-en space-y-[2vh] md:space-y-0">
             {MENU_SUB_ITEMS.map((item, index) => (
               <li
                 className="[clip-path:polygon(0_0,100%_0,100%_100%,0_100%)] p-[2px]"
@@ -85,7 +85,7 @@ export const MenuNavigation = memo(
                 >
                   <span className="w-16 h-16 md:w-8 md:h-8">{item.icon}</span>
                   {item.label}
-                  <span className="w-6 opacity-0 translate-y-1 group-hover/sub-menu-item:translate-y-0 group-hover/sub-menu-item:opacity-100 transition-all duration-300">
+                  <span className="hidden md:inline w-6 opacity-0 translate-y-1 group-hover/sub-menu-item:translate-y-0 group-hover/sub-menu-item:opacity-100 transition-all duration-300">
                     <ExternalLinkIcon />
                   </span>
                   <span className="absolute bottom-0 left-0 bg-current w-full h-[2px] inline-block scale-x-0 group-hover/sub-menu-item:scale-x-100 origin-right group-hover/sub-menu-item:origin-left transition-transform duration-300"></span>

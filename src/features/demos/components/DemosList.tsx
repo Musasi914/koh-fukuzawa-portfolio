@@ -22,7 +22,7 @@ export function DemosList({
     <div className="md:h-[600vh] relative contain-paint">
       <div
         ref={demosDescriptionWrapperRef}
-        className="sp-wrapper md:sticky top-0 md:h-screen wrapper md:grid items-center content-end py-8 text-center space-y-80 md:space-y-0"
+        className="sp-wrapper md:sticky top-0 md:h-screen wrapper md:grid items-center content-end py-8 text-center space-y-60 md:space-y-0"
       >
         {DEMOS_DATA.map((data) => {
           return (

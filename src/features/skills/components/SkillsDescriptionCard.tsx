@@ -44,7 +44,7 @@ export function SkillsDescriptionCard({
         </div>
 
         {/* 紹介文 */}
-        <div className="relative md:grid space-y-80 md:space-y-0">
+        <div className="relative md:grid space-y-60 md:space-y-0">
           {SKILL_SECTIONS.map((sectionData) => (
             <SkillSection
               key={sectionData.id}

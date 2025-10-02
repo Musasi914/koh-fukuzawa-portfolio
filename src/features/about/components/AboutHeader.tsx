@@ -23,7 +23,7 @@ export function AboutHeader({
       ref={aboutHgroupRef}
       className="md:h-[500vh] relative contain-paint mask-feed-to-right"
     >
-      <div className="md:sticky wrapper top-0 md:h-screen grid justify-center content-center pt-160 pb-80 md:py-8 bg-background md:bg-transparent">
+      <div className="md:sticky wrapper top-0 md:h-screen grid justify-center content-center pt-120 pb-40 md:py-8 bg-background md:bg-transparent">
         <hgroup className="relative flex flex-col-reverse md:block">
           <h2
             ref={aboutSubTitleRef}

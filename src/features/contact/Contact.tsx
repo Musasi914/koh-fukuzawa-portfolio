@@ -84,7 +84,7 @@ export default function Contact({ sceneNumber }: { sceneNumber: number }) {
       </div>
       <div id="contact" className="min-h-screen">
         <LinearBlock />
-        <header className="bg-background pt-80 md:pt-24">
+        <header className="bg-background pt-40 md:pt-24">
           <div className="wrapper">
             <hgroup className="relative flex flex-col-reverse items-center justify-end gap-8 md:gap-4">
               <h2
@@ -98,7 +98,7 @@ export default function Contact({ sceneNumber }: { sceneNumber: number }) {
                 <span className="italic text-accent">Contact</span> me
               </p>
             </hgroup>
-            <div className="mt-24 md:mt-8 space-y-12 md:space-y-4 text-sub md:text-foreground md:text-center">
+            <div className="mt-40 md:mt-8 space-y-12 md:space-y-4 text-sub md:text-foreground md:text-center">
               <p>
                 Webサイト制作・改善のご依頼やご相談は、下記フォームよりお気軽にご連絡ください。
                 <br />

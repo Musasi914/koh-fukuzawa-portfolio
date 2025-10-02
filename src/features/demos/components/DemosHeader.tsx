@@ -22,7 +22,7 @@ export function DemosHeader({
       ref={hgroupRef}
       className="md:h-[500vh] relative contain-paint mask-left-to-right"
     >
-      <div className="md:sticky wrapper top-0 md:h-screen grid justify-center content-center pt-160 pb-80 md:py-8">
+      <div className="md:sticky wrapper top-0 md:h-screen grid justify-center content-center pt-120 pb-60 md:py-8">
         <hgroup className="relative flex flex-col-reverse gap-8 md:gap-0 md:block">
           <h2
             ref={subTitleRef}

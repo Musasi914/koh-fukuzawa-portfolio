@@ -114,7 +114,7 @@ function About({ sceneNumber }: { sceneNumber: number }) {
       <section className="md:h-[1000vh] relative contain-paint bg-background md:bg-transparent">
         <div
           ref={aboutFeedRef}
-          className="md:sticky top-0 md:h-screen wrapper grid-wrapper space-y-80 md:space-y-0"
+          className="md:sticky top-0 md:h-screen wrapper grid-wrapper space-y-60 md:space-y-0"
         >
           <AboutMainContent
             mainText1Ref={mainText1Ref}

@@ -112,7 +112,7 @@ function Skills({ sceneNumber }: { sceneNumber: number }) {
       {/* スキル紹介セクション */}
       <div
         ref={skillsIntroduceWrapperRef}
-        className="md:h-[700vh] pt-80 md:pt-0 relative contain-paint bg-background md:bg-transparent"
+        className="md:h-[700vh] pt-40 md:pt-0 relative contain-paint bg-background md:bg-transparent"
       >
         <div className="md:sticky top-0 md:h-screen wrapper md:grid grid-cols-12 py-8">
           {/* スキルリスト（PC版のみ） */}

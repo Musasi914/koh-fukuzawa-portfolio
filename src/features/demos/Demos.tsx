@@ -82,7 +82,7 @@ function Demos({ sceneNumber }: { sceneNumber: number }) {
     <section
       ref={demosRef}
       aria-labelledby="demos-title"
-      className="pb-80 md:pb-0 bg-background md:bg-transparent"
+      className="pb-40 md:pb-0 bg-background md:bg-transparent"
     >
       {/* タイトルセクション */}
       <DemosHeader

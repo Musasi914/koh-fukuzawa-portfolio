@@ -22,7 +22,7 @@ export function Hero1Section({
       ref={hero1Ref}
       className="md:h-[600vh] relative mask-feed-to-right contain-paint bg-background md:bg-transparent"
     >
-      <div className="md:sticky top-0 md:h-screen wrapper grid content-center pt-160 pb-80 md:py-8 justify-center">
+      <div className="md:sticky top-0 md:h-screen wrapper grid content-center pt-60 pb-80 md:py-8 justify-center">
         <hgroup className="relative">
           <h2
             ref={hero1SubTitleRef}
