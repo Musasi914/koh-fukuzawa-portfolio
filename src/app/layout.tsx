@@ -7,6 +7,7 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import LenisProvider from "@/lib/LenisProvider";
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 const PlayfairDisplay = Playfair_Display({
   variable: "--font-playfair-display",
@@ -61,6 +62,7 @@ export default function RootLayout({
       >
         <LenisProvider>{children}</LenisProvider>
       </body>
+      <GoogleAnalytics gaId="G-HK3D70GYR3" />
     </html>
   );
 }
