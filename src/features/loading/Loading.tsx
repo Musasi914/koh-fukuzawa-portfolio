@@ -7,7 +7,7 @@ import { useProgress } from "@react-three/drei";
 import gsap from "gsap";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-const ACTUAL_TOTAL = 34; // 実際に読み込まれるリソース数
+const ACTUAL_TOTAL = 35; // 実際に読み込まれるリソース数
 
 export default function Loading() {
   const isPageLoading = useStore((state) => state.isPageLoading);
