@@ -49,7 +49,7 @@ export default function ContactForm() {
   };
 
   return (
-    <form action={formAction}>
+    <form className="wrapper" action={formAction}>
       <div>
         <div className="grid grid-cols-12 gap-16 md:gap-4">
           <div

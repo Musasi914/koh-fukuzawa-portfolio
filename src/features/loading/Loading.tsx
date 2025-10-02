@@ -7,7 +7,7 @@ import { useProgress } from "@react-three/drei";
 import gsap from "gsap";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-const ACTUAL_TOTAL = 38; // 実際に読み込まれるリソース数
+const ACTUAL_TOTAL = 34; // 実際に読み込まれるリソース数
 
 export default function Loading() {
   const isPageLoading = useStore((state) => state.isPageLoading);
@@ -45,6 +45,8 @@ export default function Loading() {
 
   // 素材ロードのたびに実行
   useGSAP(() => {
+    if (!isPageLoading) return;
+
     document.body.style.overflow = "hidden";
     lenisRef.current?.lenis?.stop();
 
@@ -76,7 +78,7 @@ export default function Loading() {
         },
       });
     }
-  }, [loaded, loadingProgress, isWindowLoaded]);
+  }, [loaded, loadingProgress, isWindowLoaded, isPageLoading]);
 
   // ローディング完了時のアニメーション
   useGSAP(() => {

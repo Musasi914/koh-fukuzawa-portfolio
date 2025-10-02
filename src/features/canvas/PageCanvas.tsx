@@ -21,7 +21,6 @@ export default function PageCanvas() {
       eventPrefix="client"
       eventSource={document.body}
       dpr={1}
-      gl={{ antialias: true }}
       className="touch-none overscroll-contain"
     >
       <PostProcessing />

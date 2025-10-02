@@ -19,8 +19,11 @@ export function HeroFirst({
   pageLoadingAnimationRefs,
 }: HeroFirstProps) {
   return (
-    <section aria-labelledby="page-title" className="md:h-[200vh] relative">
-      <div className="md:sticky wrapper grid items-center justify-center grid-wrapper top-0 h-screen contain-paint">
+    <section
+      aria-labelledby="page-title"
+      className="md:h-[200vh] relative contain-paint"
+    >
+      <div className="md:sticky wrapper grid items-center justify-center grid-wrapper top-0 h-screen">
         <h1 className="sr-only" id="page-title">
           福沢コウのポートフォリオサイト
         </h1>

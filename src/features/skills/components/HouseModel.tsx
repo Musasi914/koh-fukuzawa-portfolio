@@ -333,8 +333,8 @@ export function HouseModel(
         zoom={0}
         left={-size.width / 2}
         right={size.width / 2}
-        top={size.height / 2}
-        bottom={-size.height / 2}
+        top={size.height / 2.1}
+        bottom={-size.height / 2.1}
         near={1}
         far={100}
         position={CAMERA_POSITION}

@@ -131,7 +131,7 @@ export default function Contact({ sceneNumber }: { sceneNumber: number }) {
             </div>
           </div>
         </header>
-        <div className="wrapper bg-background pt-40 md:pt-16 pb-80 md:pb-24">
+        <div className="bg-background pt-40 md:pt-16 pb-80 md:pb-24">
           <ContactForm />
         </div>
       </div>

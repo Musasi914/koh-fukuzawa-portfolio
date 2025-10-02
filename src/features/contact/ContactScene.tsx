@@ -91,18 +91,20 @@ export default function ContactScene({ isActive }: { isActive: boolean }) {
     const cameraRotationProgress = calculateAnimationProgress(
       contactProgress,
       0.05,
-      0.7
+      0.6
     );
     cameraRef.current.rotation.x =
       (-Math.PI / 2) * (1 - Math.max(cameraRotationProgress, 0.1) * 0.9);
 
     bgMaterialRef.current.uniforms.uIntensity.value = contactProgress;
 
-    fogMaterialRefs.current.forEach((el, index) => {
-      let moveX = Math.sin(state.clock.getElapsedTime() * 0.5 + index) * 0.05;
-      moveX *= 1 - (el.position.z + 10) / 100;
-      el.position.x += moveX;
-    });
+    if (contactProgress < 0.83 || contactProgress > 0.3) {
+      fogMaterialRefs.current.forEach((el, index) => {
+        let moveX = Math.sin(state.clock.getElapsedTime() * 0.5 + index) * 0.05;
+        moveX *= 1 - (el.position.z + 10) / 100;
+        el.position.x += moveX;
+      });
+    }
   });
 
   return (

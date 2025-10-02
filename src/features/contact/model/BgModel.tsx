@@ -28,5 +28,3 @@ export function BgModel(props: React.JSX.IntrinsicElements["group"]) {
     </group>
   );
 }
-
-useGLTF.preload("/contact/buildings.glb");

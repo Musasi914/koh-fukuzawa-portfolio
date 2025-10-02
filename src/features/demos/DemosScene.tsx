@@ -1,6 +1,6 @@
 import { useVideoTexture } from "@react-three/drei";
 import { extend, useFrame, useThree } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { VideoShaderMaterial } from "./components/VideoShaderMaterial";
 import {
   BufferGeometry,
@@ -50,13 +50,35 @@ export default function DemosScene({ isActive }: { isActive: boolean }) {
   const planeGroupRef = useRef<Group>(null!);
   const cameraRef = useRef<THREEPerspectiveCamera>(null!);
 
-  const videoTexture0 = useVideoTexture(videos[0]);
-  const videoTexture1 = useVideoTexture(videos[1]);
-  const videoTexture2 = useVideoTexture(videos[2]);
-  const videoTexture3 = useVideoTexture(videos[3]);
-  const videoTexture4 = useVideoTexture(videos[4]);
-  const videoTexture5 = useVideoTexture(videos[5]);
-  const videoTexture6 = useVideoTexture(videos[6]);
+  // unsuspend: "canplay" でメタデータのみ先に読み込み、動画本体は後から（非同期）
+  const videoTexture0 = useVideoTexture(videos[0], {
+    start: false,
+    unsuspend: "canplay",
+  });
+  const videoTexture1 = useVideoTexture(videos[1], {
+    start: false,
+    unsuspend: "canplay",
+  });
+  const videoTexture2 = useVideoTexture(videos[2], {
+    start: false,
+    unsuspend: "canplay",
+  });
+  const videoTexture3 = useVideoTexture(videos[3], {
+    start: false,
+    unsuspend: "canplay",
+  });
+  const videoTexture4 = useVideoTexture(videos[4], {
+    start: false,
+    unsuspend: "canplay",
+  });
+  const videoTexture5 = useVideoTexture(videos[5], {
+    start: false,
+    unsuspend: "canplay",
+  });
+  const videoTexture6 = useVideoTexture(videos[6], {
+    start: false,
+    unsuspend: "canplay",
+  });
 
   const videoTextures = useMemo(() => {
     return [
@@ -103,11 +125,57 @@ export default function DemosScene({ isActive }: { isActive: boolean }) {
       new Float32BufferAttribute(aProgressSpeed, 1)
     );
     return geometry;
-  }, [POINT_COUNT]);
+  }, []);
 
   // 背景
   const { viewport } = useThree();
   const { height, width } = viewport.getCurrentViewport();
+
+  // スクロール位置に基づいて表示中の動画のみを再生
+  useEffect(() => {
+    if (!isActive) {
+      // シーンが非アクティブの場合は全ての動画を停止
+      videoTextures.forEach((texture) => {
+        const video = texture.image as HTMLVideoElement;
+        if (video && !video.paused) {
+          video.pause();
+        }
+      });
+      return;
+    }
+
+    // 現在表示されている動画のインデックスを計算
+    const currentPosition = demosProgress * groupRange;
+    const centerVideoIndex = Math.round(
+      (currentPosition - videoOffset) / videoGap
+    );
+
+    // 表示範囲内の動画インデックス（前後1つずつ）
+    const activeIndices = new Set([
+      Math.max(0, centerVideoIndex - 1),
+      centerVideoIndex,
+      Math.min(videoNum - 1, centerVideoIndex + 1),
+    ]);
+
+    videoTextures.forEach((texture, index) => {
+      const video = texture.image as HTMLVideoElement;
+      if (!video) return;
+
+      if (activeIndices.has(index)) {
+        // 表示範囲内の動画は再生
+        if (video.paused) {
+          video.play().catch((err) => {
+            console.warn(`Failed to play video ${index}:`, err);
+          });
+        }
+      } else {
+        // 表示範囲外の動画は停止（メモリ節約）
+        if (!video.paused) {
+          video.pause();
+        }
+      }
+    });
+  }, [demosProgress, videoTextures, isActive]);
 
   useFrame((state, delta) => {
     if (!isActive || !videoMaterials.current) return;
