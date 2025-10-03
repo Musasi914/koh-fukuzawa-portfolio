@@ -90,8 +90,8 @@ export default function ContactScene({ isActive }: { isActive: boolean }) {
 
     const cameraRotationProgress = calculateAnimationProgress(
       contactProgress,
-      0.1,
-      0.6
+      0.13,
+      0.55
     );
     cameraRef.current.rotation.x =
       (-Math.PI / 2) * (1 - Math.max(cameraRotationProgress, 0.1) * 0.9);

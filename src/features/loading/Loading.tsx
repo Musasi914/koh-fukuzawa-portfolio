@@ -99,7 +99,7 @@ export default function Loading() {
       ref={loadingRef}
       className="fixed inset-0 bg-background z-50 font-serif grid justify-items-center content-center gap-24 md:gap-8"
     >
-      <p className="text-4xl text-center sp-wrapper">Creating experiences...</p>
+      <p className="text-4xl text-center sp-wrapper">Creating Experiences...</p>
       <div className="w-11/12 max-w-3xs">
         <div className="bg-accent-dark h-2 rounded-full overflow-hidden">
           <div

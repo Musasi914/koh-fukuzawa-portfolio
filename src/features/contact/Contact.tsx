@@ -15,6 +15,13 @@ export default function Contact({ sceneNumber }: { sceneNumber: number }) {
   const spContactRef = useRef<HTMLDivElement>(null!);
   const setContactProgress = useStore((state) => state.setContactProgress);
 
+  // to page top
+  const toPageTopRef = useRef<HTMLDivElement>(null!);
+  const toPageTopButton = useStore((state) => state.toPageTopButton);
+  const toTopCountDown = useRef({ value: 0 });
+  const toTopBgRef = useRef<HTMLDivElement>(null!);
+  const canToTopCountDown = useRef(false);
+
   useGSAP(() => {
     const mm = gsap.matchMedia();
 
@@ -56,6 +63,12 @@ export default function Contact({ sceneNumber }: { sceneNumber: number }) {
                   opacity: 1,
                 });
               }
+
+              if (progress >= 0.95) {
+                canToTopCountDown.current = true;
+              } else {
+                canToTopCountDown.current = false;
+              }
             },
           });
         } else {
@@ -73,6 +86,60 @@ export default function Contact({ sceneNumber }: { sceneNumber: number }) {
       }
     );
   }, []);
+
+  // topageTOp用
+  useGSAP(() => {
+    if (!toPageTopButton) return;
+    const mm = gsap.matchMedia();
+    mm.add(
+      {
+        small: "(max-width: 767px)",
+        large: "(min-width: 768px)",
+      },
+      (ctx) => {
+        const { small } = ctx.conditions as { small: boolean; large: boolean };
+        if (!small) {
+          gsap.set(toTopBgRef.current, {
+            scaleX: 0,
+            transformOrigin: "left",
+          });
+          ScrollTrigger.observe({
+            target: contactRef.current,
+            onUp: () => {
+              toTopCountDown.current.value = 0;
+              gsap.to(toTopBgRef.current, {
+                scaleX: 0,
+                duration: 1,
+              });
+            },
+            onDown: () => {
+              if (!canToTopCountDown.current) return;
+              toTopCountDown.current.value = Math.min(
+                toTopCountDown.current.value + 6,
+                100
+              );
+              gsap.to(toTopBgRef.current, {
+                scaleX: toTopCountDown.current.value / 100,
+                duration: 0.5,
+                onComplete: () => {
+                  if (toTopCountDown.current.value >= 100) {
+                    toPageTopButton?.click();
+                    toTopCountDown.current.value = 0;
+                    gsap.to(toTopBgRef.current, {
+                      scaleX: 0,
+                      delay: 0.5,
+                    });
+                    canToTopCountDown.current = false;
+                  }
+                },
+              });
+            },
+          });
+        }
+      }
+    );
+  }, [toPageTopButton]);
+
   return (
     <section
       ref={contactRef}
@@ -131,9 +198,27 @@ export default function Contact({ sceneNumber }: { sceneNumber: number }) {
             </div>
           </div>
         </header>
-        <div className="bg-background pt-40 md:pt-16 pb-80 md:pb-24">
+        <div className="bg-background pt-40 md:pt-16 pb-80 md:pb-40">
           <ContactForm />
         </div>
+      </div>
+      <div
+        ref={toPageTopRef}
+        className="hidden relative py-20 md:grid bg-background border-t border-foreground"
+      >
+        <button
+          onClick={() => toPageTopButton?.click()}
+          className="relative z-10 h-full text-center text-4xl-en font-serif cursor-pointer leading-none"
+        >
+          SCROLL OR CLICK
+          <div className="relative w-11/12 max-w-3xs my-8 mx-auto bg-accent-dark h-2 rounded-full overflow-hidden">
+            <div
+              ref={toTopBgRef}
+              className="absolute inset-0 bg-accent origin-left"
+            ></div>
+          </div>
+          TO PAGE TOP
+        </button>
       </div>
     </section>
   );

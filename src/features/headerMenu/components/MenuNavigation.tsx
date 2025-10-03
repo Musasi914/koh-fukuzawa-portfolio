@@ -2,6 +2,7 @@ import { memo, RefObject } from "react";
 import { createRefCallback } from "@/utils/mapRefs";
 import { ExternalLinkIcon } from "@/components/ExternalLinkIcon";
 import { MENU_ITEMS, MENU_SUB_ITEMS } from "../constants/menuItems";
+import { useStore } from "@/store/store";
 
 type MenuNavigationProps = {
   navRef: RefObject<HTMLDivElement | null>;
@@ -21,6 +22,7 @@ export const MenuNavigation = memo(
     menuSubItemsRef,
     menuButtonRef,
   }: MenuNavigationProps) => {
+    const setToPageTopButton = useStore((state) => state.setToPageTopButton);
     return (
       <nav
         id="mainMenu"
@@ -43,7 +45,12 @@ export const MenuNavigation = memo(
                 <a
                   className="block group/menu-item"
                   href={item.href}
-                  ref={createRefCallback(menuItemsRef, index)}
+                  ref={(el) => {
+                    createRefCallback(menuItemsRef, index)(el);
+                    if (item.href === "#hero") {
+                      setToPageTopButton(el);
+                    }
+                  }}
                 >
                   <span className="relative inline-block [clip-path:polygon(0_0,100%_0,100%_100%,0_100%)]">
                     <span className="opacity-0">{item.label}</span>

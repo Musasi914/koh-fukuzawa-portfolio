@@ -42,6 +42,10 @@ type State = {
   setHoveringSkill: (hoveringSkill: SkillType) => void;
   focusingSkill: SkillType;
   setFocusingSkill: (focusingSkill: SkillType) => void;
+
+  // to page top
+  toPageTopButton: HTMLAnchorElement | null;
+  setToPageTopButton: (toPageTopButton: HTMLAnchorElement | null) => void;
 };
 
 export const useStore = create<State>()((set) => ({
@@ -74,6 +78,11 @@ export const useStore = create<State>()((set) => ({
   setHoveringSkill: (hoveringSkill: SkillType) => set({ hoveringSkill }),
   focusingSkill: null,
   setFocusingSkill: (focusingSkill: SkillType) => set({ focusingSkill }),
+
+  // to page top
+  toPageTopButton: null,
+  setToPageTopButton: (toPageTopButton: HTMLAnchorElement | null) =>
+    set({ toPageTopButton }),
 }));
 
 // skillsのパーティクル用
