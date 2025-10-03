@@ -48,6 +48,20 @@ export const metadata: Metadata = {
     "WebGL",
     "セマンティックHTML",
   ],
+  metadataBase: new URL("https://koh-fukuzawa.com"),
+  openGraph: {
+    title: "福沢コウ | Web Developer Portfolio",
+    description:
+      "フロントエンドエンジニア福沢コウのポートフォリオサイトです。Web制作、アニメーション、3D表現を得意とし、React・Next.js・Three.jsなどを用いた開発実績をご紹介しています。",
+    images: "/opengraph-image.jpg",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "福沢コウ | Web Developer Portfolio",
+    description:
+      "フロントエンドエンジニア福沢コウのポートフォリオサイトです。Web制作、アニメーション、3D表現を得意とし、React・Next.js・Three.jsなどを用いた開発実績をご紹介しています。",
+    images: "/opengraph-image.jpg",
+  },
 };
 
 export default function RootLayout({

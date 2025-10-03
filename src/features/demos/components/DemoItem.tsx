@@ -37,10 +37,7 @@ export default function DemoItem({
           Your browser does not support the video tag.
         </video>
       </div>
-      <h3
-        className="sp-wrapper font-serif text-2xl-jp-serif mt-12 md:mt-0"
-        // id={`demos-title-${data.id}`}
-      >
+      <h3 className="sp-wrapper font-serif text-2xl-jp-serif mt-12 md:mt-0">
         {data.title}
       </h3>
       <span className="sp-wrapper text-xs text-textgray">

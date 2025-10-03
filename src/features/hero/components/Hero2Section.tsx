@@ -29,7 +29,7 @@ export function Hero2Section({
           ref={hero2_1Ref}
           className="flex-1 basis-[12rem] md:absolute hero2__anim col-span-5 col-start-2 row-start-3 row-span-full mask-left-to-right text-center"
         >
-          <h3 className="font-serif text-2xl-jp-serif lg:text-4xl-jp-serif">
+          <h3 className="font-serif text-2xl-jp-serif lg:text-4xl">
             動きとデザインで
             <br />
             引き込ませるWeb制作
@@ -44,7 +44,7 @@ export function Hero2Section({
           ref={hero2_2Ref}
           className="flex-1 basis-[12rem] md:absolute hero2__anim col-span-5 col-end-13 row-start-10 row-span-full mask-left-to-right text-center"
         >
-          <h3 className="font-serif text-2xl-jp-serif lg:text-4xl-jp-serif">
+          <h3 className="font-serif text-2xl-jp-serif lg:text-4xl">
             技術と知識を活用した
             <br />
             AIでは作れない体験
@@ -65,7 +65,7 @@ export function Hero2Section({
                 index * 4 + 1
               } self-end flex-1 basis-[12rem]`}
             >
-              <h3 className="text-2xl-jp-serif lg:text-4xl-jp-serif font-serif text-center">
+              <h3 className="text-2xl-jp-serif lg:text-4xl font-serif text-center">
                 {item.title.map((line, i) => (
                   <span key={i}>
                     {line}
