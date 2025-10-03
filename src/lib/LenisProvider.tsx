@@ -37,7 +37,11 @@ export default function LenisProvider({
   return (
     <ReactLenis
       root
-      options={{ autoRaf: false, syncTouch: true }}
+      options={{
+        autoRaf: false,
+        syncTouch: true,
+        lerp: 0.07,
+      }}
       ref={lenisRef}
     >
       <LenisContext.Provider value={lenisRef as React.RefObject<LenisRef>}>

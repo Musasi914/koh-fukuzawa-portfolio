@@ -204,13 +204,13 @@ export default function Contact({ sceneNumber }: { sceneNumber: number }) {
       </div>
       <div
         ref={toPageTopRef}
-        className="hidden relative py-20 md:grid bg-background border-t border-foreground"
+        className="hidden relative md:grid bg-background border-t border-foreground"
       >
         <button
           onClick={() => toPageTopButton?.click()}
-          className="relative z-10 h-full text-center text-4xl-en font-serif cursor-pointer leading-none"
+          className="relative z-10 py-20 h-full text-center text-4xl-en font-serif cursor-pointer leading-none"
         >
-          SCROLL OR CLICK
+          Scroll or Click
           <div className="relative w-11/12 max-w-3xs my-8 mx-auto bg-accent-dark h-2 rounded-full overflow-hidden">
             <div
               ref={toTopBgRef}
