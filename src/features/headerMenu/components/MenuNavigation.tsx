@@ -7,6 +7,8 @@ import { useStore } from "@/store/store";
 type MenuNavigationProps = {
   navRef: RefObject<HTMLDivElement | null>;
   menuItemsRef: RefObject<Map<number, HTMLAnchorElement> | null>;
+  mainMenuText1Ref: RefObject<Map<number, HTMLDivElement> | null>;
+  mainMenuText2Ref: RefObject<Map<number, HTMLDivElement> | null>;
   menuSubItemsRef: RefObject<Map<number, HTMLAnchorElement> | null>;
   menuButtonRef: RefObject<HTMLButtonElement | null>;
 };
@@ -19,6 +21,8 @@ export const MenuNavigation = memo(
   ({
     navRef,
     menuItemsRef,
+    mainMenuText1Ref,
+    mainMenuText2Ref,
     menuSubItemsRef,
     menuButtonRef,
   }: MenuNavigationProps) => {
@@ -43,7 +47,7 @@ export const MenuNavigation = memo(
                 key={item.label}
               >
                 <a
-                  className="block group/menu-item"
+                  className="block"
                   href={item.href}
                   ref={(el) => {
                     createRefCallback(menuItemsRef, index)(el);
@@ -53,16 +57,16 @@ export const MenuNavigation = memo(
                   }}
                 >
                   <span className="relative inline-block [clip-path:polygon(0_0,100%_0,100%_100%,0_100%)]">
-                    <span className="opacity-0">{item.label}</span>
                     <span
-                      aria-hidden="true"
-                      className="absolute w-full h-full bottom-0 left-0 transition-transform duration-300 group-hover/menu-item:-translate-y-full"
+                      className="inline-block"
+                      ref={createRefCallback(mainMenuText1Ref, index)}
                     >
                       {item.label}
                     </span>
                     <span
+                      ref={createRefCallback(mainMenuText2Ref, index)}
                       aria-hidden="true"
-                      className="absolute w-full h-full bottom-0 left-0 translate-y-full transition-transform duration-300 group-hover/menu-item:translate-y-0"
+                      className="absolute inline-block w-full h-full bottom-0 left-0"
                     >
                       {item.label}
                     </span>

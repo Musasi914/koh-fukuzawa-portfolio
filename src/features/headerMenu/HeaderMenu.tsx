@@ -9,6 +9,7 @@ import { getMap } from "@/utils/mapRefs";
 import { ProgressBar } from "../progressBar/ProgressBar";
 import { MenuButton } from "./components/MenuButton";
 import { MenuNavigation } from "./components/MenuNavigation";
+import { SplitText } from "gsap/SplitText";
 
 export default function HeaderMenu() {
   const lenisRef = useLenis();
@@ -26,11 +27,17 @@ export default function HeaderMenu() {
   const menuButtonCloseTextRef = useRef<HTMLDivElement>(null);
 
   const menuItemsRef = useRef<Map<number, HTMLAnchorElement> | null>(null);
+  const mainMenuText1Ref = useRef<Map<number, HTMLDivElement> | null>(null);
+  const mainMenuText2Ref = useRef<Map<number, HTMLDivElement> | null>(null);
   const menuSubItemsRef = useRef<Map<number, HTMLAnchorElement> | null>(null);
 
   // aria用menuOpen
   const [isOpen, setIsOpen] = useState(false);
   const triggerFocusRef = useRef<Element>(null);
+
+  // アニメーション用
+  const mainMenuText1SplitRef = useRef<SplitText[]>([]);
+  const mainMenuText2SplitRef = useRef<SplitText[]>([]);
 
   useGSAP((_, contextSafe) => {
     if (!contextSafe) return;
@@ -255,6 +262,62 @@ export default function HeaderMenu() {
           el.addEventListener("click", clickHandler);
         }
 
+        // pc メインメニュー項目のホバー時のアニメーション
+        // pc メインメニュー項目のホバー時のアニメーション
+        if (!small) {
+          for (const [index] of MENU_ITEMS.entries()) {
+            const text1 = getMap(mainMenuText1Ref).get(index);
+            const text2 = getMap(mainMenuText2Ref).get(index);
+            if (!text1 || !text2) return;
+            mainMenuText1SplitRef.current[index] = SplitText.create(text1, {
+              type: "chars",
+            });
+            mainMenuText2SplitRef.current[index] = SplitText.create(text2, {
+              type: "chars",
+            });
+            gsap.set(mainMenuText2SplitRef.current[index].chars, {
+              yPercent: 100,
+            });
+          }
+
+          const onMouseEnter = (index: number) => {
+            const text1 = mainMenuText1SplitRef.current[index].chars;
+            const text2 = mainMenuText2SplitRef.current[index].chars;
+            gsap.to(text1, {
+              yPercent: -100,
+              opacity: 0,
+              duration: 0.4,
+              stagger: 0.03,
+              onComplete: () => {
+                gsap.set(text1, {
+                  yPercent: 0,
+                  opacity: 1,
+                });
+              },
+            });
+            gsap.to(text2, {
+              yPercent: 0,
+              duration: 0.4,
+              stagger: 0.03,
+              onComplete: () => {
+                gsap.set(text2, {
+                  yPercent: 100,
+                });
+              },
+            });
+          };
+
+          for (const [index, el] of getMap(menuItemsRef)) {
+            el.addEventListener("mouseenter", () => onMouseEnter(index));
+          }
+
+          return () => {
+            for (const [index, el] of getMap(menuItemsRef)) {
+              el.removeEventListener("mouseenter", () => onMouseEnter(index));
+            }
+          };
+        }
+
         return () => {
           menuButtonRef.current?.removeEventListener("click", onMenuClick);
           navRef.current?.removeEventListener("keydown", onEscapeKeydown);
@@ -299,6 +362,8 @@ export default function HeaderMenu() {
         <MenuNavigation
           navRef={navRef}
           menuItemsRef={menuItemsRef}
+          mainMenuText1Ref={mainMenuText1Ref}
+          mainMenuText2Ref={mainMenuText2Ref}
           menuSubItemsRef={menuSubItemsRef}
           menuButtonRef={menuButtonRef}
         />
