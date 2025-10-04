@@ -66,7 +66,7 @@ export default function Contact({ sceneNumber }: { sceneNumber: number }) {
                 });
               }
 
-              if (progress >= 0.95) {
+              if (progress >= 0.98) {
                 canToTopCountDown.current = true;
               } else {
                 canToTopCountDown.current = false;
@@ -212,10 +212,10 @@ export default function Contact({ sceneNumber }: { sceneNumber: number }) {
       >
         <button
           onClick={() => toPageTopButton?.click()}
-          className="relative z-10 py-20 h-full text-center text-4xl-en font-serif cursor-pointer leading-none"
+          className="relative z-10 py-20 h-full text-center text-2xl-en font-serif cursor-pointer leading-none"
         >
           Scroll or Click
-          <div className="relative w-11/12 max-w-3xs my-8 mx-auto bg-accent-dark h-2 rounded-full overflow-hidden">
+          <div className="relative w-11/12 max-w-3xs my-4 mx-auto bg-accent-dark h-2 rounded-full overflow-hidden">
             <div
               ref={toTopBgRef}
               className="absolute inset-0 bg-accent origin-left"
