@@ -122,8 +122,10 @@ export default function AboutScene({ isActive }: { isActive: boolean }) {
       if (nextT > 1) return;
       const lookAt = tubePath.getPointAt(nextT);
 
-      position.x += state.pointer.x / 80;
-      position.y += state.pointer.y / 80;
+      if (!isMobile) {
+        position.x += state.pointer.x / 80;
+        position.y += state.pointer.y / 80;
+      }
 
       camera.position.copy(position);
       camera.lookAt(lookAt);
