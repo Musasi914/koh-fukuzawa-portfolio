@@ -25,6 +25,7 @@ const FOG_COUNT = 15;
 
 export default function ContactScene({ isActive }: { isActive: boolean }) {
   const contactProgress = useStore((state) => state.contactProgress);
+  const isMobile = useStore((state) => state.isMobile);
 
   // 謎の円
   const { viewport } = useThree();
@@ -98,6 +99,7 @@ export default function ContactScene({ isActive }: { isActive: boolean }) {
 
     bgMaterialRef.current.uniforms.uIntensity.value = contactProgress;
 
+    if (isMobile) return;
     if (contactProgress < 0.5 || contactProgress > 0.3) {
       fogMaterialRefs.current.forEach((el, index) => {
         let moveX = Math.sin(state.clock.getElapsedTime() * 0.5 + index) * 0.05;

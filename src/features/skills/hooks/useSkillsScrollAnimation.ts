@@ -20,6 +20,7 @@ type UseSkillsScrollAnimationProps = {
   cleanupTitleAnimation: () => void;
   skillsRef: RefObject<HTMLDivElement | null>;
   spSkillsRef: RefObject<HTMLDivElement | null>;
+  spSkillsThumbRef: RefObject<HTMLImageElement | null>;
   skillsListRef: RefObject<HTMLUListElement | null>;
   skillsListItemRef: RefObject<Map<number, HTMLButtonElement> | null>;
   skillsIntroduceWrapperRef: RefObject<HTMLDivElement | null>;
@@ -46,6 +47,7 @@ export function useSkillsScrollAnimation({
   cleanupTitleAnimation,
   skillsRef,
   spSkillsRef,
+  spSkillsThumbRef,
   skillsListRef,
   skillsListItemRef,
   skillsIntroduceWrapperRef,
@@ -259,6 +261,11 @@ export function useSkillsScrollAnimation({
             preventOverlaps: true,
             onUpdate: ({ progress }) => {
               setSkillsProgress(Math.max(Math.min(progress, 0.6), 0.2));
+
+              gsap.set(spSkillsThumbRef.current, {
+                scale: 1 + progress / 3,
+              });
+
               if (progress >= 1) {
                 setSceneProgress(sceneNumber);
                 setSkillsProgress(0.3);

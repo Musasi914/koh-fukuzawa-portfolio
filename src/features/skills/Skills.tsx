@@ -14,6 +14,7 @@ import { SkillsHeader } from "./components/SkillsHeader";
 import { SkillsList } from "./components/SkillsList";
 import { SkillsDescriptionCard } from "./components/SkillsDescriptionCard";
 import { useSkillsScrollAnimation } from "./hooks/useSkillsScrollAnimation";
+import Image from "next/image";
 
 function Skills({ sceneNumber }: { sceneNumber: number }) {
   // ===== Zustand Store =====
@@ -32,6 +33,7 @@ function Skills({ sceneNumber }: { sceneNumber: number }) {
   const hgroupRef = useRef<HTMLDivElement>(null);
   const skillsIntroduceWrapperRef = useRef<HTMLDivElement>(null);
   const spSkillsRef = useRef<HTMLDivElement>(null);
+  const spSkillsThumbRef = useRef<HTMLImageElement>(null);
 
   // ===== Refs: タイトル =====
   const skillsTitleRef = useRef<HTMLHeadingElement>(null);
@@ -80,6 +82,7 @@ function Skills({ sceneNumber }: { sceneNumber: number }) {
     cleanupTitleAnimation,
     skillsRef,
     spSkillsRef,
+    spSkillsThumbRef,
     skillsListRef,
     skillsListItemRef,
     skillsIntroduceWrapperRef,
@@ -103,10 +106,19 @@ function Skills({ sceneNumber }: { sceneNumber: number }) {
       {/* SP版のスペーサー */}
       <div
         ref={spSkillsRef}
-        className="h-[200vh] md:hidden grid content-between"
+        className="relative h-screen md:hidden grid content-between"
       >
-        <LinearBlock className="rotate-180"></LinearBlock>
-        <LinearBlock />
+        <LinearBlock className="relative z-10 top-0 w-full rotate-180"></LinearBlock>
+        <div className="absolute z-0 top-0 w-full h-screen grid place-items-center contain-paint">
+          <Image
+            ref={spSkillsThumbRef}
+            src="/skills/sp/skill-thumb.webp"
+            alt=""
+            fill
+            objectFit="cover"
+          />
+        </div>
+        <LinearBlock className="relative z-10 bottom-0 w-full" />
       </div>
 
       {/* スキル紹介セクション */}

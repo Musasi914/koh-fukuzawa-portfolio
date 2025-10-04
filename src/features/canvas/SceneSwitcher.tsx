@@ -34,16 +34,16 @@ export default function SceneSwitcher() {
 
   const heroFrames = sceneProgress < 1 ? Infinity : 0;
   const aboutFrames = sceneProgress > 0.2 && sceneProgress < 1.9 ? Infinity : 0;
-  const skillsFrames = sceneProgress > 1.3 && sceneProgress < 3 ? Infinity : 0;
+  const skillsFrames =
+    !isMobile && sceneProgress > 1.3 && sceneProgress < 3 ? Infinity : 0;
   const demosFrames =
     !isMobile && sceneProgress > 2 && sceneProgress < 3.5 ? Infinity : 0;
   const contactFrames = sceneProgress > 3.1 && sceneProgress < 5 ? Infinity : 0;
 
   // 各シーンの読み込みタイミング（整数値で切り替わる想定）
   // Skills(10個のGLB+11個のテクスチャ)とDemos(7つの動画)が特に重い
-  const shouldLoadAbout = true;
-  const shouldLoadSkills = isMobile ? sceneProgress >= 1 : true;
-  const shouldLoadDemos = sceneProgress >= 2; // Skillsの後
+  const shouldLoadSkills = !isMobile;
+  const shouldLoadDemos = !isMobile && sceneProgress >= 2; // Skillsの後
   const shouldLoadContact = sceneProgress >= 3; // Demosの後
 
   return (
@@ -61,11 +61,7 @@ export default function SceneSwitcher() {
           stencilBuffer={false}
         >
           <Suspense fallback={<color attach="background" args={["#1e0c04"]} />}>
-            {shouldLoadAbout ? (
-              <MemorizedAboutScene isActive={aboutFrames > 0} />
-            ) : (
-              <color attach="background" args={["#1e0c04"]} />
-            )}
+            <MemorizedAboutScene isActive={aboutFrames > 0} />
           </Suspense>
         </RenderTexture>
         <RenderTexture attach="uTex2" frames={skillsFrames}>

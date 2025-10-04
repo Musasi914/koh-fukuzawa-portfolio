@@ -5,7 +5,7 @@
 // パーティクル数
 export const POINT_COUNT = {
   DESKTOP: 800,
-  MOBILE: 200,
+  MOBILE: 400,
 };
 
 /**
