@@ -9,6 +9,7 @@ import { calculateAnimationProgress } from "@/utils/manageProgress";
 import gsap from "gsap";
 import { ExternalLinkIcon } from "@/components/ExternalLinkIcon";
 import { LinearBlock } from "@/components/LinearBlock";
+import { useLenis } from "@/lib/LenisProvider";
 
 export default function Contact({ sceneNumber }: { sceneNumber: number }) {
   const contactRef = useRef<HTMLDivElement>(null!);
@@ -21,6 +22,7 @@ export default function Contact({ sceneNumber }: { sceneNumber: number }) {
   const toTopCountDown = useRef({ value: 0 });
   const toTopBgRef = useRef<HTMLDivElement>(null!);
   const canToTopCountDown = useRef(false);
+  const lenisRef = useLenis();
 
   useGSAP(() => {
     const mm = gsap.matchMedia();
@@ -106,6 +108,7 @@ export default function Contact({ sceneNumber }: { sceneNumber: number }) {
           ScrollTrigger.observe({
             target: contactRef.current,
             onUp: () => {
+              if (!canToTopCountDown.current) return;
               toTopCountDown.current.value = 0;
               gsap.to(toTopBgRef.current, {
                 scaleX: 0,
@@ -123,13 +126,14 @@ export default function Contact({ sceneNumber }: { sceneNumber: number }) {
                 duration: 0.5,
                 onComplete: () => {
                   if (toTopCountDown.current.value >= 100) {
+                    canToTopCountDown.current = false;
+                    lenisRef.current?.lenis?.stop();
                     toPageTopButton?.click();
                     toTopCountDown.current.value = 0;
                     gsap.to(toTopBgRef.current, {
                       scaleX: 0,
                       delay: 0.5,
                     });
-                    canToTopCountDown.current = false;
                   }
                 },
               });
