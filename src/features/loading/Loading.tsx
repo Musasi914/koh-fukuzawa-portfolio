@@ -12,7 +12,6 @@ export default function Loading() {
   const setIsPageLoading = useStore((state) => state.setIsPageLoading);
   const loadingRef = useRef<HTMLDivElement>(null);
   const { loaded } = useProgress();
-  console.log(loaded);
   const [isWindowLoaded, setIsWindowLoaded] = useState(false);
 
   // ローディングバー
