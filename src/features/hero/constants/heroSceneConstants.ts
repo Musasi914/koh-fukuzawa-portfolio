@@ -3,7 +3,10 @@
  */
 
 // パーティクル数
-export const POINT_COUNT = 800;
+export const POINT_COUNT = {
+  DESKTOP: 800,
+  MOBILE: 200,
+};
 
 /**
  * カメラアニメーションの進行度定数

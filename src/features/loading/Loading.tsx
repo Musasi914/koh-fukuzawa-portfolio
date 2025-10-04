@@ -12,6 +12,7 @@ export default function Loading() {
   const setIsPageLoading = useStore((state) => state.setIsPageLoading);
   const loadingRef = useRef<HTMLDivElement>(null);
   const { loaded } = useProgress();
+  console.log(loaded);
   const [isWindowLoaded, setIsWindowLoaded] = useState(false);
 
   // ローディングバー
@@ -23,7 +24,7 @@ export default function Loading() {
   // PC/Tablet (>= 768px): 34リソース（全リソース）
   const ACTUAL_TOTAL = useMemo(() => {
     if (typeof window === "undefined") return 35;
-    return window.innerWidth < 768 ? 17 : 35;
+    return window.innerWidth < 768 ? 5 : 35;
   }, []);
 
   // 実際のリソース数に基づく固定値での計算

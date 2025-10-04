@@ -27,6 +27,7 @@ const PointMaterial = extend(pointMaterial);
 
 export default function HeroScene({ isActive }: { isActive: boolean }) {
   const { viewport, size } = useThree();
+  const isMobile = useStore((state) => state.isMobile);
   const squareSize = useMemo(
     () => Math.min(viewport.width, viewport.height),
     [viewport]
@@ -39,8 +40,12 @@ export default function HeroScene({ isActive }: { isActive: boolean }) {
   const heroProgress = useStore((state) => state.heroProgress);
 
   const pointGeometry = useMemo(
-    () => createPointGeometry(POINT_COUNT, squareSize),
-    [squareSize]
+    () =>
+      createPointGeometry(
+        isMobile ? POINT_COUNT.MOBILE : POINT_COUNT.DESKTOP,
+        squareSize
+      ),
+    [squareSize, isMobile]
   );
 
   useFrame((state, delta) => {

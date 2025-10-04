@@ -18,6 +18,10 @@ type State = {
   isPageLoading: boolean;
   setIsPageLoading: (isPageLoading: boolean) => void;
 
+  // デバイス設定
+  isMobile: boolean;
+  setIsMobile: (isMobile: boolean) => void;
+
   // シーン切り替え用
   sceneProgress: number;
   setSceneProgress: (sceneProgress: number) => void;
@@ -52,6 +56,10 @@ export const useStore = create<State>()((set) => ({
   // ページローディング用
   isPageLoading: true,
   setIsPageLoading: (isPageLoading: boolean) => set({ isPageLoading }),
+
+  // デバイス設定
+  isMobile: true,
+  setIsMobile: (isMobile: boolean) => set({ isMobile }),
 
   // シーン切り替え用
   sceneProgress: 0,

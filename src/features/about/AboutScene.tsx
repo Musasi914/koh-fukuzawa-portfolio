@@ -17,7 +17,10 @@ import { useStore } from "@/store/store";
 gsap.registerPlugin(ScrollTrigger);
 
 // パフォーマンス定数
-const POINT_COUNT = 200;
+const POINT_COUNT_CONFIGS = {
+  DESKTOP: 200,
+  MOBILE: 100,
+};
 const TUBE_SEGMENTS = 130;
 const TUBE_RADIUS = 0.65;
 const TUBE_RADIAL_SEGMENTS = 16;
@@ -26,6 +29,10 @@ const CAMERA_LOOK_AHEAD = 0.02;
 export default function AboutScene({ isActive }: { isActive: boolean }) {
   const aboutProgress = useStore((state) => state.aboutProgress);
   const cameraRef = useRef<THREEPerspectiveCamera>(null!);
+  const isMobile = useStore((state) => state.isMobile);
+  const POINT_COUNT = isMobile
+    ? POINT_COUNT_CONFIGS.MOBILE
+    : POINT_COUNT_CONFIGS.DESKTOP;
 
   // tube内にpoint散りばめ
   const pointPositions = useMemo(() => {
@@ -154,11 +161,11 @@ export default function AboutScene({ isActive }: { isActive: boolean }) {
     if (!isActive) return;
     updateCamera(cameraRef.current, aboutProgress, state);
 
+    if (isMobile) return;
     sphereRef.current.rotation.x += delta * 0.3;
     sphereRef.current.rotation.y += delta * 0.3;
     boxRef.current.rotation.x += delta * 0.3;
     boxRef.current.rotation.y += delta * 0.3;
-    // coneRef.current.rotation.x += delta * 0.3;
     coneRef.current.rotation.y += delta * 0.3;
   });
 
