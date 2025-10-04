@@ -2,10 +2,10 @@
 
 import { Canvas } from "@react-three/fiber";
 import SceneSwitcher from "./SceneSwitcher";
-import { useEffect, useState } from "react";
+import { memo, useEffect, useState } from "react";
 import PostProcessing from "./PostProcessing";
 
-export default function PageCanvas() {
+function PageCanvas() {
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
@@ -21,10 +21,12 @@ export default function PageCanvas() {
       eventPrefix="client"
       eventSource={document.body}
       dpr={1}
-      className="touch-none overscroll-contain"
+      className="touch-none overscroll-contain select-none"
     >
       <PostProcessing />
       <SceneSwitcher />
     </Canvas>
   );
 }
+
+export default memo(PageCanvas);
