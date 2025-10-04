@@ -79,18 +79,30 @@ export default function HeaderMenu() {
           );
 
         // メニューボタンのテキストのアニメーション
+        const menuButtonTextSplit = SplitText.create(
+          menuButtonTextRef.current,
+          {
+            type: "chars",
+          }
+        );
+        const menuButtonCloseTextSplit = SplitText.create(
+          menuButtonCloseTextRef.current,
+          {
+            type: "chars",
+          }
+        );
         const menuButtonTextAnimation = gsap
-          .timeline({ paused: true, ease: "none" })
+          .timeline({ paused: true })
           .fromTo(
-            menuButtonTextRef.current,
+            menuButtonTextSplit.chars,
             { yPercent: 0 },
-            { yPercent: -100, duration: 0.3 },
+            { yPercent: -100, duration: 0.3, stagger: 0.02 },
             0
           )
           .fromTo(
-            menuButtonCloseTextRef.current,
+            menuButtonCloseTextSplit.chars,
             { yPercent: 100 },
-            { yPercent: 0, duration: 0.3 },
+            { yPercent: 0, duration: 0.3, stagger: 0.02 },
             0
           );
 
@@ -262,9 +274,8 @@ export default function HeaderMenu() {
           el.addEventListener("click", clickHandler);
         }
 
-        // pc メインメニュー項目のホバー時のアニメーション
-        // pc メインメニュー項目のホバー時のアニメーション
         if (!small) {
+          // pc メインメニュー項目のホバー時のアニメーション
           for (const [index] of MENU_ITEMS.entries()) {
             const text1 = getMap(mainMenuText1Ref).get(index);
             const text2 = getMap(mainMenuText2Ref).get(index);
@@ -280,7 +291,7 @@ export default function HeaderMenu() {
             });
           }
 
-          const onMouseEnter = (index: number) => {
+          const onMouseMainItemEnter = (index: number) => {
             const text1 = mainMenuText1SplitRef.current[index].chars;
             const text2 = mainMenuText2SplitRef.current[index].chars;
             gsap.to(text1, {
@@ -308,12 +319,16 @@ export default function HeaderMenu() {
           };
 
           for (const [index, el] of getMap(menuItemsRef)) {
-            el.addEventListener("mouseenter", () => onMouseEnter(index));
+            el.addEventListener("mouseenter", () =>
+              onMouseMainItemEnter(index)
+            );
           }
 
           return () => {
             for (const [index, el] of getMap(menuItemsRef)) {
-              el.removeEventListener("mouseenter", () => onMouseEnter(index));
+              el.removeEventListener("mouseenter", () =>
+                onMouseMainItemEnter(index)
+              );
             }
           };
         }

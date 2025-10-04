@@ -77,12 +77,10 @@ export default function Loading() {
         scaleX: loadingProgress / 100,
         duration: 0.2,
         ease: "none",
-        onComplete: () => {
-          if (loadingProgressRef.current) {
-            loadingProgressRef.current.textContent = loadingProgress.toString();
-          }
-        },
       });
+      if (loadingProgressRef.current) {
+        loadingProgressRef.current.textContent = loadingProgress.toString();
+      }
     }
   }, [loaded, loadingProgress, isWindowLoaded, isPageLoading]);
 

@@ -29,7 +29,7 @@ export function MenuButton({
         aria-label={isOpen ? "メニューを閉じる" : "メニューを開く"}
         aria-expanded={isOpen}
         aria-controls="mainMenu"
-        className="grid gap-8 md:gap-2 cursor-pointer pointer-events-auto font-bold transition-colors text-base-en hover:text-textgray duration-300"
+        className="grid gap-8 md:gap-2 cursor-pointer pointer-events-auto font-bold text-base-en"
       >
         <div
           aria-hidden="true"
