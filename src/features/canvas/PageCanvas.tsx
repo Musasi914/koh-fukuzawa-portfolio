@@ -22,7 +22,7 @@ function PageCanvas() {
     <Canvas
       eventPrefix="client"
       eventSource={document.body}
-      dpr={isMobile ? 0.8 : 1}
+      dpr={1}
       className="touch-none overscroll-contain select-none"
       gl={{ powerPreference: isMobile ? "low-power" : "high-performance" }}
     >
