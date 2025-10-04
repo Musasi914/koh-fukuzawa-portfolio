@@ -255,23 +255,16 @@ export function useSkillsScrollAnimation({
           // ----- スクロールトリガー（SP版） -----
           ScrollTrigger.create({
             trigger: spSkillsRef.current,
-            start: "top bottom",
+            start: "top top",
             end: "bottom top",
             fastScrollEnd: true,
             preventOverlaps: true,
             onUpdate: ({ progress }) => {
-              setSkillsProgress(Math.max(Math.min(progress, 0.6), 0.2));
-
               gsap.set(spSkillsThumbRef.current, {
                 scale: 1 + progress / 3,
               });
 
-              if (progress >= 1) {
-                setSceneProgress(sceneNumber);
-                setSkillsProgress(0.3);
-              } else {
-                setSceneProgress(sceneNumber);
-              }
+              setSceneProgress(1);
             },
           });
         }

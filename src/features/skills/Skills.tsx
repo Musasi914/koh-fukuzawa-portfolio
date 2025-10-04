@@ -109,13 +109,14 @@ function Skills({ sceneNumber }: { sceneNumber: number }) {
         className="relative h-screen md:hidden grid content-between"
       >
         <LinearBlock className="relative z-10 top-0 w-full rotate-180"></LinearBlock>
-        <div className="absolute z-0 top-0 w-full h-screen grid place-items-center contain-paint">
+        <div className="absolute z-0 top-0 w-full h-full grid place-items-center contain-paint">
           <Image
             ref={spSkillsThumbRef}
             src="/skills/sp/skill-thumb.webp"
             alt=""
-            fill
-            objectFit="cover"
+            width={768}
+            height={1000}
+            className="h-full block object-cover"
           />
         </div>
         <LinearBlock className="relative z-10 bottom-0 w-full" />
