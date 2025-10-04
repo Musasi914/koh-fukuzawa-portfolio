@@ -151,7 +151,7 @@ export default function Contact({ sceneNumber }: { sceneNumber: number }) {
       className="relative"
       aria-labelledby="contact-title"
     >
-      <div ref={spContactRef} className="h-[300vh] md:h-[400vh]">
+      <div ref={spContactRef} className="h-[300vh] md:h-[500vh]">
         <LinearBlock className="rotate-180 md:hidden" />
       </div>
       <div id="contact" className="min-h-screen">
