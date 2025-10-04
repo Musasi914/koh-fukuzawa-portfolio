@@ -118,18 +118,19 @@ export default function Contact({ sceneNumber }: { sceneNumber: number }) {
             onDown: () => {
               if (!canToTopCountDown.current) return;
               toTopCountDown.current.value = Math.min(
-                toTopCountDown.current.value + 6,
+                toTopCountDown.current.value + 5,
                 100
               );
               gsap.to(toTopBgRef.current, {
                 scaleX: toTopCountDown.current.value / 100,
-                duration: 0.5,
+                duration: 0.3,
                 onComplete: () => {
                   if (toTopCountDown.current.value >= 100) {
                     canToTopCountDown.current = false;
                     lenisRef.current?.lenis?.stop();
                     toPageTopButton?.click();
                     toTopCountDown.current.value = 0;
+                    setContactProgress(0);
                     gsap.to(toTopBgRef.current, {
                       scaleX: 0,
                       delay: 0.5,

@@ -83,6 +83,8 @@ export default function ContactScene({ isActive }: { isActive: boolean }) {
   }
   const bgMaterialRef = useRef<ShaderMaterial>(null!);
 
+  console.log(contactProgress);
+
   useFrame((state) => {
     if (!isActive) return;
 
