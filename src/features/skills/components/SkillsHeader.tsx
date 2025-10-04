@@ -20,10 +20,10 @@ export function SkillsHeader({
     <header
       id="skills"
       ref={hgroupRef}
-      className="md:h-[500vh] grid md:block items-center relative mt:contain-paint mask-feed-to-right bg-background md:bg-transparent pt-120 pb-40 md:p-0 text-shadow-lg"
+      className="md:h-[500vh] grid md:block items-center relative mt:contain-paint mask-feed-to-right bg-background md:bg-transparent pt-120 pb-40 md:p-0"
     >
       <div className="relative md:sticky top-0 md:h-screen wrapper grid content-center py-8 justify-center">
-        <hgroup className="relative flex flex-col-reverse gap-8 md:block text-shadow-accent-dard text-shadow-md">
+        <hgroup className="relative flex flex-col-reverse gap-8 md:block text-shadow-sm">
           <h2
             ref={skillsSubTitleRef}
             className="absolute bottom-[min(35%,10rem)] right-0 font-bold text-2xl md:text-4xl flex items-center gap-4"

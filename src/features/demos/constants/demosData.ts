@@ -67,7 +67,7 @@ export const DEMOS_DATA: DemoItem[] = [
   },
   {
     id: 6,
-    title: "GSAP、Three.jsを用いた初のサイト模写",
+    title: "GSAP、Three.jsを用いた商品紹介デモサイト",
     description:
       "3Dのモデルとスクロールアニメーションを用いた商品紹介デモサイト",
     technologies: "HTML, CSS, TS, GSAP, Three.js",

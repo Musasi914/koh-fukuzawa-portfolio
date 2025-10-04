@@ -75,7 +75,6 @@ function Demos({ sceneNumber }: { sceneNumber: number }) {
     demosDescriptionWrapperRef,
     demosDescriptionRef,
     currentDescriptionNumber,
-    scrollTimeoutRef,
   });
 
   return (

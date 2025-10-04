@@ -26,7 +26,6 @@ type UseDemosScrollAnimationProps = {
   demosDescriptionWrapperRef: RefObject<HTMLDivElement | null>;
   demosDescriptionRef: RefObject<Map<number, HTMLElement> | null>;
   currentDescriptionNumber: RefObject<number>;
-  scrollTimeoutRef: RefObject<NodeJS.Timeout | null>;
 };
 
 /**
@@ -47,7 +46,6 @@ export function useDemosScrollAnimation({
   demosDescriptionWrapperRef,
   demosDescriptionRef,
   currentDescriptionNumber,
-  scrollTimeoutRef,
 }: UseDemosScrollAnimationProps) {
   const temp = useRef(0); // sceneProgressの前回値
 
@@ -72,24 +70,10 @@ export function useDemosScrollAnimation({
 
             for (const [index, el] of getMap(demosDescriptionRef)) {
               if (index === currentDescription) {
-                gsap.to(el, { opacity: 0.3, zIndex: 1, pointerEvents: "auto" });
+                gsap.to(el, { opacity: 1, zIndex: 1, pointerEvents: "auto" });
               } else {
                 gsap.to(el, { opacity: 0, zIndex: -1, pointerEvents: "none" });
               }
-            }
-          };
-
-          // スクロール完了時の説明文表示
-          const descriptionShowPerfect = () => {
-            const targetElement = getMap(demosDescriptionRef).get(
-              currentDescriptionNumber.current
-            );
-            if (targetElement) {
-              gsap.to(targetElement, {
-                opacity: 1,
-                zIndex: 1,
-                pointerEvents: "auto",
-              });
             }
           };
 
@@ -136,15 +120,6 @@ export function useDemosScrollAnimation({
                   (threshold) => progress < threshold.max
                 )?.index ?? 6;
               descriptionShow(currentDescriptionIndex);
-
-              // スクロール完了時の処理
-              if (scrollTimeoutRef.current) {
-                clearTimeout(scrollTimeoutRef.current);
-              }
-
-              scrollTimeoutRef.current = setTimeout(() => {
-                descriptionShowPerfect();
-              }, 200);
 
               // 説明文全体の透明度
               const demosDescriptionOpacityProgress = calculateFadeProgress(
