@@ -55,7 +55,7 @@ export function SkillsList({
             aria-label={`${skillItem.itemName}の紹介を見る`}
           >
             {skillItem.itemName}
-            <span className="absolute bottom-0 left-0 bg-current w-full h-[2px] inline-block scale-x-0 group-hover/skills-list-item:scale-x-100 origin-right group-hover/skills-list-item:origin-left transition-transform duration-300"></span>
+            <span className="absolute bottom-0 left-0 bg-current w-full h-[2px] inline-block scale-x-0 group-hover/skills-list-item:scale-x-100 origin-right group-hover/skills-list-item:origin-left transition-transform duration-400"></span>
           </button>
         </li>
       ))}

@@ -286,7 +286,7 @@ export default function HeaderMenu() {
             gsap.to(text1, {
               yPercent: -100,
               opacity: 0,
-              duration: 0.4,
+              duration: 0.35,
               stagger: 0.03,
               onComplete: () => {
                 gsap.set(text1, {
@@ -297,7 +297,7 @@ export default function HeaderMenu() {
             });
             gsap.to(text2, {
               yPercent: 0,
-              duration: 0.4,
+              duration: 0.35,
               stagger: 0.03,
               onComplete: () => {
                 gsap.set(text2, {
