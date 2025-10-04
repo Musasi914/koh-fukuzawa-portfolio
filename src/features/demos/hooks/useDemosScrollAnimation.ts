@@ -26,6 +26,7 @@ type UseDemosScrollAnimationProps = {
   demosDescriptionWrapperRef: RefObject<HTMLDivElement | null>;
   demosDescriptionRef: RefObject<Map<number, HTMLElement> | null>;
   currentDescriptionNumber: RefObject<number>;
+  isScrollStop: RefObject<boolean>;
 };
 
 /**
@@ -46,6 +47,7 @@ export function useDemosScrollAnimation({
   demosDescriptionWrapperRef,
   demosDescriptionRef,
   currentDescriptionNumber,
+  isScrollStop,
 }: UseDemosScrollAnimationProps) {
   const temp = useRef(0); // sceneProgressの前回値
 
@@ -66,16 +68,50 @@ export function useDemosScrollAnimation({
           // ----- イベントハンドラー（PC版） -----
           // スクロール中の説明文表示
           const descriptionShow = (currentDescription: number) => {
+            if (isScrollStop.current) return;
             currentDescriptionNumber.current = currentDescription;
 
             for (const [index, el] of getMap(demosDescriptionRef)) {
               if (index === currentDescription) {
-                gsap.to(el, { opacity: 1, zIndex: 1, pointerEvents: "auto" });
+                gsap.to(el, { opacity: 0.2, zIndex: 1, pointerEvents: "auto" });
               } else {
                 gsap.to(el, { opacity: 0, zIndex: -1, pointerEvents: "none" });
               }
             }
           };
+
+          const descriptionShowPerfect = () => {
+            const targetElement = getMap(demosDescriptionRef).get(
+              currentDescriptionNumber.current
+            );
+            if (targetElement) {
+              gsap.to(targetElement, {
+                opacity: 1,
+                zIndex: 1,
+                pointerEvents: "auto",
+                overwrite: "auto",
+              });
+            }
+          };
+
+          // スクロール完了時の説明文表示
+          ScrollTrigger.observe({
+            target: demosDescriptionWrapperRef.current,
+            onStop: () => {
+              gsap.delayedCall(0.2, () => {
+                isScrollStop.current = true;
+              });
+              gsap.delayedCall(0.5, () => {
+                descriptionShowPerfect();
+              });
+            },
+            onUp: () => {
+              isScrollStop.current = false;
+            },
+            onDown: () => {
+              isScrollStop.current = false;
+            },
+          });
 
           // マウス移動ハンドラー
           const handleMouseMove = (e: MouseEvent) => {

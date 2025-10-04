@@ -68,7 +68,7 @@ export default function DemoItem({
           <GitHubIcon />
           <span className="sr-only">{data.title}の</span>
           GitHub
-          <span className="absolute left-full aspect-square w-12 md:w-4 -translate-y-1/12 md:opacity-0 group-hover/git-link:opacity-100 transition-all duration-500">
+          <span className="absolute left-full aspect-square w-12 md:w-4 -translate-y-1/12 md:translate-y-0 group-hover/git-link:-translate-y-1/12 md:opacity-0 group-hover/git-link:opacity-100 transition-all duration-500">
             <ExternalLinkIcon />
           </span>
           <span className="absolute bottom-0 left-0 scale-x-100 group-hover/git-link:scale-x-0 w-full h-[1px] bg-current transition-transform duration-0 group-hover/git-link:duration-300 origin-right"></span>
