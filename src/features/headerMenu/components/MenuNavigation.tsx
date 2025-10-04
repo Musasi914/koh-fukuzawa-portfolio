@@ -34,9 +34,9 @@ export const MenuNavigation = memo(
         <h2 className="sr-only" id="mainMenuTitle">
           メニュー
         </h2>
-        <div className="py-48 md:py-8 grid items-end justify-between grid-flow-col gap-8 md:gap-0 contain-paint">
+        <div className="py-48 [@media(min-aspect-ratio:1/1)_and_(width<48rem)]:py-12 md:py-8 grid items-end justify-between grid-flow-col gap-8 md:gap-0 contain-paint">
           {/* メインメニュー項目 */}
-          <ul className="font-serif text-8xl-en-uppercase [@media(min-aspect-ratio:4/3)_and_(min-width:48rem)]:text-[11vh] [@media(min-aspect-ratio:8/3)_and_(min-width:48rem)]:text-[8vh] [@media(min-aspect-ratio:1/1)_and_(width<48rem)]:text-[8vh] leading-none uppercase row-span-full space-y-[4vh] md:space-y-[2vh]">
+          <ul className="font-serif text-8xl-en-uppercase text-shadow-md [@media(min-aspect-ratio:4/3)_and_(min-width:48rem)]:text-[11vh] [@media(min-aspect-ratio:8/3)_and_(min-width:48rem)]:text-[8vh] [@media(min-aspect-ratio:1/1)_and_(width<48rem)]:text-[8vh] leading-none uppercase row-span-full space-y-[4vh] md:space-y-[2vh]">
             {MENU_ITEMS.map((item, index) => (
               <li
                 className="[clip-path:polygon(0_0,100%_0,100%_100%,0_100%)] p-[2px]"
@@ -77,7 +77,7 @@ export const MenuNavigation = memo(
           </ul>
 
           {/* サブメニュー項目 */}
-          <ul className="text-2xl-en space-y-[2vh] md:space-y-0">
+          <ul className="text-2xl-en space-y-[2vh] md:space-y-0 [@media(min-aspect-ratio:4/3)_and_(min-width:48rem)]:text-[4vh] [@media(min-aspect-ratio:8/3)_and_(min-width:48rem)]:text-[3vh] [@media(min-aspect-ratio:1/1)_and_(width<48rem)]:text-[3vh]">
             {MENU_SUB_ITEMS.map((item, index) => (
               <li
                 className="[clip-path:polygon(0_0,100%_0,100%_100%,0_100%)] p-[2px]"
@@ -90,7 +90,9 @@ export const MenuNavigation = memo(
                   rel="noopener"
                   className="relative flex items-center gap-2 w-fit group/sub-menu-item pt-4 md:py-2"
                 >
-                  <span className="w-16 h-16 md:w-8 md:h-8">{item.icon}</span>
+                  <span className="aspect-square w-16 md:w-8 [@media(min-aspect-ratio:1/1)_and_(width<48rem)]:w-8">
+                    {item.icon}
+                  </span>
                   {item.label}
                   <span className="hidden md:inline w-6 opacity-0 translate-y-1 group-hover/sub-menu-item:translate-y-0 group-hover/sub-menu-item:opacity-100 transition-all duration-300">
                     <ExternalLinkIcon />
