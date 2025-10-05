@@ -59,10 +59,13 @@ export default function ContactForm() {
           >
             <label className="flex flex-col">
               <span
-                className="ml-2 text-sub md:text-foreground"
+                className="md:w-1/3 md:min-w-[7.5rem] md:max-w-[10rem] mx-2 text-sub md:text-foreground flex justify-between items-center"
                 id="name-label"
               >
-                お名前<span className="text-accent">（必須）</span>
+                お名前
+                <span className="bg-accent-dark rounded-xs px-4 py-2 md:py-1 text-xs md:text-[0.6rem] grid place-items-center mb-2 md:mb-1">
+                  必須
+                </span>
               </span>
               <input
                 onBlur={handleBlur}
@@ -102,10 +105,13 @@ export default function ContactForm() {
           >
             <label className="flex flex-col">
               <span
-                className="ml-2 text-sub md:text-foreground"
+                className="mx-2 text-sub md:text-foreground flex justify-between md:justify-start items-center [gap:clamp(0.6rem,-0.5429rem+2.381vw,1.6rem)]"
                 id="email-label"
               >
-                メールアドレス<span className="text-accent">（必須）</span>
+                メールアドレス
+                <span className="bg-accent-dark rounded-xs px-4 py-2 md:py-1 text-xs md:text-[0.6rem] grid place-items-center mb-2 md:mb-1">
+                  必須
+                </span>
               </span>
               <input
                 onBlur={handleBlur}
@@ -139,10 +145,13 @@ export default function ContactForm() {
           <div className={`col-span-full ${state.success ? "opacity-50" : ""}`}>
             <label className="flex flex-col">
               <span
-                className="ml-2 text-sub md:text-foreground"
+                className="md:w-1/6 md:min-w-[7.5rem] md:max-w-[10rem] mx-2 text-sub md:text-foreground flex justify-between items-center"
                 id="message-label"
               >
-                メッセージ<span className="text-accent">（必須）</span>
+                メッセージ
+                <span className="bg-accent-dark rounded-xs px-4 py-2 md:py-1 text-xs md:text-[0.6rem] grid place-items-center mb-2 md:mb-1">
+                  必須
+                </span>
               </span>
               <textarea
                 autoComplete="message"
@@ -172,7 +181,7 @@ export default function ContactForm() {
               </span>
             </label>
           </div>
-          <div className="col-span-full mt-4 md:mt-2">
+          <div className="col-span-full md:col-span-6 md:col-start-4 mt-4 md:mt-2">
             <button
               type="submit"
               className="text-white hover:text-sub bg-[#c74e16] hover:bg-accent-dark transition-colors px-8 py-12 md:py-4 w-full rounded-lg cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
