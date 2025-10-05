@@ -198,8 +198,8 @@ export default function Contact({ sceneNumber }: { sceneNumber: number }) {
                   <span className="absolute bottom-0 left-0 bg-current w-full h-[1px] inline-block scale-x-100 group-hover/google-form:scale-x-0 transition-transform duration-0 group-hover/google-form:duration-300 origin-right"></span>
                   <span className="absolute bottom-0 left-0 bg-current w-full h-[1px] inline-block scale-x-0 group-hover/google-form:scale-x-100 transition-transform duration-0 group-hover/google-form:duration-300 group-hover/google-form:delay-300 origin-left"></span>
                 </a>
-                からご連絡いただけますと
-                <span className="inline-block">幸いです。</span>
+                からご連絡いただけますと幸い
+                <span className="inline-block">です。</span>
                 <br />
                 いただいた情報はお問い合わせへの対応のみに利用し、第三者に提供することは
                 <span className="inline-block">ありません。</span>

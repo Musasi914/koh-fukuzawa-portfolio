@@ -57,12 +57,9 @@ export function Hero2Section({
                 index * 4 + 1
               } self-end flex-1 basis-[12rem]`}
             >
-              <h3 className="text-2xl-jp-serif lg:text-4xl font-serif text-center">
+              <h3 className="text-2xl-jp-serif lg:text-4xl font-serif text-center flex flex-col">
                 {item.title.map((line, i) => (
-                  <span key={i}>
-                    {line}
-                    {i < item.title.length - 1 && <br />}
-                  </span>
+                  <span key={i}>{line}</span>
                 ))}
               </h3>
               <p className="flex flex-col w-fit mx-auto text-center text-textgray md:text-xs lg:text-base mt-12 md:mt-4 leading-snug">
