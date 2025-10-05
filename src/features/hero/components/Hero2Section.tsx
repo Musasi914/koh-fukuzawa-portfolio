@@ -34,11 +34,6 @@ export function Hero2Section({
             <br />
             引き込ませるWeb制作
           </h3>
-          <p className="text-textgray mt-12 md:sr-only leading-snug">
-            思わず見に来た人が
-            <br />
-            見惚れるようなWebサイト
-          </p>
         </section>
         <section
           ref={hero2_2Ref}
@@ -49,9 +44,6 @@ export function Hero2Section({
             <br />
             AIでは作れない体験
           </h3>
-          <p className="text-textgray mt-12 md:sr-only leading-snug">
-            高度な技術と複雑な表現
-          </p>
         </section>
         <hr className="md:hidden basis-full flex-1 bg-accent text-accent" />
         <div
@@ -73,7 +65,7 @@ export function Hero2Section({
                   </span>
                 ))}
               </h3>
-              <p className="flex flex-col w-fit mx-auto text-center text-textgray lg:text-base mt-12 md:mt-4 leading-snug">
+              <p className="flex flex-col w-fit mx-auto text-center text-textgray md:text-xs lg:text-base mt-12 md:mt-4 leading-snug">
                 {item.text.map((text, index) => (
                   <span key={index}>{text}</span>
                 ))}

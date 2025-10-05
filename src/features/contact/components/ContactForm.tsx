@@ -63,7 +63,7 @@ export default function ContactForm() {
                 id="name-label"
               >
                 お名前
-                <span className="bg-accent-dark rounded-xs px-4 py-2 md:py-1 text-xs md:text-[0.6rem] grid place-items-center mb-2 md:mb-1">
+                <span className="bg-accent-dark rounded-sm px-4 py-2 md:py-1 text-xs md:text-[0.6rem] grid place-items-center mb-2 md:mb-1">
                   必須
                 </span>
               </span>
@@ -109,7 +109,7 @@ export default function ContactForm() {
                 id="email-label"
               >
                 メールアドレス
-                <span className="bg-accent-dark rounded-xs px-4 py-2 md:py-1 text-xs md:text-[0.6rem] grid place-items-center mb-2 md:mb-1">
+                <span className="bg-accent-dark rounded-sm px-4 py-2 md:py-1 text-xs md:text-[0.6rem] grid place-items-center mb-2 md:mb-1">
                   必須
                 </span>
               </span>
@@ -149,7 +149,7 @@ export default function ContactForm() {
                 id="message-label"
               >
                 メッセージ
-                <span className="bg-accent-dark rounded-xs px-4 py-2 md:py-1 text-xs md:text-[0.6rem] grid place-items-center mb-2 md:mb-1">
+                <span className="bg-accent-dark rounded-sm px-4 py-2 md:py-1 text-xs md:text-[0.6rem] grid place-items-center mb-2 md:mb-1">
                   必須
                 </span>
               </span>

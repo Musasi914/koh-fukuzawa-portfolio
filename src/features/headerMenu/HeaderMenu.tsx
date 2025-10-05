@@ -325,6 +325,12 @@ export default function HeaderMenu() {
           }
 
           return () => {
+            menuButtonRef.current?.removeEventListener("click", onMenuClick);
+            navRef.current?.removeEventListener("keydown", onEscapeKeydown);
+            for (const [index] of MENU_ITEMS.entries()) {
+              mainMenuText1SplitRef.current[index]?.revert();
+              mainMenuText2SplitRef.current[index]?.revert();
+            }
             for (const [index, el] of getMap(menuItemsRef)) {
               el.removeEventListener("mouseenter", () =>
                 onMouseMainItemEnter(index)

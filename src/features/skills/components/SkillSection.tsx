@@ -39,7 +39,7 @@ export default function SkillSection({
             {data.subtitle}
           </p>
         </hgroup>
-        <p className="basis-full md:basis-auto flex flex-col gap-4 mt-12 md:my-4 leading-normal text-sub md:text-foreground">
+        <p className="basis-full md:basis-auto flex flex-col gap-8 md:gap-4 mt-12 md:my-4 text-sub md:text-foreground">
           {data.description.map((text, index) => (
             <span key={index}>{text}</span>
           ))}

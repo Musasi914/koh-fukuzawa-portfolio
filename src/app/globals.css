@@ -50,7 +50,7 @@
     font-family: var(--font-roboto), var(--font-noto-sans-jp), sans-serif;
     font-size: var(--text-base);
     font-weight: 500;
-    line-height: 1.5;
+    line-height: 1.6;
   }
 
   ::selection {

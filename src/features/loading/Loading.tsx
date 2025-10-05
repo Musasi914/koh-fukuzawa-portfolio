@@ -89,6 +89,7 @@ export default function Loading() {
     if (!isPageLoading && loadingRef.current) {
       document.body.style.overflow = "unset";
       lenisRef.current?.lenis?.start();
+      loadingRef.current.style.display = "none";
     }
   }, [isPageLoading]);
 

@@ -34,7 +34,7 @@ export function HeroFirst({
         >
           <span
             ref={createRefCallback(pageLoadingAnimationRefs, 0)}
-            className="block font-serif text-base-en md:text-4xl-en leading-none text-center"
+            className="font-serif text-base-en md:text-4xl-en leading-none text-center"
           >
             Welcome to my
           </span>
