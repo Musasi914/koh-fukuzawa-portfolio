@@ -50,6 +50,9 @@
     font-family: var(--font-roboto), var(--font-noto-sans-jp), sans-serif;
     font-size: var(--text-base);
     font-weight: 500;
+    @media (width < 48rem /* 768px */) {
+      font-weight: 400;
+    }
     line-height: 1.6;
   }
 

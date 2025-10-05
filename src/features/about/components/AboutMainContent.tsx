@@ -32,8 +32,8 @@ export function AboutMainContent({
         <span className="inline-block">楽しみです。</span>
       </p>
       <p ref={mainText3Ref} className="mask-left-to-right">
-        AIは既存の情報収集・分析には強みがありますが、高度なコード生成はまだ難しいと感じています。だからこそ、自らその水準に到達し、創造的で価値あるWeb体験を提供できるエンジニアを目指しています。このポートフォリオは、その歩みの
-        <span className="inline-block">一端です。</span>
+        AIは既存の情報収集・分析には強みがありますが、高度なコード生成はまだ難しいと感じています。だからこそ、自らその水準に到達し、創造的で価値あるWeb体験を提供できるエンジニアを目指しています。このポートフォリオは、その歩みの一端
+        <span className="inline-block">です。</span>
       </p>
     </div>
   );
