@@ -172,15 +172,12 @@ export default function Contact({ sceneNumber }: { sceneNumber: number }) {
             </hgroup>
             <div className="mt-40 md:mt-8 space-y-12 md:space-y-4 text-sub md:text-foreground md:text-center">
               <p>
-                Webサイト制作・改善のご依頼やご相談は、下記フォームよりお気軽に
-                <span className="inline-block">ご連絡ください。</span>
+                Webサイト制作・改善のご依頼やご相談は、下記フォームよりお気軽にご連絡ください。
                 <br />
-                ご依頼いただいた場合は、詳細を伺うための簡単な質問フォームを
-                <span className="inline-block">お送りいたします。</span>
+                ご依頼いただいた場合は、詳細を伺うための簡単な質問フォームをお送りいたします。
               </p>
               <p>
-                当サイトの改善案を教えてくれる先生や、学習仲間を探している方でも
-                <span className="inline-block">お気軽にどうぞ！</span>
+                当サイトの改善案を教えてくれる先生や、学習仲間を探している方でもお気軽にどうぞ！
               </p>
               <p>
                 万が一下記フォームから送信できない場合は、
@@ -198,11 +195,9 @@ export default function Contact({ sceneNumber }: { sceneNumber: number }) {
                   <span className="absolute bottom-0 left-0 bg-current w-full h-[1px] inline-block scale-x-100 group-hover/google-form:scale-x-0 transition-transform duration-0 group-hover/google-form:duration-300 origin-right"></span>
                   <span className="absolute bottom-0 left-0 bg-current w-full h-[1px] inline-block scale-x-0 group-hover/google-form:scale-x-100 transition-transform duration-0 group-hover/google-form:duration-300 group-hover/google-form:delay-300 origin-left"></span>
                 </a>
-                からご連絡いただけますと幸い
-                <span className="inline-block">です。</span>
+                からご連絡いただけますと幸いです。
                 <br />
-                いただいた情報はお問い合わせへの対応のみに利用し、第三者に提供することは
-                <span className="inline-block">ありません。</span>
+                いただいた情報はお問い合わせへの対応のみに利用し、第三者に提供することはありません。
               </p>
               <p>是非一緒に素敵なサイトをつくりましょう!</p>
             </div>

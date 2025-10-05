@@ -37,16 +37,13 @@ export function AboutSections({
           </h3>
           <p className="mt-12 md:mt-4 text-sub md:text-foreground flex flex-col gap-8 md:gap-0">
             <span>
-              Web制作会社でSEO最適化やパフォーマンス改善、WordPressサイトの高速化を
-              <span className="inline-block">実現。</span>
+              Web制作会社でSEO最適化やパフォーマンス改善、WordPressサイトの高速化を実現。
             </span>
             <span>
-              制作部署ではないながらハングリーに仕事をもらい、デザイナーと連携してLPを多数
-              <span className="inline-block">コーディング。</span>
+              制作部署ではないながらハングリーに仕事をもらい、デザイナーと連携してLPを多数コーディング。
             </span>
             <span>
-              常に最適な実装を意識し、レスポンシブデザインやアクセシビリティ、クロスブラウザ対応を
-              <span className="inline-block">実践。</span>
+              常に最適な実装を意識し、レスポンシブデザインやアクセシビリティ、クロスブラウザ対応を実践。
             </span>
           </p>
         </div>
