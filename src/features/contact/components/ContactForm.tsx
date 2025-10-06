@@ -84,6 +84,7 @@ export default function ContactForm() {
                 className={`bg-foreground/20 rounded-lg p-12 md:px-6 md:py-4 ${
                   state.success ? "cursor-not-allowed" : ""
                 }`}
+                required
               />
               <span
                 id="name-error"
@@ -128,6 +129,7 @@ export default function ContactForm() {
                 className={`bg-foreground/20 rounded-lg p-12 md:px-6 md:py-4 ${
                   state.success ? "cursor-not-allowed" : ""
                 }`}
+                required
               />
               <span
                 id="email-error"
@@ -167,6 +169,7 @@ export default function ContactForm() {
                   state.success ? "cursor-not-allowed" : ""
                 }`}
                 onBlur={handleBlur}
+                required
               />
               <span
                 id="message-error"
