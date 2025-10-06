@@ -29,7 +29,7 @@ export function Hero1Section({
             className="absolute bottom-2 right-2 font-bold text-2xl md:text-4xl flex items-center gap-2"
             id="hero-title"
           >
-            <span className="inline-block w-8 h-1 bg-foreground"></span>
+            <span className="inline-block w-8 h-1 md:h-[2px] bg-foreground"></span>
             制作哲学
           </h2>
           <div

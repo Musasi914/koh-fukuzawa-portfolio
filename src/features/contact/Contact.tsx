@@ -163,7 +163,7 @@ export default function Contact({ sceneNumber }: { sceneNumber: number }) {
                 className="relative font-bold text-2xl md:text-4xl flex items-center gap-2"
                 id="contact-title"
               >
-                <span className="inline-block w-8 h-1 bg-foreground"></span>
+                <span className="inline-block w-8 h-1 md:h-[2px] bg-foreground"></span>
                 お問い合わせ
               </h2>
               <p className="text-8xl-en font-serif">

@@ -30,7 +30,7 @@ export function AboutHeader({
             className="absolute md:top-full right-0 font-bold text-2xl md:text-4xl flex items-center gap-2"
             id="about-title"
           >
-            <span className="inline-block w-8 h-1 bg-foreground"></span>
+            <span className="inline-block w-8 h-1 md:h-[2px] bg-foreground"></span>
             私について
           </h2>
           <div

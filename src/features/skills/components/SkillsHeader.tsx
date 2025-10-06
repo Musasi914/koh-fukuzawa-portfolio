@@ -29,7 +29,7 @@ export function SkillsHeader({
             className="absolute bottom-[min(35%,10rem)] right-0 font-bold text-2xl md:text-4xl flex items-center gap-4"
             id="skills-title"
           >
-            <span className="inline-block w-8 h-1 bg-foreground"></span>
+            <span className="inline-block w-8 h-1 md:h-[2px] bg-foreground"></span>
             スキル等紹介
           </h2>
           <div
