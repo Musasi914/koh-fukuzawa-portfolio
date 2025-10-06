@@ -212,7 +212,10 @@ export default function Contact({ sceneNumber }: { sceneNumber: number }) {
         className="hidden relative md:grid bg-background border-t border-foreground"
       >
         <button
-          onClick={() => toPageTopButton?.click()}
+          onClick={() => {
+            toPageTopButton?.click();
+            (document.activeElement as HTMLElement)?.blur();
+          }}
           className="relative z-10 py-20 h-full text-center text-2xl-en font-serif cursor-pointer leading-none"
         >
           Scroll or Click
