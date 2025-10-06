@@ -63,7 +63,7 @@ export default function ContactForm() {
                 id="name-label"
               >
                 お名前
-                <span className="bg-accent-dark rounded-sm px-4 py-2 md:py-1 text-xs md:text-[0.6rem] grid place-items-center mb-2 md:mb-1">
+                <span className="bg-accent-dark rounded-sm px-4 py-2 md:py-1 text-xs md:text-[0.65rem] grid place-items-center mb-2 md:mb-1">
                   必須
                 </span>
               </span>
@@ -105,11 +105,11 @@ export default function ContactForm() {
           >
             <label className="flex flex-col">
               <span
-                className="mx-2 text-sub md:text-foreground flex justify-between md:justify-start items-center [gap:clamp(0.6rem,-0.5429rem+2.381vw,1.6rem)]"
+                className="mx-2 text-sub md:text-foreground flex justify-between md:justify-start items-center [gap:clamp(0.65rem,-0.5429rem+2.381vw,1.6rem)]"
                 id="email-label"
               >
                 メールアドレス
-                <span className="bg-accent-dark rounded-sm px-4 py-2 md:py-1 text-xs md:text-[0.6rem] grid place-items-center mb-2 md:mb-1">
+                <span className="bg-accent-dark rounded-sm px-4 py-2 md:py-1 text-xs md:text-[0.65rem] grid place-items-center mb-2 md:mb-1">
                   必須
                 </span>
               </span>
@@ -149,7 +149,7 @@ export default function ContactForm() {
                 id="message-label"
               >
                 メッセージ
-                <span className="bg-accent-dark rounded-sm px-4 py-2 md:py-1 text-xs md:text-[0.6rem] grid place-items-center mb-2 md:mb-1">
+                <span className="bg-accent-dark rounded-sm px-4 py-2 md:py-1 text-xs md:text-[0.65rem] grid place-items-center mb-2 md:mb-1">
                   必須
                 </span>
               </span>
