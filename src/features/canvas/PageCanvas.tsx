@@ -12,6 +12,14 @@ function PageCanvas() {
 
   useEffect(() => {
     setIsClient(true);
+    console.log(
+      "%cこんにちは、観察眼の鋭いあなたへ🕵️‍♂️",
+      "color:#ff631a;background:#000;padding:4px 8px;font-family:monospace;"
+    );
+    console.log(
+      "このサイトは3D表現を使いつつ、実はアクセシビリティやパフォーマンスにもこだわって作りました。\nフォーカストラップ、キーボード操作、セマンティックHTML…全部、静かに動いています。\nLighthouseやPageSpeed Insightsの結果も、そこそこ悪くないはずです。\nでも個人的には、Performanceタブの数値のほうが本質だと思っています。あなたはどう思いますか？"
+    );
+    console.log("見えないところまで見てくれて、ありがとう👀");
   }, []);
 
   if (!isClient) {
