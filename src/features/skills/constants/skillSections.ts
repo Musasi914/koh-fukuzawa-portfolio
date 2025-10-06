@@ -87,7 +87,7 @@ export const SKILL_SECTIONS: readonly SkillSectionData[] = [
     title: "3D / アニメーション",
     subtitle: "WebGL Three.js GSAP react-three-fiber",
     description: [
-      "アワードサイトを見てから、これらの技術の習得に強い関心を持ち始めました。",
+      "Web業界に入った当初から、これらの技術の習得を掲げ、勉強ルートを築いてきました。",
       "まだまだ学習中ではありますが、シェーダーをより深く理解し、複雑で多彩な3D表現が実装できるようになることを目標とし、継続的に挑戦していきます。",
     ],
     navigation: {
