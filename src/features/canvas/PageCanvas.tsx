@@ -14,12 +14,17 @@ function PageCanvas() {
     setIsClient(true);
     console.log(
       "%cこんにちは、観察眼の鋭いあなたへ🕵️‍♂️",
-      "color:#ff631a;background:#000;padding:4px 8px;font-family:monospace;"
+      "color:#ff631a;background:#000;padding:4px 8px;font-family:monospace;margin:8px;"
     );
     console.log(
-      "このサイトは3D表現を使いつつ、実はアクセシビリティやパフォーマンスにもこだわって作りました。\nフォーカストラップ、キーボード操作、セマンティックHTML…全部、静かに動いています。\nLighthouseやPageSpeed Insightsの結果も、そこそこ悪くないはずです。\nでも個人的には、Performanceタブの数値のほうが本質だと思っています。あなたはどう思いますか？"
+      "%cシーンが無意味に見えましたか？冒頭のパーティクルは「エンジニアを志す人々」を、「穴」は学習や試行錯誤の道のりを表しています。\n暗く奥深い空間を抜け、知識を積み重ね、家（制作環境）で成果を形にする。そして新しい都市-人のためのWeb制作へ。\nという、学びから現実世界へ踏み出す物語を考えて作りました。",
+      "margin:8px;"
     );
-    console.log("見えないところまで見てくれて、ありがとう👀");
+    console.log(
+      "%cこのサイトは3D表現を使いつつ、実はアクセシビリティやパフォーマンスにもこだわっています。\nフォーカストラップ、キーボード操作、セマンティックHTML…全部、静かに動いています。\nLighthouseやPageSpeed Insightsの結果も、そこそこ悪くないはずです。\nでも個人的には、Performanceタブの数値のほうが本質だと思っています。あなたはどう思いますか？",
+      "margin:8px;"
+    );
+    console.log("%c見えないところまで見てくれて、ありがとう👀", "margin:8px;");
   }, []);
 
   if (!isClient) {
