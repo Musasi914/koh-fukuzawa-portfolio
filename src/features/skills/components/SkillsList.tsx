@@ -26,16 +26,18 @@ export function SkillsList({
       <li
         aria-label="下記のリストから選択"
         className={`flex items-center font-serif ${
-          focusingSkill === null ? "font-serif text-accent" : ""
+          focusingSkill === null ? "font-serif text-accent italic" : ""
         }`}
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          fill="none"
+          viewBox="0 0 24 24"
+          fill="currentColor"
           stroke="currentColor"
           aria-hidden="true"
+          className={`animate-bounce translate-y-1/6 aspect-square w-8 max-w-[1.8rem] ${
+            focusingSkill === null ? "" : "[animation-play-state:paused]"
+          }`}
         >
           <path d="M15 11a1 1 0 0 0 1 1h2.939a1 1 0 0 1 .75 1.811l-6.835 6.836a1.207 1.207 0 0 1-1.707 0L4.31 13.81a1 1 0 0 1 .75-1.811H8a1 1 0 0 0 1-1V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1z" />
         </svg>

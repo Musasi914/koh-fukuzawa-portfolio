@@ -98,10 +98,10 @@ export function useDemosScrollAnimation({
           ScrollTrigger.observe({
             target: demosDescriptionWrapperRef.current,
             onStop: () => {
-              gsap.delayedCall(0.2, () => {
+              gsap.delayedCall(0.52, () => {
                 isScrollStop.current = true;
               });
-              gsap.delayedCall(0.5, () => {
+              gsap.delayedCall(0.53, () => {
                 descriptionShowPerfect();
               });
             },
