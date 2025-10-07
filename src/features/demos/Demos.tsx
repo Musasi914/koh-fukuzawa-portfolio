@@ -42,7 +42,6 @@ function Demos({ sceneNumber }: { sceneNumber: number }) {
 
   // ===== アニメーション状態 =====
   const currentDescriptionNumber = useRef<number>(0);
-  const isScrollStop = useRef(false);
 
   // ===== タイトルアニメーション管理 =====
   const {
@@ -75,7 +74,6 @@ function Demos({ sceneNumber }: { sceneNumber: number }) {
     demosDescriptionWrapperRef,
     demosDescriptionRef,
     currentDescriptionNumber,
-    isScrollStop,
   });
 
   return (
