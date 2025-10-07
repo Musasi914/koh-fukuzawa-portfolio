@@ -291,7 +291,7 @@ export default function HeaderMenu() {
             });
           }
 
-          const onMouseMainItemEnter = (index: number) => {
+          const onMouseMainItemEnter = contextSafe((index: number) => {
             const text1 = mainMenuText1SplitRef.current[index].chars;
             const text2 = mainMenuText2SplitRef.current[index].chars;
             gsap.to(text1, {
@@ -316,7 +316,7 @@ export default function HeaderMenu() {
                 });
               },
             });
-          };
+          });
 
           for (const [index, el] of getMap(menuItemsRef)) {
             el.addEventListener("mouseenter", () =>

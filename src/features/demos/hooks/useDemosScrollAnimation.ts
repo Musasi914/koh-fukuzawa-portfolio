@@ -26,7 +26,6 @@ type UseDemosScrollAnimationProps = {
   demosDescriptionWrapperRef: RefObject<HTMLDivElement | null>;
   demosDescriptionRef: RefObject<Map<number, HTMLElement> | null>;
   currentDescriptionNumber: RefObject<number>;
-  isScrollStop: RefObject<boolean>;
 };
 
 /**
@@ -47,7 +46,6 @@ export function useDemosScrollAnimation({
   demosDescriptionWrapperRef,
   demosDescriptionRef,
   currentDescriptionNumber,
-  isScrollStop,
 }: UseDemosScrollAnimationProps) {
   const temp = useRef(0); // sceneProgressの前回値
 
@@ -68,50 +66,16 @@ export function useDemosScrollAnimation({
           // ----- イベントハンドラー（PC版） -----
           // スクロール中の説明文表示
           const descriptionShow = (currentDescription: number) => {
-            if (isScrollStop.current) return;
             currentDescriptionNumber.current = currentDescription;
 
             for (const [index, el] of getMap(demosDescriptionRef)) {
               if (index === currentDescription) {
-                gsap.to(el, { opacity: 0.2, zIndex: 1, pointerEvents: "auto" });
+                gsap.to(el, { opacity: 1, zIndex: 1, pointerEvents: "auto" });
               } else {
                 gsap.to(el, { opacity: 0, zIndex: -1, pointerEvents: "none" });
               }
             }
           };
-
-          const descriptionShowPerfect = () => {
-            const targetElement = getMap(demosDescriptionRef).get(
-              currentDescriptionNumber.current
-            );
-            if (targetElement) {
-              gsap.to(targetElement, {
-                opacity: 1,
-                zIndex: 1,
-                pointerEvents: "auto",
-                overwrite: "auto",
-              });
-            }
-          };
-
-          // スクロール完了時の説明文表示
-          ScrollTrigger.observe({
-            target: demosDescriptionWrapperRef.current,
-            onStop: () => {
-              gsap.delayedCall(0.52, () => {
-                isScrollStop.current = true;
-              });
-              gsap.delayedCall(0.53, () => {
-                descriptionShowPerfect();
-              });
-            },
-            onUp: () => {
-              isScrollStop.current = false;
-            },
-            onDown: () => {
-              isScrollStop.current = false;
-            },
-          });
 
           // マウス移動ハンドラー
           const handleMouseMove = (e: MouseEvent) => {
@@ -123,6 +87,13 @@ export function useDemosScrollAnimation({
             });
             xTo((-e.clientX - window.innerWidth / 2) * 0.01);
             yTo((-e.clientY - window.innerHeight / 2) * 0.005);
+          };
+
+          // キーボードイベントハンドラー
+          const handleKeyDown = () => {
+            gsap.delayedCall(0.2, () => {
+              setDemosScrollVelocity(0);
+            });
           };
 
           // ----- 初期化（PC版） -----
@@ -144,6 +115,18 @@ export function useDemosScrollAnimation({
             end: "bottom top",
             fastScrollEnd: true,
             preventOverlaps: true,
+            onEnter: () => {
+              window.addEventListener("keydown", handleKeyDown);
+            },
+            onEnterBack: () => {
+              window.addEventListener("keydown", handleKeyDown);
+            },
+            onLeave: () => {
+              window.removeEventListener("keydown", handleKeyDown);
+            },
+            onLeaveBack: () => {
+              window.removeEventListener("keydown", handleKeyDown);
+            },
             onUpdate: ({ progress, getVelocity }) => {
               setDemosScrollVelocity(getVelocity());
               setDemosProgress(progress);
@@ -188,6 +171,8 @@ export function useDemosScrollAnimation({
               "mousemove",
               handleMouseMove
             );
+
+            window.removeEventListener("keydown", handleKeyDown);
 
             cleanupTitleAnimation();
           };
