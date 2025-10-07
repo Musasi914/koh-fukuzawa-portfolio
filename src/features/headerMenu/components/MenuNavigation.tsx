@@ -92,13 +92,13 @@ export const MenuNavigation = memo(
                   href={item.href}
                   target="_blank"
                   rel="noopener"
-                  className="relative flex items-center gap-2 w-fit group/sub-menu-item pt-4 md:py-2"
+                  className="relative flex items-center gap-2 w-fit group/sub-menu-item pt-4 md:py-2 lg:pb-1"
                 >
-                  <span className="aspect-square w-16 md:w-8 [@media(min-aspect-ratio:1/1)_and_(width<48rem)]:w-8">
+                  <span className="aspect-square w-16 md:w-8 max-w-[2rem] [@media(min-aspect-ratio:1/1)_and_(width<48rem)]:w-8">
                     {item.icon}
                   </span>
                   {item.label}
-                  <span className="hidden md:inline w-6 opacity-0 translate-y-1 group-hover/sub-menu-item:translate-y-0 group-hover/sub-menu-item:opacity-100 transition-all duration-400">
+                  <span className="hidden md:inline w-6 max-w-[1.5rem] opacity-0 translate-y-1 group-hover/sub-menu-item:translate-y-0 group-hover/sub-menu-item:opacity-100 transition-all duration-400">
                     <ExternalLinkIcon />
                   </span>
                   <span className="absolute bottom-0 left-0 bg-current w-full h-[2px] inline-block scale-x-0 group-hover/sub-menu-item:scale-x-100 origin-right group-hover/sub-menu-item:origin-left transition-transform duration-400"></span>
