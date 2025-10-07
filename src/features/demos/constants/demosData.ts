@@ -13,9 +13,8 @@ export const DEMOS_DATA: DemoItem[] = [
     id: 0,
     title: "3Dモデル表現とクリエイティブなモーダルメニューの実装練習",
     description:
-      "3Dモデルがページトップに表示された、シンプルなデザインのポートフォリオデモサイト",
-    technologies:
-      "React, Next.js, TS, React-Three-Fiber, GSAP, TailwindCSS, Lenis",
+      "3Dモデルがページトップに表示された、シンプルなデザインのデモサイト",
+    technologies: "Next.js, TS, React-Three-Fiber, GSAP, TailwindCSS, Lenis",
     githubUrl: "https://github.com/Musasi914/awaaards-like",
     videoUrl: "/demos/awwwards.webm",
     posterUrl: "/demos/poster/awwwards.webp",
@@ -30,16 +29,16 @@ export const DEMOS_DATA: DemoItem[] = [
   },
   {
     id: 2,
-    title: "Next.jsの復習 / スクワークルデザイン",
+    title: "Next.js/スクワークルデザイン",
     description: "美しい画像が効果的に動くリゾートホテルデモサイト",
-    technologies: "React, Next.js, TS, TailwindCSS, Lenis",
+    technologies: "Next.js, TS, TailwindCSS, Lenis",
     githubUrl: "https://github.com/Musasi914/hotel-visually",
     videoUrl: "/demos/perl.webm",
     posterUrl: "/demos/poster/perl.webp",
   },
   {
     id: 3,
-    title: "スクロールアニメーション練習、shadcn/uiの試用",
+    title: "スクロールアニメーション、shadcn/uiの試用",
     description: "スクロールでコンテンツがダイナミックに表示されるデモサイト",
     technologies: "React, TS, TailwindCSS, GSAP, Lenis",
     githubUrl: "https://github.com/Musasi914/lenis-copy",
