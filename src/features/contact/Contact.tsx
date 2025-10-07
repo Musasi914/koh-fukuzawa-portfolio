@@ -189,7 +189,7 @@ export default function Contact({ sceneNumber }: { sceneNumber: number }) {
                   aria-label="お問い合わせGoogleフォーム"
                 >
                   Googleフォーム
-                  <span className="w-12 h-12 md:w-4 md:h-4">
+                  <span className="w-12 h-12 md:w-4 md:h-4 md:max-w-[1rem] md:max-h-[1rem] align-sub">
                     <ExternalLinkIcon />
                   </span>
                   <span className="absolute bottom-0 left-0 bg-current w-full h-[1px] inline-block scale-x-100 group-hover/google-form:scale-x-0 transition-transform duration-0 group-hover/google-form:duration-300 origin-right"></span>
