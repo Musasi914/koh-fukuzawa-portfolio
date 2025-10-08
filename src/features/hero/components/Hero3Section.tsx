@@ -19,7 +19,7 @@ export function Hero3Section({ hero3Ref, hero3TextRef }: Hero3SectionProps) {
         className="sticky top-0 h-screen wrapper py-8 pb-12 grid mask-left-to-right"
       >
         <div className="self-end">
-          <p className="italic text-accent font-bold font-serif text-2xl-en">
+          <p className="italic text-accent font-bold font-serif text-4xl">
             To be...
           </p>
           <ul className="text-4xl-en font-bold">

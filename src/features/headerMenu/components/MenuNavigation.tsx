@@ -40,7 +40,7 @@ export const MenuNavigation = memo(
         </h2>
         <div className="py-48 [@media(min-aspect-ratio:1/1)_and_(width<48rem)]:py-12 md:py-8 grid items-end justify-between grid-flow-col gap-8 md:gap-0 contain-paint">
           {/* メインメニュー項目 */}
-          <ul className="font-serif text-8xl-en-uppercase text-shadow-sm [@media(min-aspect-ratio:4/3)_and_(min-width:48rem)]:text-[11vh] [@media(min-aspect-ratio:8/3)_and_(min-width:48rem)]:text-[8vh] [@media(min-aspect-ratio:1/1)_and_(width<48rem)]:text-[8vh] leading-none uppercase row-span-full space-y-[4vh] md:space-y-[2vh]">
+          <ul className="text-8xl-en-uppercase text-shadow-sm [@media(min-aspect-ratio:4/3)_and_(min-width:48rem)]:text-[11vh] [@media(min-aspect-ratio:8/3)_and_(min-width:48rem)]:text-[8vh] [@media(min-aspect-ratio:1/1)_and_(width<48rem)]:text-[8vh] leading-none uppercase row-span-full space-y-[4vh] md:space-y-[2vh]">
             {MENU_ITEMS.map((item, index) => (
               <li
                 className="[clip-path:polygon(0_0,100%_0,100%_100%,0_100%)] p-[2px]"
@@ -56,7 +56,7 @@ export const MenuNavigation = memo(
                     }
                   }}
                 >
-                  <span className="relative inline-block [clip-path:polygon(0_0,100%_0,100%_100%,0_100%)]">
+                  <span className="relative inline-block font-serif [clip-path:polygon(0_0,100%_0,100%_100%,0_100%)]">
                     <span
                       className="inline-block"
                       ref={createRefCallback(mainMenuText1Ref, index)}
@@ -71,7 +71,7 @@ export const MenuNavigation = memo(
                       {item.label}
                     </span>
                   </span>
-                  <span className="flex items-center gap-2 font-sans text-2xl [@media(min-aspect-ratio:4/3)_and_(min-width:48rem)]:text-[3vh] [@media(min-aspect-ratio:8/3)_and_(min-width:48rem)]:text-[2vh] [@media(min-aspect-ratio:8/3)_and_(min-width:48rem)]:text-base [@media(min-aspect-ratio:1/1)_and_(width<48rem)]:text-[2vh]">
+                  <span className="flex items-center gap-2 text-2xl [@media(min-aspect-ratio:4/3)_and_(min-width:48rem)]:text-[3vh] [@media(min-aspect-ratio:8/3)_and_(min-width:48rem)]:text-[2vh] [@media(min-aspect-ratio:8/3)_and_(min-width:48rem)]:text-base [@media(min-aspect-ratio:1/1)_and_(width<48rem)]:text-[2vh]">
                     <span className="inline-block w-8 h-[1px] md:h-[2px] [@media(min-aspect-ratio:8/3)_and_(min-width:48rem)]:h-[1px] bg-foreground"></span>
                     {item.subTitle}
                   </span>

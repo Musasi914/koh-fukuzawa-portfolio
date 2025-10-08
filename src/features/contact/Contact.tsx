@@ -160,15 +160,15 @@ export default function Contact({ sceneNumber }: { sceneNumber: number }) {
           <div className="wrapper">
             <hgroup className="relative flex flex-col-reverse items-center justify-end gap-8 md:gap-4">
               <h2
-                className="relative font-bold text-2xl md:text-4xl flex items-center gap-2"
+                className="relative font-bold text-2xl md:text-4xl"
                 id="contact-title"
               >
-                <span className="inline-block w-8 h-1 md:h-[2px] bg-foreground"></span>
                 お問い合わせ
               </h2>
-              <p className="text-8xl-en font-serif">
-                <span className="italic text-accent">Contact</span> me
-              </p>
+              <div className="text-8xl-en tracking-tight">
+                <span className="font-bold">Contact </span>
+                <span className="font-serif font-normal">me</span>
+              </div>
             </hgroup>
             <div className="mt-40 md:mt-8 space-y-12 md:space-y-4 text-sub md:text-foreground md:text-center">
               <p>

@@ -29,8 +29,8 @@ export function AboutSections({
         className="sp-wrapper col-span-5 -col-end-1 row-span-5 row-start-4 mask-feed-to-right"
       >
         <div ref={about1ShowRef} className="mask-left-to-right">
-          <h3 className="relative text-2xl font-bold text-center md:text-left">
-            <span className="relative z-10 bg-background md:bg-transparent">
+          <h3 className="relative text-2xl font-medium text-center md:text-left">
+            <span className="font-bold relative z-10 bg-background md:bg-transparent">
               強み
             </span>
             <span className="bg-accent w-full h-1 absolute top-1/2 left-0 -translate-y-1/2 md:hidden"></span>
@@ -55,8 +55,8 @@ export function AboutSections({
         className="sp-wrapper col-span-5 -col-end-1 row-span-4 row-start-8 mask-feed-to-right"
       >
         <div ref={about2ShowRef} className="mask-left-to-right md:text-right">
-          <h3 className="relative text-2xl font-bold text-center md:text-right">
-            <span className="relative z-10 bg-background md:bg-transparent">
+          <h3 className="relative text-2xl font-medium text-center md:text-right">
+            <span className="font-bold relative z-10 bg-background md:bg-transparent">
               技術スタック
             </span>
             <span className="bg-accent w-full h-1 absolute top-1/2 left-0 -translate-y-1/2 md:hidden"></span>
@@ -76,8 +76,8 @@ export function AboutSections({
         ref={about3Ref}
         className="sp-wrapper col-span-5 -col-end-1 row-span-5 row-start-4 mask-left-to-right"
       >
-        <h3 className="relative text-2xl font-bold text-center md:text-right">
-          <span className="relative z-10 bg-background md:bg-transparent">
+        <h3 className="relative text-2xl font-medium text-center md:text-right">
+          <span className="font-bold relative z-10 bg-background md:bg-transparent">
             目標・予定
           </span>
           <span className="bg-accent w-full h-1 absolute top-1/2 left-0 -translate-y-1/2 md:hidden"></span>
@@ -96,8 +96,8 @@ export function AboutSections({
         ref={about4Ref}
         className="sp-wrapper col-span-5 -col-end-1 row-span-4 row-start-8 mask-left-to-right"
       >
-        <h3 className="relative text-2xl font-bold text-center md:text-left">
-          <span className="relative z-10 bg-background md:bg-transparent">
+        <h3 className="relative text-2xl font-medium text-center md:text-left">
+          <span className="font-bold relative z-10 bg-background md:bg-transparent">
             夢
           </span>
           <span className="bg-accent w-full h-1 absolute top-1/2 left-0 -translate-y-1/2 md:hidden"></span>

@@ -22,37 +22,44 @@ export function DemosHeader({
       ref={hgroupRef}
       className="md:h-[500vh] relative contain-paint mask-left-to-right"
     >
-      <div className="md:sticky wrapper top-0 md:h-screen grid justify-center content-center pt-120 pb-60 md:py-8">
-        <hgroup className="relative flex flex-col-reverse gap-8 md:gap-0 md:block">
+      <div className="md:sticky wrapper top-0 md:h-screen grid content-center justify-items-end justify-center pt-120 pb-60 md:py-8">
+        <hgroup className="relative flex flex-col-reverse items-center md:items-start gap-8 md:gap-4">
           <h2
             ref={subTitleRef}
-            className="absolute bottom-full top-0 right-0 font-bold text-2xl md:text-4xl flex items-center gap-2"
+            className="md:absolute -bottom-4 md:translate-y-full font-bold text-2xl md:text-4xl"
             id="demos-title"
           >
-            <span className="inline-block w-8 h-1 md:h-[2px] bg-foreground"></span>
             制作デモ
           </h2>
           <div
             role="text"
             ref={titleRef}
-            className="font-serif text-8xl-en tracking-tight flex flex-col"
+            className="text-8xl-en tracking-tight flex flex-col text-center md:text-left"
           >
-            <span>
-              Several <span className="italic text-accent">Demos</span>
+            <span className="font-serif font-normal flex md:block gap-4">
+              Several <span className="font-sans font-bold">Demos</span>
             </span>
-            <span>as exercises</span>
+            <span className="font-serif font-normal italic hidden md:inline">
+              as Exercises
+            </span>
           </div>
         </hgroup>
         <p
           role="text"
           ref={titleTextRef}
-          className="mt-24 md:mt-8 text-sub md:text-foreground"
+          className="mt-24 md:mt-12 text-sub md:text-foreground use-wbr text-center md:text-left"
         >
-          練習の一環として制作したデモサイトをいくつかご紹介します。
+          練習の一環として制作したデモサイトを
+          <wbr />
+          いくつかご紹介します。
           <br />
-          実際に目にしたデザインやYouTube動画を参考に、短時間で再現したものです。
+          実際に目にしたデザインやYouTube動画を参考に、
+          <wbr />
+          短時間で再現したものです。
           <br />
-          本番環境レベルには至っていないため、抜粋して一部のみ掲載しています。
+          本番環境レベルには至っていないため、
+          <wbr />
+          抜粋して一部のみ掲載しています。
         </p>
       </div>
     </header>

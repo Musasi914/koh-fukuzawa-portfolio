@@ -39,7 +39,7 @@ export const useTitleAnimation = (
   constants?: TitleAnimationConstants
 ) => {
   const titleSplitTextRef = useRef<SplitText | null>(null);
-  const titleTextSplitTextRef = useRef<SplitText | null>(null);
+  const titleSplitSubTitleRef = useRef<SplitText | null>(null);
 
   const initializeTitleAnimation = useCallback(() => {
     // 必要なrefの存在確認
@@ -58,10 +58,10 @@ export const useTitleAnimation = (
       titleSplitTextRef.current = SplitText.create(refs.titleRef.current, {
         type: "chars",
       });
-      titleTextSplitTextRef.current = SplitText.create(
-        refs.titleTextRef.current,
+      titleSplitSubTitleRef.current = SplitText.create(
+        refs.subtitleRef.current,
         {
-          type: "lines",
+          type: "chars",
         }
       );
 
@@ -73,16 +73,16 @@ export const useTitleAnimation = (
         transformOrigin: "left bottom",
         opacity: 0,
       });
-      gsap.set(titleTextSplitTextRef.current.lines, {
+      gsap.set(refs.titleTextRef.current, {
         opacity: 0,
-        yPercent: 100,
+        y: 20,
       });
-      gsap.set(refs.subtitleRef.current, {
-        opacity: 0,
-        yPercent: 80,
-        xPercent: 20,
+      gsap.set(titleSplitSubTitleRef.current.chars, {
+        yPercent: 50,
+        xPercent: 10,
         skewX: -25,
         transformOrigin: "left bottom",
+        opacity: 0,
       });
     });
   }, [refs]);
@@ -94,7 +94,7 @@ export const useTitleAnimation = (
         return;
       }
 
-      if (!titleSplitTextRef.current || !titleTextSplitTextRef.current) {
+      if (!titleSplitTextRef.current || !titleSplitSubTitleRef.current) {
         return;
       }
 
@@ -114,33 +114,33 @@ export const useTitleAnimation = (
       }
 
       // タイトルテキストのアニメーション
-      for (const [
-        index,
-        line,
-      ] of titleTextSplitTextRef.current.lines.entries()) {
-        const titleTextProgress = calculateAnimationProgress(
-          progress,
-          config.titleTextStart + index * (config.textStaggerDelay || 0.004),
-          config.titleTextEnd + index * (config.textStaggerDelay || 0.004)
-        );
-        gsap.set(line, {
-          opacity: titleTextProgress,
-          yPercent: (1 - titleTextProgress) * 100,
-        });
-      }
+      const titleTextProgress = calculateAnimationProgress(
+        progress,
+        config.titleTextStart,
+        config.titleTextEnd
+      );
+      gsap.set(refs.titleTextRef.current, {
+        opacity: titleTextProgress,
+        y: (1 - titleTextProgress) * 20,
+      });
 
       // サブタイトルのアニメーション
-      const subtitleProgress = calculateAnimationProgress(
-        progress,
-        config.subtitleStart,
-        config.subtitleEnd
-      );
-      gsap.set(refs.subtitleRef.current, {
-        opacity: subtitleProgress,
-        yPercent: (1 - subtitleProgress) * 80,
-        xPercent: (1 - subtitleProgress) * 20,
-        skewX: (1 - subtitleProgress) * -25,
-      });
+      for (const [
+        index,
+        char,
+      ] of titleSplitSubTitleRef.current.chars.entries()) {
+        const subtitleProgress = calculateAnimationProgress(
+          progress,
+          config.subtitleStart + index * (config.staggerDelay || 0.002),
+          config.subtitleEnd + index * (config.staggerDelay || 0.002)
+        );
+        gsap.set(char, {
+          yPercent: (1 - subtitleProgress) * 50,
+          xPercent: (1 - subtitleProgress) * 10,
+          skewX: (1 - subtitleProgress) * -25,
+          opacity: subtitleProgress,
+        });
+      }
 
       // hgroupのアニメーション（オプション）
       if (
@@ -166,9 +166,9 @@ export const useTitleAnimation = (
       titleSplitTextRef.current.revert();
       titleSplitTextRef.current = null;
     }
-    if (titleTextSplitTextRef.current) {
-      titleTextSplitTextRef.current.revert();
-      titleTextSplitTextRef.current = null;
+    if (titleSplitSubTitleRef.current) {
+      titleSplitSubTitleRef.current.revert();
+      titleSplitSubTitleRef.current = null;
     }
   }, []);
 

@@ -22,37 +22,37 @@ export function SkillsHeader({
       ref={hgroupRef}
       className="md:h-[500vh] grid md:block items-center relative mt:contain-paint mask-feed-to-right bg-background md:bg-transparent pt-120 pb-40 md:p-0"
     >
-      <div className="relative md:sticky top-0 md:h-screen wrapper grid content-center py-8 justify-center">
-        <hgroup className="relative flex flex-col-reverse gap-8 md:block text-shadow-sm">
+      <div className="relative md:sticky top-0 md:h-screen wrapper grid py-8">
+        <hgroup className="relative flex flex-col-reverse items-center md:items-start gap-8 md:gap-4 text-shadow-sm">
           <h2
             ref={skillsSubTitleRef}
-            className="absolute bottom-[min(35%,10rem)] right-0 font-bold text-2xl md:text-4xl flex items-center gap-4"
+            className="font-bold text-2xl md:text-4xl"
             id="skills-title"
           >
-            <span className="inline-block w-8 h-1 md:h-[2px] bg-foreground"></span>
             スキル等紹介
           </h2>
           <div
             role="text"
             ref={skillsTitleRef}
-            className="font-serif text-8xl-en tracking-tight flex flex-col"
+            className="text-8xl-en flex flex-col tracking-tight text-center md:text-left"
           >
-            <span>Introduce</span>
-            <span>
-              <span className="italic text-accent">Skills</span>
-              <span className="relative top-3">&#43;</span>&alpha;
+            <span className="font-serif font-normal">Showcasing</span>
+            <span className="font-bold mt-2">Skills</span>
+            <span className="font-serif italic font-normal hidden md:inline">
+              in Models
             </span>
-            <span>through model</span>
           </div>
         </hgroup>
         <p
           role="text"
           ref={titleTextRef}
-          className="col-span-full mt-24 md:mt-8 text-sub md:text-foreground"
+          className="col-span-full mt-24 md:mt-12 text-sub md:text-foreground md:w-1/3 use-wbr text-center md:text-left"
         >
           勉強や趣味について紹介します。
           <br />
-          モデルやパーティクルの動きなど、表現の一端を楽しんでいただければ幸いです。
+          モデルやパーティクルの動きなど、
+          <wbr />
+          表現の一端を楽しんでいただければ幸いです。
         </p>
       </div>
     </header>

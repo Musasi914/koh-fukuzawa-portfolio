@@ -22,14 +22,13 @@ export function Hero1Section({
       ref={hero1Ref}
       className="md:h-[600vh] relative mask-feed-to-right contain-paint bg-background md:bg-transparent"
     >
-      <div className="md:sticky top-0 md:h-screen wrapper grid content-center pt-60 pb-80 md:py-8 justify-center">
-        <hgroup className="relative">
+      <div className="md:sticky top-0 md:h-screen wrapper grid content-center pt-60 pb-80 md:py-8">
+        <hgroup className="relative flex flex-col-reverse gap-4 items-center md:items-start text-center md:text-left">
           <h2
             ref={hero1SubTitleRef}
-            className="absolute bottom-2 right-2 font-bold text-2xl md:text-4xl flex items-center gap-2"
+            className="font-bold text-2xl md:text-4xl w-fit"
             id="hero-title"
           >
-            <span className="inline-block w-8 h-1 md:h-[2px] bg-foreground"></span>
             制作哲学
           </h2>
           <div
@@ -37,24 +36,24 @@ export function Hero1Section({
             ref={hero1TitleRef}
             className="font-serif text-8xl-en flex flex-col"
           >
-            <span>
-              the <span className="italic text-accent">Philosophy</span>
+            <span className="font-normal">Behind My</span>
+            <span className="font-sans font-bold tracking-tight">
+              Creations
             </span>
-            <span className="md:ml-12">of mine</span>
           </div>
         </hgroup>
         <p
           role="text"
           ref={hero1TextRef}
-          className="col-span-full mt-24 md:mt-8 md:ml-2 text-sub md:text-foreground"
+          className="text-sub md:text-foreground mt-12 md:w-1/3 use-wbr text-center md:text-left"
         >
-          AI時代に突入し、「エンジニア不要論」が話題になることも少なくありません。
+          AI時代の今こそ、創造性・表現力・ユーザー体験へのこだわりが
+          <wbr />
+          一層重要になる。
           <br />
-          しかし私はそのような風潮に流されず、自分にしか生み出せない価値が出せるまで勉強を続けたいと思っています。
-          <br />
-          効率や自動化が進む時代だからこそ、創造性・表現力・ユーザー体験へのこだわりが一層重要になる。
-          <br />
-          その軸をぶらさずに、技術を深く探求し、成果物に反映させていきます。
+          その軸をぶらさずに、技術を深く探求し、自分にしか生み出せない価値を
+          <wbr />
+          形にしていきます。
         </p>
       </div>
     </header>

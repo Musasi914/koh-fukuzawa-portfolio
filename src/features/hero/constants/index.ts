@@ -30,5 +30,5 @@ export const HERO_3_TEXT = [
   "Creative Developer",
   "Interactive Web Engineer",
   "WebGL / Shader Developer",
-  "Freelance Frontend Developer",
+  "Freelance FullStack Developer",
 ];

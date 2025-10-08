@@ -26,7 +26,9 @@ export function SkillsList({
       <li
         aria-label="下記のリストから選択"
         className={`flex items-center font-serif ${
-          focusingSkill === null ? "font-serif text-accent italic" : ""
+          focusingSkill === null
+            ? "font-serif text-accent italic font-medium"
+            : ""
         }`}
       >
         <svg
@@ -51,7 +53,7 @@ export function SkillsList({
             onMouseLeave={() => setHoveringSkill(null)}
             className={`cursor-pointer block text-left transition-colors relative group/skills-list-item ${
               focusingSkill === skillItem.tag
-                ? "font-serif italic text-accent pointer-events-none"
+                ? "font-serif italic font-medium text-accent pointer-events-none"
                 : ""
             }`}
             aria-label={`${skillItem.itemName}の紹介を見る`}
