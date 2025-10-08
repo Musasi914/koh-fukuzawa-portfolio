@@ -29,7 +29,7 @@ export function MenuButton({
       >
         <div
           aria-hidden="true"
-          className="col-start-1 relative w-16 [aspect-ratio:4/1]"
+          className="col-start-1 relative w-40 md:w-16 [aspect-ratio:4/1]"
         >
           <span
             className="absolute inset-x-0 bg-sub inline-block w-full mx-auto h-[2px] top-0"
