@@ -37,7 +37,7 @@ export default function SceneSwitcher() {
   const skillsFrames =
     !isMobile && sceneProgress > 1.3 && sceneProgress < 3 ? Infinity : 0;
   const demosFrames =
-    !isMobile && sceneProgress > 2 && sceneProgress < 3.5 ? Infinity : 0;
+    !isMobile && sceneProgress > 2 && sceneProgress < 3.7 ? Infinity : 0;
   const contactFrames = sceneProgress > 3 && sceneProgress < 5 ? Infinity : 0;
 
   // 各シーンの読み込みタイミング（整数値で切り替わる想定）

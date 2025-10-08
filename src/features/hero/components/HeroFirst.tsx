@@ -63,7 +63,7 @@ export function HeroFirst({
               ref={createRefCallback(pageLoadingAnimationRefs, 2)}
               className="font-serif italic text-xs md:text-base"
             >
-              My name is
+              Created by
             </span>
             <span
               ref={createRefCallback(pageLoadingAnimationRefs, 3)}
