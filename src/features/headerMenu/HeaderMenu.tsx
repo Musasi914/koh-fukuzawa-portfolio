@@ -23,8 +23,6 @@ export default function HeaderMenu() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const menuButtonTopBarRef = useRef<HTMLDivElement>(null);
   const menuButtonBottomBarRef = useRef<HTMLDivElement>(null);
-  const menuButtonTextRef = useRef<HTMLDivElement>(null);
-  const menuButtonCloseTextRef = useRef<HTMLDivElement>(null);
 
   const menuItemsRef = useRef<Map<number, HTMLAnchorElement> | null>(null);
   const mainMenuText1Ref = useRef<Map<number, HTMLDivElement> | null>(null);
@@ -76,34 +74,6 @@ export default function HeaderMenu() {
             menuButtonBottomBarRef.current,
             { rotate: 20, duration: 0.2 },
             0.3
-          );
-
-        // メニューボタンのテキストのアニメーション
-        const menuButtonTextSplit = SplitText.create(
-          menuButtonTextRef.current,
-          {
-            type: "chars",
-          }
-        );
-        const menuButtonCloseTextSplit = SplitText.create(
-          menuButtonCloseTextRef.current,
-          {
-            type: "chars",
-          }
-        );
-        const menuButtonTextAnimation = gsap
-          .timeline({ paused: true })
-          .fromTo(
-            menuButtonTextSplit.chars,
-            { yPercent: 0 },
-            { yPercent: -100, duration: 0.3, stagger: 0.02 },
-            0
-          )
-          .fromTo(
-            menuButtonCloseTextSplit.chars,
-            { yPercent: 100 },
-            { yPercent: 0, duration: 0.3, stagger: 0.02 },
-            0
           );
 
         // メニュー項目のアニメーション
@@ -184,11 +154,6 @@ export default function HeaderMenu() {
             ? menuBarAnimatioin.play()
             : menuBarAnimatioin.reverse();
 
-          // メニューボタンのテキストのアニメーション
-          isMenuOpen.current
-            ? menuButtonTextAnimation.play()
-            : menuButtonTextAnimation.reverse();
-
           // メニュー項目のアニメーション
           isMenuOpen.current
             ? menuItemAnimation.play()
@@ -211,7 +176,6 @@ export default function HeaderMenu() {
 
           isMenuOpen.current = false;
           setIsOpen(false);
-          menuButtonTextAnimation.reverse();
 
           // navをフェード
           gsap.to(navRef.current, {
@@ -365,8 +329,6 @@ export default function HeaderMenu() {
           menuButtonRef={menuButtonRef}
           menuButtonTopBarRef={menuButtonTopBarRef}
           menuButtonBottomBarRef={menuButtonBottomBarRef}
-          menuButtonTextRef={menuButtonTextRef}
-          menuButtonCloseTextRef={menuButtonCloseTextRef}
           isOpen={isOpen}
         />
 
