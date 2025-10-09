@@ -9,7 +9,7 @@ export const ANIMATION_CONSTANTS = {
 
   // Hero1 animation
   HERO1_FADE_START: 0.25,
-  HERO1_FADE_END: 0.355,
+  HERO1_FADE_END: 0.314,
 
   // Hero2 animation
   HERO2_END_START: 0.718,

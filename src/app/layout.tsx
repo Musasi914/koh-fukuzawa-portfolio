@@ -3,7 +3,7 @@ import {
   Noto_Sans_JP,
   Noto_Serif_JP,
   Playfair_Display,
-  Schibsted_Grotesk,
+  Roboto,
 } from "next/font/google";
 import "./globals.css";
 import LenisProvider from "@/lib/LenisProvider";
@@ -25,8 +25,8 @@ const NotoSansJP = Noto_Sans_JP({
   subsets: ["latin"],
 });
 
-const Grotesk = Schibsted_Grotesk({
-  variable: "--font-grotesk",
+const RobotoFont = Roboto({
+  variable: "--font-roboto",
   subsets: ["latin"],
 });
 
@@ -72,7 +72,7 @@ export default function RootLayout({
   return (
     <html lang="ja">
       <body
-        className={`${PlayfairDisplay.variable} ${NotoSansJP.variable} ${NotoSerifJP.variable} ${Grotesk.variable} antialiased`}
+        className={`${PlayfairDisplay.variable} ${NotoSansJP.variable} ${NotoSerifJP.variable} ${RobotoFont.variable} antialiased`}
       >
         <LenisProvider>{children}</LenisProvider>
       </body>

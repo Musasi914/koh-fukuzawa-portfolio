@@ -3,7 +3,6 @@
 :root {
   --background: #140a06;
   --foreground: #e5e1df;
-  --foreground-title: #f2d9cb;
   --progress: 0;
 }
 
@@ -27,8 +26,6 @@
   --text-8xl-en--line-height: 1;
 
   --color-accent: #ff631a;
-  --color-foreground-title: #f2d9cb;
-  --color-similar-red: #ff1944;
   --color-accent-dark: #993b0f;
   --color-textgray: #aaa6a0;
   --color-sub: #d2d0cd;
@@ -39,7 +36,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-grotesk), var(--font-noto-sans-jp), sans-serif;
+  --font-sans: var(--font-roboto), var(--font-noto-sans-jp), sans-serif;
   --font-serif: var(--font-playfair-display), var(--font-noto-serif-jp), serif;
   --font-serif-jp: var(--font-noto-serif-jp), serif;
 }
@@ -51,7 +48,7 @@
   body {
     background: var(--background);
     color: var(--foreground);
-    font-family: var(--font-grotesk), var(--font-noto-sans-jp), sans-serif;
+    font-family: var(--font-roboto), var(--font-noto-sans-jp), sans-serif;
     font-size: var(--text-base);
     line-height: 1.6;
     font-weight: 500;
@@ -150,7 +147,9 @@
   }
 
   .use-wbr {
-    word-break: keep-all;
-    overflow-wrap: anywhere;
+    @media (width < 48rem /* 768px */) {
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
   }
 }

@@ -19,7 +19,7 @@ export const MENU_ITEMS: readonly MenuItem[] = [
     subTitle: "トップ",
   },
   {
-    label: "story",
+    label: "about",
     href: "#about",
     subTitle: "私について",
   },

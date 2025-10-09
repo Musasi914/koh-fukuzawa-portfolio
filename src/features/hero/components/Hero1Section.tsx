@@ -22,13 +22,14 @@ export function Hero1Section({
       ref={hero1Ref}
       className="md:h-[600vh] relative mask-feed-to-right contain-paint bg-background md:bg-transparent"
     >
-      <div className="md:sticky top-0 md:h-screen wrapper grid content-center pt-60 pb-80 md:py-8">
-        <hgroup className="relative flex flex-col-reverse gap-4 items-center md:items-start text-center md:text-left">
+      <div className="md:sticky top-0 md:h-screen wrapper grid content-center pt-60 pb-80 md:py-8 justify-center">
+        <hgroup className="relative">
           <h2
             ref={hero1SubTitleRef}
-            className="font-bold text-2xl md:text-4xl w-fit"
+            className="absolute bottom-2 right-2 font-bold text-2xl md:text-4xl flex items-center gap-2"
             id="hero-title"
           >
+            <span className="inline-block w-8 h-1 md:h-[2px] bg-foreground"></span>
             制作哲学
           </h2>
           <div
@@ -36,16 +37,16 @@ export function Hero1Section({
             ref={hero1TitleRef}
             className="font-serif text-8xl-en flex flex-col"
           >
-            <span className="font-normal">Behind My</span>
-            <span className="font-sans font-bold tracking-tight">
-              Creations
+            <span>
+              the <span className="italic text-accent">Philosophy</span>
             </span>
+            <span className="md:ml-12">of mine</span>
           </div>
         </hgroup>
         <p
           role="text"
           ref={hero1TextRef}
-          className="text-sub md:text-foreground mt-12 md:w-1/3 use-wbr text-center md:text-left"
+          className="col-span-full mt-24 md:mt-8 md:ml-2 text-sub md:text-foreground use-wbr"
         >
           AI時代の今こそ、創造性・表現力・ユーザー体験へのこだわりが
           <wbr />
