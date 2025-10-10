@@ -47,7 +47,7 @@ export function HeroFirst({
           </span>
           <span
             ref={createRefCallback(pageLoadingAnimationRefs, 1)}
-            className="hidden md:block md:absolute top-full font-serif w-full text-right text-4xl-en leading-none"
+            className="hidden md:block md:absolute top-full font-serif w-full text-right text-2xl-en leading-none"
           >
             2025
           </span>
