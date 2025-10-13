@@ -1,4 +1,10 @@
-import { GITHUB_ICON, LINKEDIN_ICON, FORM_ICON, BLOG_ICON } from "./icons";
+import {
+  GITHUB_ICON,
+  LINKEDIN_ICON,
+  FORM_ICON,
+  BLOG_ICON,
+  X_ICON,
+} from "./icons";
 
 export type MenuItem = {
   label: string;
@@ -42,8 +48,13 @@ export const MENU_ITEMS: readonly MenuItem[] = [
 
 export const MENU_SUB_ITEMS: readonly MenuSubItem[] = [
   {
+    label: "X",
+    href: "https://x.com/WebDesignDialy",
+    icon: X_ICON,
+  },
+  {
     label: "Blog",
-    href: "https://blog2-one-phi.vercel.app/",
+    href: "https://www.koh-fukuzawa.jp/",
     icon: BLOG_ICON,
   },
   {

@@ -92,9 +92,15 @@ export const MenuNavigation = memo(
                   href={item.href}
                   target="_blank"
                   rel="noopener"
-                  className="relative flex items-center gap-2 w-fit group/sub-menu-item pt-4 md:py-2 lg:pb-1"
+                  className="relative flex items-center gap-4 md:gap-2 w-fit group/sub-menu-item pt-4 md:py-2 lg:pb-1"
                 >
-                  <span className="aspect-square w-16 md:w-8 max-w-[2rem] [@media(min-aspect-ratio:1/1)_and_(width<48rem)]:w-8">
+                  <span
+                    className={`aspect-square ${
+                      item.label === "X"
+                        ? "mr-1 w-14 md:w-7 [@media(min-aspect-ratio:1/1)_and_(width<48rem)]:w-7"
+                        : "w-16 md:w-8 [@media(min-aspect-ratio:1/1)_and_(width<48rem)]:w-8"
+                    }  max-w-[2rem]`}
+                  >
                     {item.icon}
                   </span>
                   {item.label}
