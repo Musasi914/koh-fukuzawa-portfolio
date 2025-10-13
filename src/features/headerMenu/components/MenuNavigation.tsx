@@ -81,7 +81,7 @@ export const MenuNavigation = memo(
           </ul>
 
           {/* サブメニュー項目 */}
-          <ul className="text-2xl-en space-y-[2vh] md:space-y-0 [@media(min-aspect-ratio:8/3)_and_(min-width:48rem)]:text-[3vh] [@media(min-aspect-ratio:1/1)_and_(width<48rem)]:text-[3vh]">
+          <ul className="text-2xl-en space-y-[1vh] md:space-y-0 [@media(min-aspect-ratio:8/3)_and_(min-width:48rem)]:text-[3vh] [@media(min-aspect-ratio:1/1)_and_(width<48rem)]:text-[3vh]">
             {MENU_SUB_ITEMS.map((item, index) => (
               <li
                 className="[clip-path:polygon(0_0,100%_0,100%_100%,0_100%)] p-[2px]"
