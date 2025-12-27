@@ -9,6 +9,7 @@ export const VideoShaderMaterial = shaderMaterial(
   // vertex shader
   /*glsl*/ `
     varying vec2 vUv;
+    varying float vDisplacement;
     uniform float scrollVelocity;
     
     void main() {
@@ -24,18 +25,25 @@ export const VideoShaderMaterial = shaderMaterial(
       float scrollVelocityClamped = clamp(scrollVelocity / 5000.0, -0.8, 0.8);
       float displacementX = smoothstep(0.0, 1.0, length(position.y)) * scrollVelocityClamped;
       newPosition.x += displacementX;
+      newPosition.y += sin(position.x * displacementX * 5.0) * 0.1;
 
       gl_Position = projectionMatrix * modelViewMatrix * vec4(newPosition, 1.0);
 
       vUv = uv;
+      vDisplacement = displacementX;
     }
   `,
   // fragment shader
   /*glsl*/ `
     uniform sampler2D videoTexture;
     varying vec2 vUv;
+    varying float vDisplacement;
     void main() {
-      gl_FragColor = texture2D(videoTexture, vUv);
+      vec2 offset = vec2(vDisplacement * 0.5, vDisplacement * 0.3);
+      float r = texture2D(videoTexture, vUv + offset).r;
+      float g = texture2D(videoTexture, vUv + offset * 0.5).g;
+      float b = texture2D(videoTexture, vUv).b;
+      gl_FragColor = vec4(r, g, b, 1.0);
     }
   `
 );
